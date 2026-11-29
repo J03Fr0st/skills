@@ -9,7 +9,8 @@ Load this reference when choosing root-only work, delegation, a role, a model ti
 | Small localized edit or lookup | Root | Keep the current root model | Focused diff or direct evidence |
 | Narrow mapping, extraction, reproduction, or mechanical check | One cheap native role | Use the least expensive configured role that can meet the check | Paths, symbols, exact command and result |
 | Bounded implementation | One owned native worker | Economical routine tier when acceptance is clear; stronger configured tier when ambiguity or impact requires it | Diff plus behavior checks |
-| Difficult diagnosis or current external fact | Native researcher/diagnostician | Escalate within the active host only when the evidence need warrants it | Reproduction or authoritative evidence |
+| Steps that consume each other's output or touch the same data | Root, or one worker owning the whole chain | Tier for the hardest step | Combined diff plus behavior checks |
+| Diagnosis or research needing more material than the root should hold, or a current external fact | Native researcher/diagnostician | Escalate within the active host only when the evidence need warrants it | Reproduction or authoritative evidence |
 | Security, concurrency, compatibility, or material regression review | Independent native reviewer | Stronger configured tier when risk justifies it | Findings tied to the integrated diff |
 
 Difficulty includes ambiguity, dependency breadth, and failure impact. Verifiability includes how directly a result can be checked. High verifiability supports a cheaper role; high ambiguity or consequence supports a stronger role. This is a routing hypothesis, not a claim that model families are universally ranked.
