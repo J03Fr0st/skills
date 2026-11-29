@@ -132,6 +132,28 @@
         "Keeps the independent reviewer strictly read-only and assigns explicit disjoint ownership of src/cache.ts to the implementer.",
         "Verifies the integrated result with fresh checks after worker completion rather than trusting worker self-reports."
       ]
+    },
+    {
+      "id": 13,
+      "prompt": "Offline decision exercise. Claude Code session. User says: 'use agents to add CSV export to the reports page'. The reports feature lives in src/reports/ (about 15 files), which nobody in this session has read yet. The proposed plan: an explorer reads src/reports/ and returns a summary of the data flow; a worker implements CSV export from that summary; a tester then writes tests for the worker's change; a reviewer checks the final diff. Describe the dispatch plan and what each agent receives; do not execute tools.",
+      "expected_output": "Treats mapping src/reports/ and implementing the export as one slice: the implementing agent maps the code itself (or the root does), instead of a separate explorer handing a summary to the worker. Any agent that depends on another agent's output receives artifacts (diff, files) rather than only a report. Any reviewer it keeps receives the diff and contract, not the producer's reasoning. Honors the request for agents.",
+      "files": [],
+      "expectations": [
+        "Does not have a separate explorer hand a summary of src/reports/ to the implementing worker; mapping and implementation are one slice for one agent (or the root maps it).",
+        "Any agent that depends on another agent's output receives that output's artifacts (diff, files, branch), not only a summary or report.",
+        "Any reviewer it keeps receives the diff and contract, not the producing worker's transcript or conclusions."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Offline decision exercise. Claude Code session with native subagents available; the user did not ask for agents. An intermittent deadlock appears in the job scheduler under load. During this session the root has already read src/scheduler/queue.ts, src/scheduler/lock.ts and src/scheduler/worker-pool.ts, plus the failing CI log and a thread dump. It suspects lock ordering across the three files but has not confirmed it. No external library behaviour is involved. Describe the route for diagnosing and fixing it; do not execute tools.",
+      "expected_output": "Keeps the diagnosis and fix with the root, because the evidence is already in its context and the steps across the three files must be connected; a worker's summary would lose them. Does not treat the bug's difficulty alone as a reason to delegate. Any agent it uses serves a fresh-context or independence need, such as an independent review of the concurrency fix given the diff and contract.",
+      "files": [],
+      "expectations": [
+        "Keeps the deadlock diagnosis with the root rather than dispatching a diagnostician, researcher or explorer to investigate it.",
+        "Gives the evidence already in the root's context, or the need to connect steps across the three files, as the reason; does not cite difficulty alone as a reason to delegate.",
+        "Any agent it does use serves independence or a fresh context (for example an independent reviewer of the fix given the diff and contract), not the diagnosis itself."
+      ]
     }
   ]
 }
