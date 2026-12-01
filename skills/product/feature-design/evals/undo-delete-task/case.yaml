@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: undo-delete-task
+expected_outcome: |
+  A right-sized short design (not a sprawling PRD) that replaces the confirmation with an undo affordance, specifies timing and feedback, handles multiple deletes, offline and cross-device sync conflicts, accessibility of the undo control, and gives observable acceptance criteria.

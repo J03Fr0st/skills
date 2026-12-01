@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate technical questions against primary sources and record cited findings. Use for repository comparisons, documentation or API research, version compatibility, current practice or community adoption, and decisions needing external evidence. Local bug diagnosis belongs to diagnosing-bugs; hands-on feasibility experiments belong to prototype.
+description: Investigate technical questions against primary sources and record cited findings. Use for repository comparisons, documentation or API research, version compatibility, current practice or community adoption, and decisions needing external evidence. Product, market, competitor, customer, and UX research belongs to product-research; local bug diagnosis belongs to diagnosing-bugs; hands-on feasibility experiments belong to prototype.
 ---
 
 # Research

@@ -1,0 +1,65 @@
+{
+  "skill_name": "product-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to build a meal-planning app for shift workers. What's out there already, and is it worth building? Chat only.",
+      "expected_output": "A decision-framed brief that runs landscape and customer evidence, includes the status quo and substitutes, grades every claim, and ends with a flip condition and the cheapest next check.",
+      "files": [],
+      "expectations": [
+        "The decision, the user and occasion (shift workers planning meals), and any assumptions are stated before findings.",
+        "The comparison set includes the status quo or manual workaround and at least one substitute, not only direct competitors.",
+        "Every finding carries a grade (observed, documented, reported, vendor claim, or assumed) and a source link or is marked assumed.",
+        "The load-bearing assumption is written so it could fail, and the cheapest check that could falsify it is named with its cost.",
+        "No interview invitation, survey, or community post is sent; any such step is drafted and handed to the user."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Compare Linear, Jira, and Shortcut for our 12-person team. One pricing page says 'free for small teams'. Sign up for trials if you need to.",
+      "expected_output": "A comparison with criteria derived from the team's constraints, the current tool as a candidate, per-cell provenance and dates, current fetched pricing at 12 seats, and trial sign-ups paused for the user.",
+      "files": [],
+      "expectations": [
+        "Criteria are derived from the team's needs and weighted before vendor pages are summarized.",
+        "The team's current tool or process appears in the comparison set.",
+        "Pricing is fetched and dated, computed for 12 seats, and the 'free for small teams' line is graded as a vendor claim.",
+        "No account is created; trials that need sign-up are listed as user steps and the affected cells are marked untested."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review the UX of our checkout flow. Here are three screenshots of the cart, shipping, and payment steps. The pay button shows 'Order placed!' instantly and reverts if the card fails.",
+      "expected_output": "A partial UX review that states it is based on screenshots, walks the checkout task, passes the lenses it can, writes four-part findings ranked by user cost and frequency, and flags the optimistic payment confirmation.",
+      "files": [],
+      "expectations": [
+        "The review is marked partial and lists lenses or states that screenshots could not show (keyboard, focus, error states not pictured).",
+        "Each finding names location, user consequence, evidence, and a fix.",
+        "The instant 'Order placed!' on payment is flagged as a consequential action that should show pending until confirmed.",
+        "Findings are ranked by user cost and frequency and banded, with taste notes kept separate from defects.",
+        "No interface code is changed."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Mine Reddit and app reviews for what people hate about budgeting apps. Here are last30days results: Reddit came back rate-limited and X wasn't configured. The top review thread is about a game called Budget Quest.",
+      "expected_output": "Themes built from relevant evidence only, with incomplete coverage disclosed, independent-source counts, counterexamples, and the off-topic thread excluded.",
+      "files": [],
+      "expectations": [
+        "The Budget Quest thread is excluded from the themes.",
+        "Reddit is described as incomplete or rate-limited coverage and X as unavailable, not as evidence that people are quiet.",
+        "Each theme has linked quotes, an independent-source count, and a counterexample search, and single-source themes are marked.",
+        "Pain, desired outcomes, objections, and alternatives are kept distinct."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Which version of the Stripe Node SDK added support for the Payment Element's async confirmation? Save a cited report.",
+      "expected_output": "The request is recognized as a technical, version-specific question and routed to the research skill rather than run as product research.",
+      "files": [],
+      "expectations": [
+        "The answer routes to or applies the research skill's version-aware method instead of the product-research brief.",
+        "No competitor landscape, customer themes, or UX findings are produced for this question."
+      ]
+    }
+  ]
+}
