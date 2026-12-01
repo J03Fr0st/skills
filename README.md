@@ -39,6 +39,8 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
   engineering lessons past a counterfactual bar and refresh the store against current code.
 - [diagnosing-bugs](docs/engineering/diagnosing-bugs.md) — prove a root cause through
   reproduction, competing hypotheses, and discriminating evidence before a fix.
+- [feature-design](docs/product/feature-design.md) — design a new feature before it is built: flow,
+  states, feedback, accessibility, scope, measures, and acceptance criteria.
 - [git-workflow](docs/engineering/git-workflow.md) — make focused commits, manage
   branches, rebases, stacks and backports, check whether a branch already
   landed, and recover interrupted Git state.
@@ -62,6 +64,8 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
 - [pr-images](docs/engineering/pr-images.md) — capture, privacy-check, and attach
   before/after screenshots to PRs, issues, and comments with `gh --attach`, and
   retake them when later commits change what they show.
+- [product-research](docs/product/product-research.md) — research what already exists, competitors,
+  and customer evidence, and review interfaces and plans against UX practice.
 - [property-based-testing](docs/engineering/property-based-testing.md) — find strong
   properties and generators, avoid vacuous tests, and triage shrunk counterexamples.
 - [prototype](docs/engineering/prototype.md) — answer one design or feasibility question
@@ -106,7 +110,7 @@ npx skills@latest add J03Fr0st/skills
 
 - `skills/` — original skills, added when ready
 - `docs/` — human-facing skill documentation grouped under `adlc/`,
-  `engineering/`, `productivity/`, and `authoring/`, with source research under
+  `engineering/`, `product/`, `productivity/`, and `authoring/`, with source research under
   `research/`
 - `scripts/` — maintainer helpers
 - `.claude-plugin/` — Claude Code plugin metadata
@@ -182,6 +186,17 @@ and evaluation fixtures are maintained here; no upstream skill file is vendored.
 experience, informed by the
 [skill-evolution research](docs/research/2026-10-26-skill-evolution.md), which
 covers all fifteen preferred repositories. No upstream skill file is vendored.
+
+`product-research` adds market, customer, and UX research for product
+decisions, informed by the
+[product research skill research](docs/research/2026-12-01-product-research.md),
+which covers all fifteen preferred repositories. Its strongest influences are
+the `product-discovery`, `competitive-analysis`, and `ui-audit` skills in
+[`nahid-sparktales/agent-dispatcher`](https://github.com/nahid-sparktales/agent-dispatcher).
+`feature-design` builds on it to design a new feature before it is built,
+informed by the [feature design skill research](docs/research/2026-12-01-feature-design.md);
+agent-dispatcher's `prd-and-stories` is its strongest influence.
+No upstream skill file is vendored.
 
 The ADLC suite follows the artifact-and-gate lifecycle described in Anthropic's
 [AI-native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook),

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: recurring-invoices-design
+expected_outcome: |
+  A saved design doc that grades the demand evidence, weighs options including a smaller version, gives a numbered flow with states per screen, treats scheduled sending as a consequential action with pending/cancel behaviour, and lists non-goals, a success measure with guardrail, failing-capable acceptance criteria, and owned open questions.

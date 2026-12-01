@@ -61,6 +61,8 @@
     "./skills/engineering/verification-before-completion",
     "./skills/productivity/grilling",
     "./skills/productivity/handoff",
+    "./skills/product/feature-design",
+    "./skills/product/product-research",
     "./skills/skill-evolve",
     "./skills/writing-for-agents",
     "./skills/writing-for-humans"

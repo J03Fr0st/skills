@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: share-playlist-no-account
+expected_outcome: |
+  A design doc that handles students without accounts, covers link privacy and permissions, specifies states for each screen (including expired or revoked links), accessibility requirements, a first-release cut with non-goals, and observable acceptance criteria.

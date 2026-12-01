@@ -12,6 +12,8 @@ Start from the question or outcome you have. Most skills can be selected by the 
 | Plan dependent work across sessions | [planning-and-task-breakdown](engineering/planning-and-task-breakdown.md) | Verifiable slices, dependencies, and ready frontier |
 | Plan a team sprint, backlog points, or tickets | [sprint-planning](engineering/sprint-planning.md) | Sprint goal, capacity, stories and spikes, and reference-anchored points |
 | Research an API, approach, or current practice | [research](engineering/research.md) | Cited findings and evidence limits |
+| Design a new feature before building it | [feature-design](product/feature-design.md) | A design doc with flow, states, scope, measures, and acceptance criteria |
+| Research competitors, customers, or a product's UX | [product-research](product/product-research.md) | A graded decision brief with a flip condition and next check |
 | Stress-test a consequential decision | [grilling](productivity/grilling.md) | Confirmed understanding and owned unknowns |
 | Test invariants across many generated inputs | [property-based-testing](engineering/property-based-testing.md) | Strong properties, generators, and triaged counterexamples |
 | Record or prune a lesson worth keeping | [compound-learnings](engineering/compound-learnings.md) | One durable lesson, or a refreshed lesson store |
