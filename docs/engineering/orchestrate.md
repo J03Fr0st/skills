@@ -30,6 +30,8 @@ The definitions use `orchestrate-` names to coexist with existing roles. There i
 
 ## How it chooses work and models
 
+Work stays with the root by default. One context can connect steps that a worker's summary loses, and each dispatch adds a nested model loop. The root delegates a slice only when it needs a fresh context it can throw away (independent parallel work, or reading so much that the root's context would degrade), when it needs independence (a review or check that must not see the producer's reasoning), or when the user or repository rules require agents. Slices are split by context, not by role: steps that use each other's output or touch the same data go to one worker. A dependent worker gets the earlier worker's diff or files, not just its report, and every worker returns the same shape: status, artifacts, evidence, open decisions and skills loaded.
+
 The root first checks the available native tools, role definitions, model catalog and governing instructions. An explicit user or repository profile wins over an economical default. The selected root model remains unchanged.
 
 Routing considers ambiguity, failure impact and how easily the result can be checked. Narrow extraction can use a fast model; difficult diagnosis and consequential review justify stronger reasoning. Availability is checked in the active host, so a model mentioned in a template is not treated as proof of access.
@@ -58,7 +60,7 @@ Model selection does not expand permissions. Setup, profile changes and installa
 
 ## Evaluation and design basis
 
-The [evaluation cases](../../skills/engineering/orchestrate/evals/evals.json) cover small-task routing, forced model overrides, interrupted writers, locked roles, stale verification, unavailable native tools, shared-schema dependencies, repeated failure and worktree isolation on a feature branch. Offline scenario evaluations test decisions; live native dispatch and repeated task benchmarks are needed to establish model identity, correctness and usage improvements.
+The [evaluation cases](../../skills/engineering/orchestrate/evals/evals.json) cover small-task routing, forced model overrides, interrupted writers, locked roles, stale verification, unavailable native tools, shared-schema dependencies, repeated failure, worktree isolation on a feature branch, collapsing an explorer-to-worker chain into one worker, and keeping an in-context multi-file diagnosis with the root. Offline scenario evaluations test decisions; live native dispatch and repeated task benchmarks are needed to establish model identity, correctness and usage improvements.
 
 See the [skill validation record](../research/2026-09-26-model-orchestration/skill-validation.md) and [native agent validation](../research/2026-09-26-model-orchestration/native-agents-validation.md) for the checks performed and their limits.
 
@@ -67,3 +69,5 @@ The [research report](../research/2026-09-26-model-orchestration/README.md) and 
 The [2026-10 source sweep](../research/2026-10-06-source-repos-sweep.md) adds file-based worker results, returning only a path, from EveryInc's `ce-compound`.
 
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) adds fresh-context workers with consolidated scope (Matt Pocock's subagent change, Cursor pstack's `poteto-mode`), batching same-shape edits and one fixer for a review's findings (Superpowers' `subagent-driven-development`), reasoning-blind verification (Trail of Bits' `patching-bugs`), a capped fix loop with recorded rulings, and a final list of rulings with their cost if wrong (Superpowers).
+
+The [2026-11-30 fold research](../research/2026-11-30-orchestrate-fold-subagents.md) adds the root-only default, the three delegation cases, splitting by context, artifact-first handoffs and the shared return shape, from Anthropic's article on folding subagents into the main agent loop, supported by Superpowers' `dispatching-parallel-agents` and Addy Osmani's orchestration patterns.

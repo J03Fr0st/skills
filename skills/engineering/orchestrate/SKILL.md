@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Coordinate non-trivial engineering work with bounded native subagents when independent execution, difficult diagnosis, current research, or an independent review materially helps. Use when asked to use subagents, run slices in parallel, delegate to workers, or install/configure orchestrate agents. Keep small, local, readily verifiable work with the root agent; slicing belongs to planning-and-task-breakdown, local execution to implement, and isolated checkouts to git-worktrees.
+description: Coordinate non-trivial engineering work with bounded native subagents when independent parallel work, context-heavy research or investigation, or an independent review materially helps. Use when asked to use subagents, run slices in parallel, delegate to workers, or install/configure orchestrate agents. Keep small, local, readily verifiable work with the root agent; slicing belongs to planning-and-task-breakdown, local execution to implement, and isolated checkouts to git-worktrees.
 ---
 
 # Orchestrate
@@ -24,14 +24,20 @@ Treat the host's native tool schema, configured roles, model catalog, permission
 
 Read [references/routing.md](references/routing.md) when deciding whether to delegate or which role/model tier to request.
 
-Keep the work root-only when it is small, localized, and readily checked in the current context. Delegate when there is an independent bounded slice, useful parallel work, difficult diagnosis or research, a material independent review, or an explicit request for agents. Split by observable outcome and dependency; keep shared contracts and architecture decisions with the root.
+Default to root-only: one context connects steps that a worker's summary loses, and every dispatch adds a nested loop. Delegate a slice only when it needs:
+
+- **a fresh, discardable context:** independent parallel work, or reading so much material (wide search, long logs, external research) that the root's context would degrade;
+- **independence:** a review or verification that must not see the producer's reasoning;
+- **compliance:** the user or repository rules require agents.
+
+Split by context, not by role: each slice needs little from the rest of the run and returns a compact result. Slices that consume each other's output, touch the same data, or always run together are one slice for one worker or the root. Keep shared contracts and architecture decisions with the root.
 
 **Complete when:** the route is `root-only` or a list of ready slices with dependencies and ownership.
 
 ## 3. Dispatch real bounded work
 
 - **Real native calls only:** Call the active harness's native spawn/subagent tool before doing that slice in the root. A plan, simulated transcript, or narration is not a spawn. Dispatch independent ready slices together; serialize dependent slices. Batch the same small edit repeated across files into one contract for one worker and review it as one diff.
-- **Fresh context with consolidated scope:** Start every worker with a fresh context window, not a fork of the root conversation, passing the original contract, every later directive, and any earlier worker's report and branch (including fix rounds, follow-ups, and retries). Resume an existing worker only when the new work needs state that lives inside it and is costly to move, such as uncommitted changes or a running process; chained resumes can drop directives silently.
+- **Fresh context with consolidated scope:** Start every worker with a fresh context window, not a fork of the root conversation, passing the original contract, every later directive, and any earlier worker's artifacts (diff, files, branch) ahead of its lossy report, including for fix rounds, follow-ups, and retries. Resume an existing worker only when the new work needs state that lives inside it and is costly to move, such as uncommitted changes or a running process; chained resumes can drop directives silently.
 - **Contract shape:** Give every worker outcome and constraints while leaving method to the worker:
 
 ```text
@@ -41,6 +47,7 @@ Applicable skills: exposed identifiers or exact SKILL.md paths; required versus 
 Files/subsystem owned; files that must not change:
 Prerequisites:
 Expected artifact and acceptance criteria:
+Return shape: status (completed/blocked/failed); artifacts by path or diff; evidence; open decisions for the root; skills loaded/missing:
 Role, requested model and effort when the native schema supports them:
 Inherited tools/permissions:
 Deadline and stall recovery (what the root does if it passes or the dispatch returns nothing):

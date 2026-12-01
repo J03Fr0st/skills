@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0
+
+### Minor Changes
+
+- [#84](https://github.com/J03Fr0st/skills/pull/84) [`986080e`](https://github.com/J03Fr0st/skills/commit/986080e050199997710b4304c2ed815078f476e7) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - `orchestrate` now keeps work with the root by default and delegates only for a fresh, discardable context (parallel work or context-heavy reading), an independent review or check, or a user or repository requirement. Slices are split by context rather than role, so chained steps that consume each other's output go to one worker; dependent workers receive artifacts ahead of reports; and the worker contract gains a shared return shape.
+
 ## 0.16.0
 
 ### Minor Changes
