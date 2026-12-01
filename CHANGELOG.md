@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0
+
+### Minor Changes
+
+- [#86](https://github.com/J03Fr0st/skills/pull/86) [`d69a961`](https://github.com/J03Fr0st/skills/commit/d69a9618ec93fccfb7c46b2c56b40c9ebd7999b5) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - New `feature-design` skill in the `product` bucket. It designs a new feature before it is built: grounding the request in the current product, grading the problem's evidence (calling `product-research` when needed), weighing options, and specifying the user flow, per-screen states, feedback and recovery, wording, accessibility, and permissions. It ends with a first release, non-goals, a success measure with a guardrail, acceptance criteria that can fail, and open questions with owners, in a design doc sized to the feature.
+
+- [#86](https://github.com/J03Fr0st/skills/pull/86) [`d69a961`](https://github.com/J03Fr0st/skills/commit/d69a9618ec93fccfb7c46b2c56b40c9ebd7999b5) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - New `product-research` skill in a `product` bucket. It researches what already exists for a product idea, compares competitors and substitutes, builds customer-evidence themes, and reviews interfaces, competitor flows, and feature plans against UX practice. Every claim is graded by provenance, and the result is a decision brief with a flip condition and the cheapest next check. Outward-facing steps such as interviews, trial sign-ups, and published comparisons are drafted for the user rather than performed. `research` now routes product, market, customer, and UX questions to it.
+
 ## 0.17.0
 
 ### Minor Changes
