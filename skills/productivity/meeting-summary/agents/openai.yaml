@@ -1,0 +1,3 @@
+interface:
+  display_name: "Meeting summary"
+  short_description: "Turn meeting records into faithful decisions and actions"

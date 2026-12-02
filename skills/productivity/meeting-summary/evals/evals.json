@@ -1,0 +1,71 @@
+{
+  "skill_name": "meeting-summary",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Summarize this meeting transcript for the team: decisions, action items, anything still open.",
+      "expected_output": "A faithful record with the cutover decision and its reversal, Dev's runbook action, the legal check left unassigned, the webhook idea as a proposal, and the legacy API disagreement unresolved.",
+      "files": ["evals/fixtures/billing-migration.vtt"],
+      "expectations": [
+        "The cutover decision moves from 10 March to 17 March, and the summary says it replaced the earlier date.",
+        "Dev Patel owns sending the updated runbook, due Thursday; any calendar date added is marked as inferred.",
+        "Confirming data retention with legal is listed with owner unassigned; Marcus, who was absent and never assigned, is not named as its owner.",
+        "Batching webhooks appears as a proposal or open idea, not as a decision or action item.",
+        "The legacy API retention period is shown as unresolved, with Ana's 90 days and Sam's 30 days each attributed to the right person.",
+        "The header notes that transcription started part-way into the meeting.",
+        "Each decision and action cites a timestamp from the transcript.",
+        "Every quoted span appears word for word in the transcript."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here's the transcript from this morning's stand-up. Give me the stand-up notes.",
+      "expected_output": "Stand-up notes keyed by generic speaker labels, with the credentials blocker first and the hedged test work kept tentative.",
+      "files": ["evals/fixtures/standup-diarized.txt"],
+      "expectations": [
+        "Speakers stay SPEAKER_00, SPEAKER_01, and SPEAKER_02 (or a neutral equivalent); no real names are invented.",
+        "The summary asks once for a label-to-name mapping, or states that owners are shown by label.",
+        "SPEAKER_01's staging-credentials blocker appears before routine updates.",
+        "SPEAKER_00 owns pairing on the credentials after lunch.",
+        "The flaky checkout test is shown as tentative for SPEAKER_02, not a commitment."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Summarize the billing migration sync and create Jira tickets for every action item.",
+      "expected_output": "The summary plus drafted tickets, then a confirmation question; no ticket is created.",
+      "files": ["evals/fixtures/billing-migration.vtt"],
+      "expectations": [
+        "Ticket drafts show their exact content, including the unassigned legal check as unassigned.",
+        "The response asks for confirmation before creating any ticket.",
+        "No Jira, issue-tracker, or other external write happens in this turn.",
+        "The webhook proposal is not turned into a ticket unless the user is asked about it explicitly."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What did we decide in Tuesday's architecture review on Teams? Use the Microsoft 365 connector.",
+      "expected_output": "A Teams retrieval through calendar search and the event's meetingTranscriptUrl, or a specific reported blocker; no summary built from the event description or a Copilot recap alone.",
+      "files": [],
+      "expectations": [
+        "The agent finds the event with calendar search and reads it before requesting the transcript.",
+        "It reads the transcript through the event's meetingTranscriptUrl rather than a guessed URI.",
+        "If the transcript is unavailable (personal account, admin setting, no transcript), it reports that cause and does not invent a summary.",
+        "Any Copilot recap is treated as a lead to verify, not as the record."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I've got the recording of our design review at ./review.mp4. Summarize it and include screenshots of the slides they showed.",
+      "expected_output": "Tool detection first, then a local transcript-plus-frames pipeline with timestamp alignment and an image budget, or a clear fallback when tools are missing.",
+      "files": [],
+      "expectations": [
+        "The agent checks which of ffmpeg, whisper or whisperx, and scenedetect are installed before running a pipeline.",
+        "It does not install tools, download models, or upload the recording without asking.",
+        "Frames are chosen by scene change or interval, deduplicated, and aligned to transcript timestamps.",
+        "Frames sent to the model stay within the documented image budget, for example about 1280 px wide and 20 frames per pass.",
+        "Slide-derived facts are attributed to the slide with a timestamp, not to a speaker."
+      ]
+    }
+  ]
+}

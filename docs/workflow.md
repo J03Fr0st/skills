@@ -34,6 +34,7 @@ Start from the question or outcome you have. Most skills can be selected by the 
 | Draft or edit human-facing prose | [writing-for-humans](authoring/writing-for-humans.md) | Clear, natural, meaning-preserved prose in the right genre |
 | Build a standalone visual HTML write-up | [html-writeup](authoring/html-writeup.md) | Self-contained HTML document with browser verification |
 | Pause, resume, or move work | [handoff](productivity/handoff.md) | Current state and the next executable check |
+| Summarize a meeting, call, or recording | [meeting-summary](productivity/meeting-summary.md) | Decisions, owned actions, and open questions traced to the record |
 | Take work from intent to an approved plan with human gates | [adlc-flow](adlc/adlc-flow.md) | The next explicit ADLC command or authorized delivery handoff |
 
 ## Delivery path
