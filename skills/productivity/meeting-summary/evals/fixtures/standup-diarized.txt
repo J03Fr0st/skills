@@ -1,0 +1,5 @@
+[00:00:02.0 - 00:00:08.5] SPEAKER_00: Okay, quick stand-up. Yesterday I finished the export fix and merged it.
+[00:00:09.1 - 00:00:16.4] SPEAKER_01: I'm blocked on the staging credentials. I need someone from ops to rotate them.
+[00:00:17.0 - 00:00:22.9] SPEAKER_00: I'll pair with you after lunch on the credentials.
+[00:00:23.5 - 00:00:31.2] SPEAKER_02: Today I'm on the onboarding emails. Might also look at the flaky checkout test if I have time.
+[00:00:31.8 - 00:00:34.0] SPEAKER_00: Great, that's everyone.

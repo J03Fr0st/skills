@@ -1,0 +1,59 @@
+WEBVTT
+
+NOTE Billing migration sync, meeting date 2026-03-02. Attendees in the meeting: Ana Ruiz, Dev Patel, Sam Cho.
+
+1
+-00:00:02.100 --> 00:00:03.900
+<v Ana Ruiz>so that's where the cutover stands.</v>
+
+2
+00:00:04.200 --> 00:00:11.800
+<v Ana Ruiz>Last week we said the cutover would be the 10th of March. Given the reconciliation bugs, I want to move it to the 17th.</v>
+
+3
+00:00:12.300 --> 00:00:15.100
+<v Sam Cho>Agreed, the 17th is safer.</v>
+
+4
+00:00:15.600 --> 00:00:18.000
+<v Dev Patel>Fine by me. The 17th it is.</v>
+
+5
+00:00:18.400 --> 00:00:26.900
+<v Ana Ruiz>Okay, cutover moves to the 17th. Dev, can you update the runbook for the new date?</v>
+
+6
+00:00:27.300 --> 00:00:31.200
+<v Dev Patel>Yes, I'll send the updated runbook by Thursday.</v>
+
+7
+00:00:32.000 --> 00:00:41.500
+<v Sam Cho>On webhooks, maybe we could batch them to cut the retry storms, I'm not sure it's worth it yet.</v>
+
+8
+00:00:42.000 --> 00:00:45.400
+<v Ana Ruiz>Interesting, let's think about it.</v>
+
+9
+00:00:46.100 --> 00:00:56.800
+<v Ana Ruiz>Next, the legacy API. I think we keep it running for 90 days after cutover so partners have time to move.</v>
+
+10
+00:00:57.200 --> 00:01:06.900
+<v Sam Cho>I disagree. Thirty days is plenty, and every extra month costs us a second on-call rotation.</v>
+
+11
+00:01:07.400 --> 00:01:12.000
+<v Ana Ruiz>We won't settle that today. Let's come back to it.</v>
+
+12
+00:01:12.500 --> 00:01:22.300
+<v Dev Patel>Someone needs to confirm the data retention rules with legal before we delete the old invoices.</v>
+
+13
+00:01:22.800 --> 00:01:30.100
+<v Sam Cho>Marcus will probably want to own the legal question, but he's out today.</v>
+
+14
+00:01:30.600 --> 00:01:34.000
+<v Ana Ruiz>Okay. Anything else? No? Thanks all.</v>

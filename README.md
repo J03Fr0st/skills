@@ -54,6 +54,9 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
   with diagrams, tables, and code, verified in a real browser.
 - [implement](docs/engineering/implement.md) — execute authorized changes in coherent,
   repository-safe slices and hand off fresh completion evidence.
+- [meeting-summary](docs/productivity/meeting-summary.md) — turn transcripts, recordings,
+  or notes into a faithful record of decisions, owned actions, and open disagreements,
+  including Teams transcripts and video with screenshots.
 - [orchestrate](docs/engineering/orchestrate.md) — route bounded work to native
   Claude Code or Codex agents with task-appropriate models and verified integration.
 - [planning-and-task-breakdown](docs/engineering/planning-and-task-breakdown.md) — turn clear

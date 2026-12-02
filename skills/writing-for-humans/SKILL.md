@@ -1,6 +1,6 @@
 ---
 name: writing-for-humans
-description: Write and revise human-facing prose so it is clear, specific, natural, and faithful to the author's intent and genre. Use for emails, chat messages (Teams, Slack), catch-ups, articles, reports, documentation, announcements, talks, and other prose when the user asks to draft, diagnose, edit, rewrite, make writing less formulaic or less AI-like, sound more natural or direct, or match a supplied voice. Do not use for agent instructions such as skills or AGENTS.md (use writing-for-agents), code-only work, verbatim transcription, or translation without editorial changes.
+description: Write and revise human-facing prose so it is clear, specific, natural, and faithful to the author's intent and genre. Use for emails, chat messages (Teams, Slack), catch-ups, articles, reports, documentation, announcements, talks, and other prose when the user asks to draft, diagnose, edit, rewrite, make writing less formulaic or less AI-like, sound more natural or direct, or match a supplied voice. Do not use for agent instructions such as skills or AGENTS.md (use writing-for-agents), summarizing a meeting transcript, recording, or notes (use meeting-summary), code-only work, verbatim transcription, or translation without editorial changes.
 ---
 
 # Writing for humans
