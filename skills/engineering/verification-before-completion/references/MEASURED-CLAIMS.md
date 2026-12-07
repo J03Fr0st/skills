@@ -56,13 +56,22 @@ more checks apply to evals:
   loaded, on the same inputs, so a gain is measured against nothing as well as
   against the other variant.
 - **A checked judge.** A model judge comes from a different model family than
-  every arm, is checked against hand-labelled outputs before its scores count,
-  and sees anonymised labels, never the arm's name or model.
+  every arm, is checked against hand-labelled outputs and two calibration
+  controls (a known-degraded pair the intact side must win, and an identical
+  pair that must tie) before its scores count, and sees anonymised labels, never
+  the arm's name or model.
+- **Order-swap blinding and leak scrubbing.** Judge every pair in both orders
+  (A/B and B/A); count a pair decisive only when both orders pick the same side,
+  and report the flip rate. Scrub arm names, skill names, and self-identifying
+  markers (such as mode banners or "UNREVIEWED" labels) from judged files and
+  rendered output so the judge cannot unblind the pair.
 - **A planted zero.** Any count the results may report as zero, such as
   "no regressions", needs a fixture that holds at least one case, shown to be
   found.
-- **Frozen terms.** Write the pass bar, arms, and stop rules before the first
-  scored run. Changing them afterwards starts a new eval.
+- **Frozen terms and honest denominators.** Write the pass bar, arms, and stop
+  rules before the first scored run. Changing them afterwards starts a new eval.
+  Never stop early because one side is ahead; keep failed runs, ties, and order
+  flips in the reported denominator.
 
 ## Report
 

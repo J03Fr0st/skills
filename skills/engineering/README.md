@@ -12,6 +12,7 @@ See the [workflow map](../../docs/workflow.md) for entry points and handoffs.
 - [compound-learnings](../../docs/engineering/compound-learnings.md) - capture durable engineering lessons past a counterfactual bar and refresh the store against current code.
 - [diagnosing-bugs](../../docs/engineering/diagnosing-bugs.md) - establish root causes through reproduction, hypotheses, and discriminating evidence before remediation.
 - [coding-standards](../../docs/engineering/coding-standards.md) - apply project conventions with shared rules and conditional backend and frontend guidance.
+- [formal-verification](../../docs/engineering/formal-verification.md) - formally verify stateful logic, invariants, liveness, and seams with honest proof levels, mutation checks, and drift upkeep.
 - [implement](../../docs/engineering/implement.md) - execute authorized changes in coherent slices while preserving repository state and user authority.
 - [git-workflow](../../docs/engineering/git-workflow.md) - make focused commits, manage branches and integration, check whether a branch already landed, and recover interrupted Git state.
 - [git-worktrees](../../docs/engineering/git-worktrees.md) - select, prepare, retire, and recover isolated checkouts.

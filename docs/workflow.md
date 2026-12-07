@@ -16,6 +16,7 @@ Start from the question or outcome you have. Most skills can be selected by the 
 | Research competitors, customers, or a product's UX | [product-research](product/product-research.md) | A graded decision brief with a flip condition and next check |
 | Stress-test a consequential decision | [grilling](productivity/grilling.md) | Confirmed understanding and owned unknowns |
 | Test invariants across many generated inputs | [property-based-testing](engineering/property-based-testing.md) | Strong properties, generators, and triaged counterexamples |
+| Formally verify stateful logic, seams, or protocols | [formal-verification](engineering/formal-verification.md) | Six properties, model/mutation checks, honest proof levels, and sync ledger |
 | Record or prune a lesson worth keeping | [compound-learnings](engineering/compound-learnings.md) | One durable lesson, or a refreshed lesson store |
 | Improve a skill from what went wrong in a session | [skill-evolve](authoring/skill-evolve.md) | Candidate edits tested against the current skill, applied after approval |
 | Try an uncertain design or feasibility idea | [prototype](engineering/prototype.md) | A reproducible experiment and observation |

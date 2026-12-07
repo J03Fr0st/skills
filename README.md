@@ -41,6 +41,9 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
   reproduction, competing hypotheses, and discriminating evidence before a fix.
 - [feature-design](docs/product/feature-design.md) — design a new feature before it is built: flow,
   states, feedback, accessibility, scope, measures, and acceptance criteria.
+- [formal-verification](docs/engineering/formal-verification.md) — formally verify
+  stateful logic, workflows, invariants, liveness, and block seams with honest
+  proof levels, mutation strength checks, and drift upkeep.
 - [git-workflow](docs/engineering/git-workflow.md) — make focused commits, manage
   branches, rebases, stacks and backports, check whether a branch already
   landed, and recover interrupted Git state.
@@ -208,3 +211,13 @@ with per-work-item folders informed by the Conductor plugin in
 `grilling` and `planning-and-task-breakdown` skills; the
 [ADLC research](docs/research/2026-09-26-adlc.md) records every preferred source
 consulted. No upstream skill file is vendored.
+
+`formal-verification` adds lightweight formal verification for stateful logic,
+seams, mutation strength, and stale-proof upkeep, informed by the
+[2026-12 `100x-engineer-skill` review](docs/research/2026-12-07-100x-engineer-skill-review.md),
+which covers all sixteen preferred repositories. Its strongest influences are
+[`DeadInternetStudios/100x-engineer-skill`](https://github.com/DeadInternetStudios/100x-engineer-skill),
+`pstack/create-formal-verification-skill` and `maintain-formal-verification-skill`
+in [`cursor/plugins`](https://github.com/cursor/plugins), and `mutation-testing`
+in [`trailofbits/skills`](https://github.com/trailofbits/skills). No upstream
+skill file or script is vendored.

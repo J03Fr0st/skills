@@ -134,6 +134,8 @@ keeping a champion through unstable search from Sakana AI's
 
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) drops findings the current skill already fixes and weighs cumulative cost against the ongoing cost of an always-loaded line (EveryInc's `ce-retro`), spot-checks the judge against hand labels and adds an optional no-skill arm, and reports when the incumbent barely beats no skill (gstack's `eval-plan` and its retirement of `/investigate` after a no-gain eval).
 
+The [2026-12 `100x-engineer-skill` review](../research/2026-12-07-100x-engineer-skill-review.md) adds order-swap blind judging (A/B and B/A with flip reporting), scrubbing arm/skill-identifying labels before judging, and known-bad and identical calibration controls (`evals/PROTOCOL.md`).
+
 ## Resources
 
 - `skills/skill-evolve/SKILL.md` - the six steps, decision table, and red flags.

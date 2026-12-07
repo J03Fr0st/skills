@@ -19,6 +19,8 @@ Do not treat author-reported checks as independently verified evidence.
 
 When subagents are available, give the same review packet and fixed point to three parallel reviewers. Otherwise perform three isolated passes sequentially. Keep their candidate lists independent until validation. Every reviewer stays read-only and returns candidates; no reviewer delegates a further review.
 
+When running sequential passes on the same model without an external reviewer, write concrete falsifiable suspicions before reading author commit messages or explanations, and treat a zero-finding pass on a high-risk change as suspect: record what probes were tried and recheck from a second adversarial angle before declaring `No findings.`
+
 ### Defects pass
 
 Trace changed behavior through inputs, callers, state transitions, error paths, cleanup, retries, concurrency, persistence, and external effects. Check security and performance where the change creates a concrete exposure. Follow important call paths beyond the diff when necessary.
@@ -51,7 +53,7 @@ Combine the independent candidate lists, deduplicate them, then challenge every 
 
 When a command can settle a candidate, such as a failing test or a short reproduction, prefer that proof: rerun it and keep the candidate only when the output shows the failure. Give validation the candidate and the code, not the pass's reasoning, so the framing that produced it cannot carry over.
 
-Validation confirms or drops. A candidate that survived a review pass but that validation cannot confirm does not become a hedged finding; drop it, and carry it into residual risks only when the unresolved uncertainty is itself material. Agreement between passes is not confirmation — the same missing context can mislead every reviewer.
+Validation confirms or drops. A candidate that survived a review pass but that validation cannot confirm does not become a hedged finding; drop it, and carry it into residual risks only when the unresolved uncertainty is itself material. Agreement between passes is not confirmation — the same missing context can mislead every reviewer. When dropping a concrete candidate — especially if you are rejecting more than half of a reviewer's candidates — state the strongest case for the candidate before rejecting it with counter-evidence, guarding against builder defensiveness.
 
 Conflicting candidates require another evidence pass, not a compromise finding. A minority reviewer may be correct; evidence decides.
 
