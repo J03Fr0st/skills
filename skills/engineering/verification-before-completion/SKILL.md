@@ -40,7 +40,8 @@ Prefer direct evidence over proxies:
 | Documentation | Parser, renderer, link or literal check, and visual inspection when layout matters |
 | Configuration or migration | Parser or validator, dry run when faithful, and inspection of effective state or migration behavior |
 | External or deployed state | Read-back from the actual target system after an authorized write |
-| Visual interface | Render in the relevant viewport or application and inspect the changed states, including error and responsive states when in scope |
+| Visual interface | Render in the relevant viewport or application and inspect the changed states, including error and responsive states when in scope. Saving a screenshot file without viewing it is not visual evidence; if images cannot be viewed here, disclose that the screen was not inspected |
+| Formal or property check | State the proof level explicitly (`exhaustive`, `bounded`, or `sampled`), bounds, and assumptions; never call a `bounded` or `sampled` check "proven" and never claim liveness from a bounded search |
 | Performance or eval result | Representative measurement against a comparable baseline with method, run count, spread, and named limiter; read [references/MEASURED-CLAIMS.md](references/MEASURED-CLAIMS.md) |
 
 An exit code is not sufficient when a command can skip the decisive test, omit untracked fixtures, validate only syntax, or produce an artifact that still needs inspection. Confirm what actually ran.

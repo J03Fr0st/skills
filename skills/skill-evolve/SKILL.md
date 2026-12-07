@@ -127,9 +127,13 @@ incumbent as control, and script checks, are in `writing-for-agents`
   undecided, however good it looks.
 - **Judge.** Where a script cannot decide, use a judge that is blind to which
   arm produced the output, on a different model family from the one that
-  drafted the candidate. Spot-check its verdicts against a few outputs you have
-  labelled by hand before its scores count. If none is available, say so and
-  mark those verdicts as weaker evidence.
+  drafted the candidate. Judge each pair in both orders (A/B and B/A), count a
+  pair decisive only when both orders agree, and report flips. Scrub arm names,
+  skill names, and self-identifying output markers before judging so a skill's
+  own banner or wording cannot unblind the pair. Spot-check the judge against
+  hand-labelled outputs — plus a known-bad control pair and an identical pair
+  when practical — before its scores count. If no separate model family is
+  available, say so and mark those verdicts as weaker evidence.
 - **No-skill arm.** When the suite is cheap enough, also run it once with no
   version of the skill loaded. It shows whether the skill helps at all.
 

@@ -40,7 +40,7 @@ Word a yes-or-no or confirm question so that "yes" accepts your recommendation. 
 
 Before sending the round, remove any question whose wording, options, or recommendation could change based on another unanswered question in that round. For example, settle whether a webhook delivery system targets at-least-once or best-effort semantics before asking about retry backoff curves, dead-letter retention windows, or alert thresholds.
 
-Wait for the user's answers. Do not choose on their behalf or bury the recommendation in neutral option lists.
+Wait for the user's answers. Do not choose on their behalf or bury the recommendation in neutral option lists. When the user gives an uncertain reply ("not sure", "idk"), restate that same decision more concretely with the default attached rather than stacking a second question. Park off-frontier tangents in one line ("Parked: ...") and resurface them at a pause so they neither derail the current frontier nor get lost.
 
 **Complete when:** the user has answered the current frontier or explicitly deferred a branch.
 

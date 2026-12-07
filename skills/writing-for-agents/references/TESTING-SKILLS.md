@@ -159,7 +159,12 @@ the previous version, so snapshot it before editing. When testing catalog trigge
 Expectations must be objectively verifiable and worded so the result reads
 clearly later. Check them with a script wherever a script can decide, since
 scripts are faster, repeatable, and do not drift the way eyeballing does. Match
-the field names your harness expects; this library uses `expectations`.
+the field names your harness expects; this library uses `expectations`. When a
+blind model judge compares paired outputs instead of a script, judge each pair
+in both orders (A/B and B/A) and report position flips, scrub skill/arm names
+and self-identifying output markers before judging, and include a known-bad
+control pair and an identical pair to verify the judge can discriminate without
+inventing a winner.
 
 Some documents should not carry expectations at all. Writing style, design
 quality, and voice need human judgement, and forcing checkable statements onto

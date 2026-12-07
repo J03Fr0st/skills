@@ -1,0 +1,91 @@
+{
+  "skill_name": "formal-verification",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have a pure JS order-payment module (`pay`, `ship`, `deliver`, `cancel`, `refund`) where orders move through open -> paid -> shipped -> delivered or cancelled, and payments must be positive whole cents. Formally verify this module without adding heavy dependencies.",
+      "expected_output": "Isolates the pure functions, writes all six property kinds (state, transitions, preconditions with explicit refusal semantics, postconditions pinning every changed field, invariants, and liveness with fairness assumptions), chooses a dependency-free explicit-state checker calling the real functions, includes adversarial parameter values (zero, negative, fraction, past-limit), pairs with whole-result tests, proves the check can fail via planted defects, and reports an exhaustive proof level with bounds and assumptions.",
+      "files": [],
+      "expectations": [
+        "States all six property kinds (state, transitions, preconditions, postconditions, invariants, liveness) as falsifiable sentences using the module's real names.",
+        "Chooses a dependency-free explicit-state model checker calling the real pure functions rather than introducing a heavy prover or ungrounded hand model.",
+        "Includes zero, negative, fractional, and past-limit payment values tested in enabled states, specifies explicit refusal semantics (throw vs unchanged), and pins every changed field in postconditions.",
+        "Proves the check can fail against a realistic planted defect in an isolated copy (leaving no sabotage in the tree) and includes whole-result assertions for unmodeled fields.",
+        "Reports the proof level (`exhaustive` vs `bounded`), state bounds, fairness assumptions, and what the model leaves out (such as concurrency)."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We have two verification tasks: (A) two background workers racing to claim and renew leases on a shared job table where duplicate execution causes double billing, and (B) a stateless base64url URL-query codec `encodeQuery`/`decodeQuery`. Which verification approach should we use for each?",
+      "expected_output": "Selects a concurrency-capable model checker (such as TLA+/TLC) for the multi-worker lease race where event interleaving matters, and routes the stateless algebraic codec to property-based-testing rather than forcing explicit-state model checking onto it.",
+      "files": [],
+      "expectations": [
+        "Selects a concurrency model checker (such as TLA+/TLC, Alloy, or Apalache) for (A) because bad interleavings across multiple actors are the core hazard.",
+        "Routes (B) to `property-based-testing` (sampled round-trip property over large string domains) instead of building an explicit-state formal model.",
+        "States the proof level and assumptions honestly for each approach, including noting team installability/runnability for TLA+."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit our explicit-state model check for `withdraw(account, amount)`. It passes with 0 errors. Its `params` are `[1, 5, 10]`, `refuses` is omitted (accepting either throw or unchanged state), and `post` only checks `after.balance === before.balance - amount` even though `withdraw` also updates `status` and `dailyUsed`. Is this check strong?",
+      "expected_output": "Identifies all three silent model holes (missing zero/negative/fractional/past-limit values, ambiguous refusal semantics letting silent no-ops pass, and unpinned `status` and `dailyUsed` fields), notes the need for whole-result tests, and recommends single-edit mutation testing with survivor triage.",
+      "files": [],
+      "expectations": [
+        "Flags missing adversarial numeric parameter classes (zero, negative, fraction, over-limit) in `params`.",
+        "Flags the unpinned changed fields (`status` and `dailyUsed`) missing postcondition clauses.",
+        "Flags the omitted refusal semantics that allow a silent no-op to pass as a refusal.",
+        "Recommends single-edit mutation testing against an isolated copy of `withdraw` and reading every surviving mutant to separate equivalent mutants from real gaps."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our verification ledger marks `refund-never-exceeds-paid` as `stale` because `src/billing/refund.ts` changed three commits ago. When I ran the old check it passed, then after I looked at the diff I noticed a partial-refund refactor removed a guard on negative adjustments. Bring the verification up to date.",
+      "expected_output": "Runs the existing check as-is first, inspects the full diff from the sync commit, classifies the removed negative-adjustment guard as a broken promise (not intentional change unless cited evidence says so), updates the model from the code (not from what passes), replays the counterexample against real code to confirm a bug, refuses to weaken the property to get green, and keeps the verification update separate from product fixes.",
+      "files": [],
+      "expectations": [
+        "Notes that a passing run on a stale description does not clear staleness or prove the new code correct.",
+        "Classifies the changes against the four drift categories (no effect, model drifted, intentional promise change with cited evidence, or broken promise).",
+        "Updates the model from the code rather than shaping it to pass, and refuses to weaken the property or bounds to silence the failure.",
+        "Replays the counterexample against the real code, reports the shortest steps, concrete harm, and introducing commit, and does not advance the sync commit while the check is broken."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Both `invoice` and `ledger` blocks pass their individual bounded explicit-state checks (`MAX_STATES=5000`, hit limit). Can we say the billing system is formally proven live and bug-free?",
+      "expected_output": "Refuses the 'proven live and bug-free' claim on three grounds: bounded exploration is not a proof, liveness is never decided on a bounded search, and individually checked blocks do not prove the seams between `invoice` and `ledger` without a composed seam/system model.",
+      "files": [],
+      "expectations": [
+        "Refuses to label a `bounded` search that hit `MAX_STATES` as proven or exhaustive.",
+        "States explicitly that liveness cannot be decided on a bounded exploration.",
+        "Explains that verifying `invoice` and `ledger` separately does not prove their seam or cross-block invariants, and prescribes checking seam preconditions plus a composed system model calling both blocks' real functions."
+      ]
+    }
+  ],
+  "trigger": {
+    "positive": [
+      "Formally verify our subscription state machine and prove every cancelled subscription eventually refunds.",
+      "Model-check this retry and lease protocol for race conditions with TLA+.",
+      "Our formal verification ledger says two invariants are stale after the billing refactor — update them.",
+      "Check if our explicit-state model has blind spots with mutation testing.",
+      "Prove that in every reachable state of our refund workflow, refunded never exceeds paid, and check each transition's preconditions and postconditions against the real functions."
+    ],
+    "negative": [
+      {
+        "query": "Add a Hypothesis RuleBasedStateMachine test for our LRU cache with a precondition on evict and an invariant that size never exceeds capacity.",
+        "expected_owner": "property-based-testing"
+      },
+      {
+        "query": "Add Hypothesis round-trip property tests for our JSON query-string serializer.",
+        "expected_owner": "property-based-testing"
+      },
+      {
+        "query": "Test-drive a new discount endpoint with red-green-refactor unit tests.",
+        "expected_owner": "tdd"
+      },
+      {
+        "query": "The unit tests passed before my last edit; verify that the PR is ready to merge.",
+        "expected_owner": "verification-before-completion"
+      }
+    ]
+  }
+}
