@@ -76,12 +76,17 @@ All 16 repositories in [`docs/source-repos.md`](../source-repos.md) were consult
 
 ## Limitations and evidence gaps
 
-- **Verification tier:** Repository structural validation (`npm run check` and `claude plugin validate . --strict`) verifies metadata, publication entries, local links, eval schemas, and version synchronization. It does **not** prove live behavioral lift across models.
-- **No live paired A/B eval run yet:** The new `formal-verification` skill includes five scenario evals plus trigger queries in `skills/engineering/formal-verification/evals/evals.json`, and existing skills retain their evals, but paired live model runs (with and without the skill, both-order blind judging) have not been executed in this turn. Trigger revisit: run paired behavioral evals using `skill-evolve` / `writing-for-agents` after real usage or before making behavioral claims.
+- **Verification tier:** `npm run check` passes (unit tests plus repository validation of metadata, publication entries, local links, eval schemas, and version synchronization). `claude plugin validate .` passes with warnings; `--strict` fails only on two warnings that `main` already had before this change: `ICON_MISSING` and the notice that a root `CLAUDE.md` is not loaded as plugin context. Neither proves live behavioral lift across models.
+- **No live paired A/B eval run yet:** The new `formal-verification` skill includes five scenario evals plus trigger queries in `skills/engineering/formal-verification/evals/evals.json`, and existing skills retain their evals, but paired live model runs (with and without the skill, both-order blind judging) have not been executed. Trigger revisit: run paired behavioral evals using `skill-evolve` / `writing-for-agents` after real usage or before making behavioral claims.
 - **External audit source:** The 92-defect mutation findings referenced in `100x-engineer-skill`'s `docs/verification.md` (`plainreckoner.com`, issue #26) were observed via `100x-engineer-skill`'s own documentation and test suite (`test/property-checker-strength.test.mjs`) rather than independently re-executed here; the three structural failure classes (missing value classes, unpinned postcondition fields, silent no-ops passing as refusals) are directly verifiable by inspecting the checker logic and are adopted on their technical merit.
+
+## Outcome
+
+1. Created `skills/engineering/formal-verification` (`SKILL.md`, `references/MODEL-STRENGTH-AND-MUTATION.md`, `evals/evals.json`), its human-facing doc `docs/engineering/formal-verification.md`, and publication entries in `README.md`, `skills/engineering/README.md`, `docs/workflow.md`, and `.claude-plugin/plugin.json`.
+2. Applied the targeted updates to `verification-before-completion`, `code-review`, `property-based-testing`, `implement`, `skill-evolve`, `writing-for-agents`, and `grilling`, along with their corresponding docs.
+3. Review follow-up: scoped the `property-based-testing` / `formal-verification` boundary so stateful and model-based property tests (preconditions and invariants in Hypothesis or fast-check) stay with `property-based-testing`, and added that near-miss as a negative trigger query; corrected the strong-fairness definition and liveness check; reconciled the ledger status values (`unchecked`, `waived`).
+4. Ran `npm run check` (passes) and `claude plugin validate . --strict` (fails only on the pre-existing `ICON_MISSING` and root `CLAUDE.md` warnings).
 
 ## Next action
 
-1. Create `skills/engineering/formal-verification` (`SKILL.md`, `references/MODEL-STRENGTH-AND-MUTATION.md`, `evals/evals.json`), its human-facing doc `docs/engineering/formal-verification.md`, and publication entries in `README.md`, `skills/engineering/README.md`, `docs/workflow.md`, and `.claude-plugin/plugin.json`.
-2. Apply the targeted updates to `verification-before-completion`, `code-review`, `property-based-testing`, `implement`, `skill-evolve`, `writing-for-agents`, and `grilling`, along with their corresponding docs.
-3. Run `npm run check` and `claude plugin validate . --strict`.
+Run paired behavioral evals for `formal-verification` (with and without the skill, both-order blind judging) before making behavioral claims about it.

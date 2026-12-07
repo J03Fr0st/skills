@@ -173,6 +173,8 @@ of the testing gate.
 
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) adds the tool itself (help text, errors, replies) below the document on the information ladder, and edit-before-append with size reported before and after. Both come from gstack's `write-skill`.
 
+The [2026-12 `100x-engineer-skill` review](../research/2026-12-07-100x-engineer-skill-review.md) adds order-swap blind judging with flip reporting, scrubbing skill and arm markers before judging, and known-bad and identical judge controls to the testing reference (`evals/PROTOCOL.md`).
+
 ## Resources
 
 - `skills/writing-for-agents/references/SKILL-MECHANICS.md` - frontmatter, the

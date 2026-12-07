@@ -66,9 +66,14 @@
       "Formally verify our subscription state machine and prove every cancelled subscription eventually refunds.",
       "Model-check this retry and lease protocol for race conditions with TLA+.",
       "Our formal verification ledger says two invariants are stale after the billing refactor — update them.",
-      "Check if our explicit-state model has blind spots with mutation testing."
+      "Check if our explicit-state model has blind spots with mutation testing.",
+      "Prove that in every reachable state of our refund workflow, refunded never exceeds paid, and check each transition's preconditions and postconditions against the real functions."
     ],
     "negative": [
+      {
+        "query": "Add a Hypothesis RuleBasedStateMachine test for our LRU cache with a precondition on evict and an invariant that size never exceeds capacity.",
+        "expected_owner": "property-based-testing"
+      },
       {
         "query": "Add Hypothesis round-trip property tests for our JSON query-string serializer.",
         "expected_owner": "property-based-testing"

@@ -1,6 +1,6 @@
 ---
 name: formal-verification
-description: "Formally verify stateful logic, workflows, permissions, state machines, money flows, and concurrency protocols using explicit-state model checking, TLA+, Alloy, Kani, Dafny, or Lean, and keep proofs aligned with changing code. Use when asked to formally verify or model-check code, prove invariants or liveness, check state-machine transitions, preconditions, postconditions, and seams between blocks, audit whether a formal model has blind spots via mutation testing, or update stale verification after covered code changes. Generative algebraic unit tests belong to property-based-testing, example-driven red-green-refactor belongs to tdd, and final completion gates belong to verification-before-completion."
+description: "Formally verify stateful logic, workflows, permissions, state machines, money flows, and concurrency protocols using explicit-state model checking, TLA+, Alloy, Kani, Dafny, or Lean, and keep proofs aligned with changing code. Use when asked to formally verify or model-check code, prove invariants or liveness over every reachable state, exhaustively check state-machine transitions against formal preconditions and postconditions, verify seams between blocks, audit whether a formal model has blind spots via mutation testing, or update stale verification after covered code changes. Generative and stateful property tests (Hypothesis, fast-check, QuickCheck) belong to property-based-testing, example-driven red-green-refactor belongs to tdd, and final completion gates belong to verification-before-completion."
 ---
 
 # Formal Verification
@@ -88,7 +88,7 @@ Run the verification command on each mutant. Record killed vs. survived counts, 
 
 ## 6. Keep verification true as code changes
 
-Record each verified property in a tracked verification ledger or project verification doc with: property ID, kind, plain sentence, covered file/function paths, sync commit or content hash, exact rerun command, proof level, assumptions, and last red evidence.
+Record each verified property in a tracked verification ledger or project verification doc with: property ID, kind, plain sentence, covered file/function paths, sync commit or content hash, exact rerun command, proof level, assumptions, last red evidence, and status (`holds`, `stale`, `broken`, `unproven`, `unchecked`, or `waived`).
 
 When covered code changes after the last sync (or a check goes stale):
 

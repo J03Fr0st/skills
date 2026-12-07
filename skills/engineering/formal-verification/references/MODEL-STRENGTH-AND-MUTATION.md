@@ -17,8 +17,8 @@ Core architecture:
 4. **Invariants, deadlocks, and coverage:** check every invariant on every reachable state; flag any non-terminal state with zero enabled actions as a deadlock; flag any action that was never enabled anywhere in the state graph as unreachable.
 5. **Liveness under named fairness (exhaustive runs only):**
    - Never decide liveness if exploration hit `MAX_STATES`, `MAX_DEPTH`, or `MAX_OFF_MODEL` — report `not decided (bounded)`.
-   - Under **strong fairness** (every step that remains enabled is eventually taken), check that from every reachable state satisfying `from`, a state satisfying `to` is reachable (no inescapable trap component avoiding `to`).
-   - Under **no fairness**, also report cycles that can evade `to` forever even when an exit transition exists.
+   - Under **strong fairness** (a step enabled infinitely often is eventually taken), liveness holds when every state reachable from a `from` state along paths that avoid `to` can still reach `to`. Equivalently, no terminal state and no closed set of states (bottom strongly connected component) reachable that way avoids `to`. Checking only that each `from` state can reach `to` is not enough: one branch may lead to `to` while another enters a trap.
+   - Under **no fairness**, also report any cycle among those `to`-avoiding states, since an execution can loop there forever even when an exit transition exists.
 6. **Hardened limits:** validate numeric limits (`MAX_STATES`, `MAX_DEPTH`, `MAX_OFF_MODEL`) strictly so a typo never silently turns a limit into `NaN` or unbounded execution.
 
 ## 2. Closing the four silent model holes
@@ -73,7 +73,7 @@ To prevent verified properties from silently rotting as code evolves, track them
 | `level` | `exhaustive`, `bounded`, or `sampled` |
 | `assumptions` | Explicit bounds, fairness, and omitted dimensions |
 | `red_evidence` | Pointer to the planted-defect / mutation failure proving the check can fail |
-| `status` | `holds`, `stale`, `broken`, `unproven`, or `unchecked` |
+| `status` | `holds`, `stale`, `broken`, `unproven`, `unchecked`, or `waived` |
 
 Status rules:
 
@@ -81,6 +81,7 @@ Status rules:
 - **`stale`:** any file in `covers` changed after `sync_ref`. A green run alone does **not** clear `stale` — read the diff, classify the change (no effect / model drifted / promise changed on purpose / promise may be broken), update from the code if needed, re-prove red, and only then advance `sync_ref` with a short note.
 - **`broken`:** last run failed. Replay the counterexample against the real code to distinguish a modeling error from a real bug.
 - **`unproven`:** green, but never observed failing on a planted defect.
-- **`waiver`:** explicit record explaining why a non-logical path (copy, layout, static assets) has no formal property.
+- **`unchecked`:** recorded, but the current command has never run (a new row or a changed command). It is not evidence either way.
+- **`waived`:** only for rows of kind `waiver`. The `property` column explains why a non-logical path (copy, layout, static assets) has no formal property; no command or red evidence is required.
 
 Never edit a property sentence in place to silence a failure; record intentional contract amendments with the old wording, new wording, and cited evidence (commit, spec, or test).

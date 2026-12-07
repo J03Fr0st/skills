@@ -38,7 +38,7 @@ Properties stay tied to covered files via a tracked ledger or verification recor
 
 ## Composition and design basis
 
-Generative algebraic unit tests belong to [`property-based-testing`](property-based-testing.md), example-driven red-green-refactor belongs to [`tdd`](tdd.md), and broader completion verdicts belong to [`verification-before-completion`](verification-before-completion.md).
+Generative and stateful property tests (Hypothesis, fast-check, QuickCheck) belong to [`property-based-testing`](property-based-testing.md), example-driven red-green-refactor belongs to [`tdd`](tdd.md), and broader completion verdicts belong to [`verification-before-completion`](verification-before-completion.md).
 
 This original skill was created from the [2026-12 `100x-engineer-skill` review and formal-verification research](../research/2026-12-07-100x-engineer-skill-review.md), which consulted all sixteen preferred repositories in [`docs/source-repos.md`](../source-repos.md):
 
