@@ -38,9 +38,9 @@ Prefer direct evidence over proxies:
 | Code behavior or bug fix | Focused regression or acceptance test, then the nearest relevant broader checks |
 | Build, package, or generated output | Fresh build or generation command plus inspection of the produced artifact |
 | Documentation | Parser, renderer, link or literal check, and visual inspection when layout matters |
-| Configuration or migration | Parser or validator, dry run when faithful, and inspection of effective state or migration behavior |
-| External or deployed state | Read-back from the actual target system after an authorized write |
-| Visual interface | Render in the relevant viewport or application and inspect the changed states, including error and responsive states when in scope. Saving a screenshot file without viewing it is not visual evidence; if images cannot be viewed here, disclose that the screen was not inspected |
+| Configuration or migration | Parser or validator, dry run when faithful (distinguishing `candidates` from applied/removed mutations), and inspection of effective state or migration behavior |
+| External or deployed state | Read-back from the actual target system after an authorized write (never trust exit 0 from a writer or signer CLI alone without confirming persistence) |
+| Visual interface | Render in the relevant viewport or application and inspect the changed states, including error and responsive states when in scope. Saving a screenshot file without viewing it is not visual evidence; if images cannot be viewed here, disclose that the screen was not inspected. Inspect existing automated test assertions first (mocks mark where coverage stops) so live browser checks target uncovered boundaries. Never claim manual assistive-technology/screen-reader checks verified from static code or automated CLI runs; tag them `manual-required` unless run in a named browser + AT pair |
 | Formal or property check | State the proof level explicitly (`exhaustive`, `bounded`, or `sampled`), bounds, and assumptions; never call a `bounded` or `sampled` check "proven" and never claim liveness from a bounded search |
 | Performance or eval result | Representative measurement against a comparable baseline with method, run count, spread, and named limiter; read [references/MEASURED-CLAIMS.md](references/MEASURED-CLAIMS.md) |
 
@@ -75,7 +75,7 @@ Run checks after the last relevant edit against the actual final files, revision
 
 Guard against **hollow green**, a pass signal no real check produced:
 
-- Read the underlying checker's own exit status and output. A wrapper script, pipeline, parser, or `grep` count can exit 0 while the checker failed, crashed, or never ran.
+- Read the underlying checker's own exit status and output. A wrapper script, pipeline, parser, or `grep` count can exit 0 while the checker failed, crashed, or never ran. When verifying scoped paths, fail closed on opaque wrapper scripts (`./verify.sh`, `make`) unless the underlying direct check ran; never leak mutant-ID env vars into test runs; and for `expected_outcome: "error"` checks, require a harness status envelope so dual startup crashes cannot pose as matching errors.
 - **Truncated or cut-off output** (buffer limits, paging cutoffs, or clipped logs) cannot support a clean verdict; rerun without truncation or mark `INCONCLUSIVE`.
 - Report each check as PASS, FAIL, SKIPPED (not run, such as a missing tool), or ERROR (ran but its result could not be captured). SKIPPED and ERROR are neither pass nor fail.
 - State coverage as checked versus unavailable. Present no composite score or "all clean" from partial coverage.

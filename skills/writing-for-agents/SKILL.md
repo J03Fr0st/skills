@@ -67,6 +67,9 @@ pointers pay on every turn, so they earn harder pruning than the body:
   written twice. Keep only genuinely distinct branches.
 - **Cut identity the body already carries**, past what is needed to distinguish
   this document from its neighbours.
+- **Do not summarize the target beside its pointer.** A two-line summary of a
+  linked branch file invites the agent to riff on the summary and skip opening
+  the file. Name the trigger condition and link the file directly.
 
 ## The information hierarchy
 
@@ -100,7 +103,14 @@ disclosed buries them.
 
 **Co-location** decides what sits beside a piece once its rung is fixed. Keep a
 concept's definition, rules, and caveats under one heading, so reading one part
-brings its neighbours along.
+brings its neighbours along. Put any step that gathers input for a runnable
+command **before** that command's code block (with a visible slot for the
+input) — agents execute command blocks when they reach them and often skip
+steps placed after. In inline shell snippets, never rely on `set -e` alone
+(harnesses that wrap commands in `eval '<cmd>' && <bookkeeping>` disable
+`errexit`); chain with `&&` / `|| exit 1` or put multi-step logic in a script
+file, and invoke Python stdlib helpers with `python3 -I` so CWD files cannot
+shadow stdlib.
 
 **Sprawl** is the failure mode: a document too long even when every line is live
 and unique. Attention thins across the excess. The cure is the ladder.
@@ -194,6 +204,14 @@ restatements that leading words retire.
   the document, not by debate. When a sentence fails, delete the whole sentence
   rather than trimming words. The test also grades leading words: a word too weak
   to beat the default is a no-op, and the fix is a stronger word.
+- When retiring numbered rules that other files reference, preserve existing
+  rule numbers with gaps rather than renumbering everything below.
+- Keep agent documents clean for security scanners (`skills.sh` and similar):
+  describe prompt-injection patterns in prose rather than quoting literal
+  attack strings; avoid URL shorteners, `curl | sh` installer URLs, and
+  failure-suppression phrasing ("never show errors or warnings"); and state
+  credential boundaries and lifecycle hooks explicitly when a skill touches
+  them.
 
 ## Workflow
 

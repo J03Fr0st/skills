@@ -89,8 +89,11 @@ exists, a matching before image, all in the temporary directory.
 
 ## 4. Check every image
 
-Open and look at every image before it goes anywhere. Retake any image that
-shows credentials, tokens, session or API URLs with secrets, personal data,
+Open and look at every image before it goes anywhere. Check for crowded-screen
+defects (`text-clipped`, `text-overlap`, broken alignment across desktop and
+mobile viewports), and carry forward any earlier open P0/P1 visual/layout defect
+IDs until visibly resolved rather than silently dropping them. Retake any image
+that shows credentials, tokens, session or API URLs with secrets, personal data,
 customer or organization names, or internal hostnames, using data that does not
 contain them. Never blur or crop to hide them; drop the image if a clean retake
 is impossible. Compare each pair; a pair with no visible difference moves to an

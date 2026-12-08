@@ -26,6 +26,9 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
 
 ### Model-invoked
 
+- [accessibility-engineering](docs/engineering/accessibility-engineering.md) — audit
+  and remediate user interfaces for WCAG 2.2 AA accessibility conformance across
+  semantics, keyboard, focus, ARIA, contrast, targets, and motion.
 - [babysit-pr](docs/engineering/babysit-pr.md) — carry an existing PR through review
   feedback, CI repairs, and verified completion with resumable monitoring.
 - [codebase-design](docs/engineering/codebase-design.md) — design cohesive modules,
@@ -76,6 +79,9 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
   properties and generators, avoid vacuous tests, and triage shrunk counterexamples.
 - [prototype](docs/engineering/prototype.md) — answer one design or feasibility question
   with a small, reproducible experiment.
+- [reframe](docs/productivity/reframe.md) — translate everyday or vague problem
+  descriptions into established domain vocabulary, neighboring-field analogies,
+  blind spots, and a rewritten brief.
 - [research](docs/engineering/research.md) — investigate questions with primary sources,
   revision-aware citations, and explicit evidence gaps.
 - [security-review](docs/engineering/security-review.md) — assess trust boundaries and
@@ -221,3 +227,13 @@ which covers all sixteen preferred repositories. Its strongest influences are
 in [`cursor/plugins`](https://github.com/cursor/plugins), and `mutation-testing`
 in [`trailofbits/skills`](https://github.com/trailofbits/skills). No upstream
 skill file or script is vendored.
+
+`reframe` and `accessibility-engineering` were added from the
+[2026-12 preferred source sweep](docs/research/2026-12-09-source-repos-sweep.md),
+which covers all sixteen preferred repositories. `reframe` reflects an
+independent convergence between `pstack/reframe` in
+[`cursor/plugins`](https://github.com/cursor/plugins) and the Domain Vocabulary
+Lens in [`EveryInc/compound-engineering-plugin`](https://github.com/EveryInc/compound-engineering-plugin);
+`accessibility-engineering` is informed primarily by `accessibility-engineering`
+in [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills). No
+upstream skill file or script is vendored.

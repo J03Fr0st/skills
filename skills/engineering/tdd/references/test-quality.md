@@ -23,6 +23,21 @@ Choosing the strongest property, designing generators, spotting tautological or 
 
 Use the real collaborator inside the ownership boundary. Substitute only what is slow, unsafe, nondeterministic, or controlled by someone else. Prefer the smallest honest double: a fake with real behavior over a stub, and a stub over a mock that asserts calls. Assert call protocol only when the protocol is itself the contract, for example a payment request sent exactly once.
 
+### External boundaries ("digital twins")
+
+When E2E tests cross third-party HTTP APIs, webhooks, OAuth, billing, email, or queues, follow a buy-before-build ladder:
+
+1. **Official local simulator** (e.g., `stripe-mock`, LocalStack, Azurite) first;
+2. **Spec-driven proxy or contract broker** (Prism, WireMock, Pact);
+3. **Synthetic cassettes** (MSW, `vcrpy`) — refuse live secret patterns (`sk_live_*`) and allowlist-project PII;
+4. **Minimal loopback HTTP fake ("digital twin")** bound strictly to `127.0.0.1:0` / `localhost` (`http://` only, fail-closed `BASE_URL` guard, idle-exit timer, response-time `Retry-After`, strict schema validation returning RFC 9457 `422`/`501`).
+
+Verify the twin actually participated (`requests_observed > 0` — zero observed requests is a failure) and record a non-empty **no-claim boundary** listing surfaces the twin cannot prove (hosted OAuth UI, 3DS, live TLS/fraud) so `contract_parity` is never confused with `live_smoke`.
+
+### Proving historical bug coverage
+
+When mining git history for recurring defects to backfill regression or property tests, prove each new test catches the original bug via **revert-mutation**: reverse-apply only the production hunks of the fix commit in an isolated worktree and verify the new test fails.
+
 ## Arrange, act, assert
 
 - Name the behavior in the caller's terms, such as `refund_over_original_amount_is_rejected`, not `test_bug_4417` or `calls_validate_amount`. Put an issue link in a comment.

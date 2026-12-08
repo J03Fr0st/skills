@@ -135,3 +135,13 @@ node verify/check-ledger.mjs hash src/refund.ts src/ledger.ts
 The first form lists every row that is not a fresh `holds` or a valid waiver: covered code that changed since `sync_ref` (compared with `git` for a commit, or by content hash), missing files, no red evidence, no sync, or a status other than `holds`. It exits 0 when every row is fresh, 1 when a row needs attention, and 2 when the ledger cannot be read. It never edits the ledger. The `hash` form prints the content hash to record as `sync_ref`; the hash ignores line endings, so it survives Windows checkouts. Use it, or the current commit SHA, only after the check has failed on a planted defect and passed again on the current code.
 
 Never edit a property sentence in place to silence a failure; record intentional contract amendments with the old wording, new wording, and cited evidence (commit, spec, or test).
+
+## 5. Tool-specific vacuity and cheat detection
+
+When climbing the tool ladder beyond an explicit-state checker, verify that the proof or model check is not vacuously green or silently weakened:
+
+- **Lean 4:** a closed proof may depend only on the standard axiom whitelist `{propext, Classical.choice, Quot.sound}` (confirmed via `#print axioms`). Flag `sorry`, `admit`, `native_decide` / `Lean.ofReduceBool`, `#exit`, open goals, or any custom axiom as audit failures, never as proved. When generating a plain-English proof view or dependency summary, enforce three soundness invariants: (1) never hide the target theorem, `sorry`, failing steps, custom axioms, native-code tactics, or anything depending on them; (2) never alter trust classes or mark unproven branches green; (3) collapsing a clean supporting lemma must preserve transitive dependency edges and all axioms. Treat visualization/explanation extraction separately from standalone `lake build` + axiom verification.
+- **TLA+ / TLC:** reject `-simulate` runs or `-depth` caps as `exhaustive` (they are `sampled` or `bounded` at best); flag 0-state explorations as invalid; reject stdout `PrintT` messages spoofing completion banners.
+- **Z3 / SMT:** statically inspect scripts before running for fabricated `(echo ...)` passes, `(assert false)` contradictions, or unbalanced `push`/`pop` assumption stacks that make subsequent checks vacuously `unsat`.
+- **Kani / CBMC:** flag `kani::assume(false)`, 0 generated checks, and `UNREACHABLE` assertions as vacuous rather than verified; distinguish loop-unwind bounds (`bounded`) from genuine counterexamples.
+- **Input integrity & distinct mutants:** hash-pin the spec and covered source before and after a run so mid-run mutations invalidate the receipt, and require vacuity checks to produce a real counterexample on a distinct-byte mutant of the spec or code.

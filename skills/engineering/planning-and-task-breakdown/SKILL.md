@@ -13,7 +13,7 @@ Read the requested outcome, repository instructions, existing plan or tracker, r
 
 Ask about an unresolved choice only when it changes acceptance, scope, architecture, or risk. Use `grilling` for an interview when several material choices depend on each other. Continue planning independent parts while a decision is pending.
 
-Keep an item in the plan only when evidence shows it is needed now: a stated need, a slice that cannot work without it, an existing contract that breaks without it, a rule that applies today, or an observed incident or metric. Prefer the strictly simpler version that meets the same evidence. List what you cut under **Deferred**, each with the concrete trigger that would reopen it, so it is neither lost nor built silently.
+Keep an item in the plan only when evidence shows it is needed now: a stated need, a slice that cannot work without it, an existing contract that breaks without it, a rule that applies today, or an observed incident or metric. Prefer the strictly simpler version that meets the same evidence, justify every new moving part in one line ("what simpler alternative was rejected and why"), and before adding an LLM step check whether a zero-LLM deterministic baseline suffices. List what you cut under **Deferred**, each with the concrete trigger that would reopen it, so it is neither lost nor built silently.
 
 **Complete when:** the outcome, exclusions, deferred items, acceptance conditions, existing state, and unresolved decision owners are explicit.
 
@@ -57,13 +57,13 @@ Use the canonical plan or tracker already designated for this work. A planning r
 
 Include these plan sections in order (omitting only sections that genuinely do not apply):
 
-1. **Context & inspected revision** — outcome, exclusions, baseline revision/snapshot, and material decisions.
+1. **Context & inspected revision** — a 3–5 sentence plain-prose thesis first (before tables or schemas), parent issue title + tracker ref when applicable, exclusions, baseline revision/snapshot, and material decisions.
 2. **Deferred** — cut items with their concrete reopen triggers.
 3. **Slices & Interfaces** — verifiable slices, cross-slice contracts, dependencies, and checks.
 4. **Review focus** — ranked residual failure modes and owning slices.
 5. **Delivery shape** — single PR default or justified PR groups.
 6. **Ready frontier & combined acceptance** — what can start now, what blocks the rest, and the end-to-end check.
 
-Before saving, check **proportion**: trim narrative, restated requirements, and implementation steps until what remains is decisions, slices, interfaces, and checks. Leave old exploration behind pointers, and use `handoff` when work must move to another session, harness, directory, or person.
+When handing off a plan that still has open review items or unsettled feel-question prototypes, recommend deciding or prototyping those *before* starting implementation (returning the recommendation to implementation once the user explicitly resolves or defers them). Before saving, check **proportion**: trim narrative, restated requirements, and implementation steps until what remains is decisions, slices, interfaces, and checks. Leave old exploration behind pointers, and use `handoff` when work must move to another session, harness, directory, or person.
 
 **Complete when:** the plan is saved or delivered in the requested form and another agent can identify its next executable slice. If implementation is already authorized, return to `implement` and continue from that frontier; a request for planning alone ends with the plan.

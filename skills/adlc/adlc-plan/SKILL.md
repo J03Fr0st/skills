@@ -45,6 +45,6 @@ Write or reconcile `progress.md` beside the plan with [references/PROGRESS.md](r
 
 ## 4. Hand off to the gate
 
-Rerun `planning-and-task-breakdown`'s proportion check across the whole plan, ADLC sections included. Show the plan to the human with each entry under Decisions called out, and ask for a reply to each. Apply their corrections. Leave `status: draft`. Return `/adlc-gate plan` with the artifact path and stop.
+Rerun `planning-and-task-breakdown`'s proportion check across the whole plan, ADLC sections included. Show the plan to the human with each entry under Decisions called out, and ask for a reply to each; when open review items or unsettled interaction prototypes remain, recommend settling them *before* implementation until the user explicitly rules on or defers them. Apply their corrections. Leave `status: draft`. Return `/adlc-gate plan` with the artifact path and stop.
 
 **Complete when:** the human has replied to the plan and the gate command is visible.

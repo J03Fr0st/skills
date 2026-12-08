@@ -56,6 +56,17 @@ rather than merely underperforming.
 Full scenario runs are the final gate but they are slow per iteration. Verify the
 wording first.
 
+- **Prose read-back first (cheapest filter):** before paying for behavioral
+  evals, give fresh agents across models the edited text plus a realistic prompt
+  *without stating your intent*, and ask what they would do and why. This
+  cheaply catches soft targets read as hard caps, offers read as mandates, or
+  wording read as license for unrequested edits. Read-back never replaces or
+  counts as a behavioral eval; report caught misreadings separately.
+- **Static acceptance examples:** for skills with sharp edge-case contracts, a
+  small `references/acceptance-examples.md` (input notes + expected output for
+  negative, silence/ambiguous, and positive guard cases) lets reviewers audit
+  contract boundaries without model calls.
+
 1. **One fresh-context sample per call.** The system prompt is the realistic
    context the guidance will live in, meaning the whole document, not the
    guidance in isolation. The user message is a task that tempts the failure.
@@ -175,6 +186,40 @@ Watch for two patterns when reading results. An expectation that passes with and
 without the document is not discriminating, so it is telling you nothing about
 the document. An eval whose result swings between runs is flaky, and its signal
 is noise until you stabilise it.
+
+### Hardening behavioral and ablation evals
+
+When an eval decides whether to ship, prune, or retire a skill, add these controls:
+
+- **Preregister & pilot cheap first:** freeze variants, tasks, grading checks,
+  exclusion rules, and the promote/prune threshold before scoring. Run a cheap
+  Stage-0 smoke first (checking that the baseline is below ceiling, e.g. `<75%`,
+  and the skill actually activates unforced) before paying for full reps.
+- **Avoid upstream-artifact leaks ("Leak F") and missing caller context:** when
+  a failure occurs on an artifact the agent itself writes (such as a review
+  finding and fix), run that upstream step rather than supplying a pre-written
+  artifact — agents judge supplied artifacts far more conservatively than their
+  own. When evaluating a subagent or persona standalone, pass every resolved
+  path and scope value its caller normally injects.
+- **Negative controls & ablation:** include a negative-control task when an edit
+  could over-trigger or bloat unrelated work; run leave-one-out or minimal-subset
+  ablation on multi-part edits so dead clauses do not ride along. Before removing
+  a guard or rule, include the exact failure mode it was written to prevent (and
+  grep for out-of-band test/parser string dependencies); on regression, re-add
+  only the minimal form rather than restoring verbose prose.
+- **Audit transcripts, contamination, verbosity, and reward hacking:** inspect
+  raw transcripts to confirm the treatment actually opened the variant (`opened`
+  vs `passive-only`) and the control never read sibling variants, git history,
+  or other runs. Report **intention-to-treat (ITT)** totals over all assigned
+  runs before any per-protocol slice. Check whether pairwise winners are simply
+  longer (`>=1.25x` verbosity bias), and vary a held-fixed task or grader input
+  to rule out reward hacking.
+- **Isolate deterministic graders & pin provenance:** copy hidden tests in only
+  after the agent exits; treat the agent's repo as hostile (sanitized `.git`
+  stripping hooks, `fsmonitor`, and config); disable web tools on offline
+  fixtures; enforce per-run and total spend caps; record both the requested
+  alias and the exact served `model_id`; and use exact Clopper-Pearson binomial
+  confidence intervals on small pass counts.
 
 ## Excuses for skipping
 

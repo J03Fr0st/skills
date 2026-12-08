@@ -82,7 +82,7 @@ A formal check that has never failed proves nothing. Before trusting green, plan
 - drop a guard condition or turn an error throw into a quiet return;
 - swap a status literal or corrupt a state update.
 
-Run the verification command on each mutant. Record killed vs. survived counts, inspect **every survivor** to distinguish an equivalent mutant from a genuine model/spec gap, close real gaps, and rerun. Leave no planted defects behind.
+Run the verification command on each mutant. Record killed vs. survived counts, inspect **every survivor** to distinguish an equivalent mutant from a genuine model/spec gap, close real gaps, and rerun. Leave no planted defects behind. When using Lean 4, TLA+/TLC, Z3, or Kani, also run the tool-specific vacuity and cheat checks in section 5 of [references/MODEL-STRENGTH-AND-MUTATION.md](references/MODEL-STRENGTH-AND-MUTATION.md).
 
 **Complete when:** every property has observed failing (red) evidence on a realistic planted defect, survivors have been triaged, and the working tree is clean of sabotage.
 

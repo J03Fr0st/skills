@@ -100,8 +100,14 @@ the diff as reversible or one-way. If nothing is one-way, keep one PR.
 1. **Expand PR (two-way door)**, branched from the base. It ships all the new
    code alongside the old path. Use the repository's existing feature-flag
    mechanism, with a default that keeps current behavior; ask before
-   introducing a new flag system. Schema changes are additive only. Data the
-   new path writes stays readable by the old path (dual-write or compatible
+   introducing a new flag system. Schema changes are additive only (for
+   PostgreSQL, note that `ADD COLUMN` still takes an `ACCESS EXCLUSIVE` lock
+   even without a table rewrite, so bound DDL with `SET LOCAL lock_timeout`;
+   for a zero-downtime column rename, expand -> dual-write across all writers ->
+   drain old-only writers -> batched PK-range backfill with `IS DISTINCT FROM`
+   -> verify zero mismatches -> cut over reads while keeping dual-write through
+   the rollback window -> drain non-app old readers before contracting). Data
+   the new path writes stays readable by the old path (dual-write or compatible
    reads). Verify checks pass with the flag both off and on, and that switching
    the flag off, or reverting the PR, restores prior behavior even for data
    written while it was on.

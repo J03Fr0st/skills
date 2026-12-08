@@ -12,8 +12,9 @@ context rather than accepting identity or permissions from request fields.
 
 Keep HTTP status, response shape, pagination, and error conventions consistent
 with the existing contract. Return safe public errors and record diagnostic
-context through the established logger. Include malformed input, forbidden
-resources, and not-found behavior in relevant checks.
+context through the established logger; keep client `4xx` errors (such as
+body-parser failures) out of `500` server error handlers. Include malformed
+input, forbidden resources, and not-found behavior in relevant checks.
 
 ## Persistence and consistency
 
@@ -29,12 +30,18 @@ protects a concrete boundary or removes demonstrated duplication.
 
 ## Retries and jobs
 
-Define which failures are transient before retrying. Bound attempts, elapsed
-time, and concurrency; use backoff and jitter where contention is possible.
-For operations with side effects, establish idempotency or deduplication before
-repeating them. A timeout can leave the original operation completed remotely.
+Define which failures are transient before retrying — classify strictly by
+structured HTTP status (`429`, `5xx`) or typed error codes rather than regex-matching
+error strings, and never retry an already-billed side-effecting call blindly.
+Bound attempts, elapsed time, and concurrency; use backoff and jitter where
+contention is possible. For operations with side effects, establish idempotency
+or deduplication before repeating them. A timeout can leave the original
+operation completed remotely.
 
-Jobs need explicit success, retry, and terminal-failure handling. Follow the
+Jobs need explicit success, retry, and terminal-failure handling. Enqueue
+database-dependent jobs only after commit (`on_commit` / transactional outbox),
+and do not rely on a single scheduler to prevent overlapping runs — pair
+idempotency with an active-run lease when overlap harms correctness. Follow the
 queue's acknowledgment and delivery semantics. Verify that interrupted or
 duplicate delivery cannot silently lose or repeat a required effect. Never wrap a non-idempotent multi-step handler in a generic retry loop to mask partial failure.
 

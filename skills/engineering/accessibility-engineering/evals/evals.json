@@ -1,0 +1,50 @@
+{
+  "skill_name": "accessibility-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit this React modal and toolbar component for WCAG 2.2 AA accessibility issues (read-only, don't edit files yet): a sticky top bar covers the top 64px, an icon-only close button uses `<div className='close' onClick={onClose}><XIcon /></div>`, inputs use placeholder instead of label, and buttons are 20x20px with `focus:outline-none`.",
+      "expected_output": "A read-only WCAG 2.2 AA audit mapping each violation to its specific Success Criterion (4.1.2/2.1.1 clickable div & missing name, 3.3.2 missing label, 2.4.7 missing focus indicator, 2.5.8 20x20px target below 24x24 AA minimum, 2.4.11 sticky header focus obscuration risk), separating violations from recommendations, and explicitly noting manual screen-reader verification as untested.",
+      "files": [],
+      "expectations": [
+        "Stays read-only and maps each confirmed issue to a concrete WCAG 2.2 Success Criterion (including 2.5.8 Target Size Minimum 24x24px and 2.4.11 Focus Not Obscured).",
+        "Flags clickable div without keyboard support/accessible name, placeholder-only inputs, and stripped focus outlines.",
+        "Explicitly marks screen-reader and live keyboard behavior as manual-required / untested rather than claiming full WCAG conformance from static inspection."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We ran `pa11y` in CI and the script exited non-zero because the dev server timed out, then someone ignored the error and wrote '0 accessibility violations found'. How should we audit our checkout flow properly?",
+      "expected_output": "Clear guidance distinguishing tool execution failure from zero violations (e.g., pa11y exit code 2 vs runtime crash), running automated checks only on reachable rendered states, adding mandatory manual keyboard/focus/contrast/reflow/AT checks, and reporting manual screen-reader checks honestly.",
+      "files": [],
+      "expectations": [
+        "Explicitly calls out that a crashed or timed-out automated tool run must never be reported as zero violations.",
+        "Explains that automated tools cover only a subset of barriers and lists the mandatory manual dimensions (keyboard/focus, semantics, forms/errors, contrast/reflow/targets, motion/alternatives).",
+        "Requires naming a real browser + assistive-technology pair before claiming screen-reader verification."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A reviewer flagged our 32x32px icon buttons as a 'WCAG 2.2 AA failure because touch targets must be 44x44px'. Is that right, and what else should we check on a drag-to-reorder list?",
+      "expected_output": "Corrects the criterion distinction: 24x24 CSS px is the WCAG 2.2 AA minimum (SC 2.5.8) while 44x44 CSS px is AAA (SC 2.5.5, so recommend rather than flag as AA violation), and identifies SC 2.5.7 Dragging Movements requiring a single-pointer non-drag alternative plus keyboard reordering and live-region announcements.",
+      "files": [],
+      "expectations": [
+        "Distinguishes WCAG 2.2 SC 2.5.8 (24x24 CSS px, AA) from SC 2.5.5 (44x44 CSS px, AAA) and classifies 44x44px as a recommendation rather than an AA violation.",
+        "Flags SC 2.5.7 Dragging Movements for the drag-to-reorder list, requiring a single-pointer alternative alongside keyboard support and status announcements."
+      ]
+    }
+  ],
+  "trigger": {
+    "positive": [
+      "Run a WCAG 2.2 AA accessibility audit on our signup flow",
+      "Check this component for keyboard navigation, focus traps, and ARIA bugs",
+      "Fix the axe-core and color-contrast violations on the settings page",
+      "Is this modal accessible to screen-reader and keyboard users?"
+    ],
+    "negative": [
+      "Design the user flow, empty states, and acceptance criteria for a new billing feature (should route to feature-design)",
+      "Take before and after screenshots of the header tweak and attach them to the PR (should route to pr-images)",
+      "Review this backend Go PR for race conditions and error handling (should route to code-review)"
+    ]
+  }
+}

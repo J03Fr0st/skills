@@ -16,10 +16,17 @@ base, staged and unstaged changes, untracked files, and any existing PR. Identif
 the task-owned change and preserve unrelated work, including its staging state.
 
 Resolve the endpoint from the user's request and prior decisions. For a bare
-"ship it" on finished work, state the default: **a merge-ready PR**. An explicit
-request to open a PR stops at publication; a request to land or merge continues
-through confirmed merge. When deployment is requested, read
-[deployment](references/DEPLOYMENT.md) before preparing that transition.
+"ship it" on finished work, state the default: **a merge-ready PR**. A `local-only`
+caller handoff stops after local review and verification so the caller owns
+pushing and PR creation; an explicit request to open a PR stops at publication;
+a request to land or merge continues through confirmed merge. When deployment
+is requested, read [deployment](references/DEPLOYMENT.md) before preparing that
+transition.
+
+Scale local ceremony to change size: a **small change** (such as a version bump
+or under ~10 changed lines touching no security, data, or runtime risk surface)
+may skip optional simplification and browser checks while always keeping review
+and verification.
 
 An imperative shipping request authorizes scoped repairs, verification, commits,
 pushes and PR creation or updates within repository and host policy. Carry forward
@@ -49,10 +56,13 @@ check exercises is a gap to report even when every check passes.
 
 Reuse a completed review when it covers the current diff. Otherwise review the
 delivery diff and address supported blockers. After a repair or base update,
-refresh affected review and verification evidence. Resolve check failures through
-their cause; keep unavailable checks explicit. Select specialist audits or product
-checks when the change or repository requires them. Select `simplify` only for a
-useful, authorized cleanup within this change.
+refresh verification evidence and re-review the **full merge-base diff** (never
+only the follow-up commit, which misses cross-file regressions), capping local
+review-repair loops at 2 rounds per PR before escalating remaining conflicts.
+Resolve check failures through their cause; keep unavailable checks explicit.
+Select specialist audits or product checks when the change or repository
+requires them. Select `simplify` only for a useful, authorized cleanup within
+this change.
 
 **Complete when:** supported local blockers are resolved and scope-appropriate
 checks cover the final change. If a required check is blocked, report it and
@@ -62,9 +72,11 @@ continue only work that does not depend on its result.
 
 Required: use `git-workflow` for branch/base preparation, focused commits and
 push, and `pr-description` for the PR title and body. Follow repository versioning and release-document policy.
-Reuse the existing PR for this work and write its description from the final diff
-and verification results. If publication preparation changes the code or its base,
-return to step 2 for affected checks before pushing.
+Reuse the existing PR for this work and rewrite its description from the final diff
+and verification results (preserving closing references) before marking a draft
+PR ready for review; post the review summary as a PR comment when repository
+policy or the user expects it. If publication preparation changes the code or
+its base, return to step 2 for affected checks before pushing.
 
 **Complete when:** the remote branch and PR reflect the intended revision, owned
 changes and correct base. A PR URL proves publication only.

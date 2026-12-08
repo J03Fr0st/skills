@@ -19,9 +19,9 @@ Grilling requires a live decision-maker. If the run is unattended, return the un
 
 Map the root choice and the consequential choices that depend on it. Keep facts and decisions separate:
 
-- investigate discoverable facts with available tools;
+- investigate discoverable facts with available tools; if fact-finding subagents are still exploring, wait for their facts before asking the next frontier round so you do not ask stale or already-answered questions;
 - ask the user for judgement, preference, authority, intent, or information only they possess;
-- return external evidence gaps to the caller's `research` workflow and empirical uncertainty to its `prototype` workflow; the caller owns any artifact creation and then returns the observation to the interview.
+- return external evidence gaps to the caller's `research` workflow, domain-vocabulary framing to `reframe`, and empirical uncertainty to its `prototype` workflow; the caller owns any artifact creation and then returns the observation to the interview.
 
 The **frontier** is every unresolved question whose prerequisites are already settled.
 
@@ -46,7 +46,7 @@ Wait for the user's answers. Do not choose on their behalf or bury the recommend
 
 ## 4. Recompute and challenge
 
-Fold the answers into the tree. Reopen, prune, or add branches as needed. Challenge contradictions, vague outcomes, unsupported urgency, hidden assumptions, accidental scope, and answers that avoid the actual trade-off. Then ask the new frontier.
+Fold the answers into the tree. Reopen, prune, or add branches as needed. Challenge contradictions, vague outcomes, unsupported urgency, hidden assumptions, accidental scope, and answers that avoid the actual trade-off. On one-way rules ("only when X" or "if X then Y"), check the converse explicitly so underspecified or vacuous contracts surface before build. Then ask the new frontier.
 
 Repeat until every consequential reachable branch is settled or explicitly owned as an unknown.
 

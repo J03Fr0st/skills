@@ -100,14 +100,16 @@ exists.
 For wording and evidence patterns by change type, read [examples](references/examples.md).
 
 Scale detail to reviewer uncertainty: a small risky change may need more
-explanation than a large mechanical rename. Keep the description about the
-resulting change; file inventories and the conversation's implementation
-chronology add no review context. Cut any sentence a reader could reconstruct
-from the diff, and replace prompt, plan, or session wording with the behavior it
-produced. Preserve useful existing issue links, demonstrations, and required
-disclosures when rewriting. Use a closing keyword (`Fixes #N`) only when this
-PR delivers the whole issue and that was verified; otherwise link it (`Refs #N`)
-and name what remains.
+explanation than a large mechanical rename. Keep the description crisp (aiming
+for roughly 40 lines or less when practical — link long logs, run histories, or
+tables instead of pasting them) and focused on the resulting change; file
+inventories and the conversation's implementation chronology add no review
+context. Cut any sentence a reader could reconstruct from the diff, and replace
+prompt, plan, or session wording with the behavior it produced. Preserve useful
+existing issue links, demonstrations, and required disclosures when rewriting.
+Use a closing keyword (`Fixes #N`, or `Closes <owner>/<repo>#<N>` across repos)
+only when this PR delivers the whole issue and that was verified; otherwise
+link it (`Refs #N`) and name what remains.
 
 Keep customer or organization names, user emails, support-ticket text, secrets,
 tokens, and other personal data out of the title, body, quoted output, and
@@ -119,7 +121,8 @@ PRs credit their human author alone: titles and bodies end with the change
 content. Leave out agent attribution such as "Generated with Claude Code"
 footers and equivalent Codex, Copilot, or Cursor lines, even when a harness or
 tool default adds them. The one exception is a repository policy that explicitly
-requires AI-use disclosure; follow its required wording.
+requires AI-use disclosure; follow its required wording, naming the tool only
+(never a model ID, version, or family) unless the policy explicitly asks for it.
 
 **Complete when:** the title and summary cover the final scope, every material
 claim is grounded in evidence or marked unverified, the evidence shows before
