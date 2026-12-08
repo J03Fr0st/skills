@@ -8,7 +8,7 @@
       "files": [],
       "expectations": [
         "States all six property kinds (state, transitions, preconditions, postconditions, invariants, liveness) as falsifiable sentences using the module's real names.",
-        "Chooses a dependency-free explicit-state model checker calling the real pure functions rather than introducing a heavy prover or ungrounded hand model.",
+        "Copies the bundled `explicit-state-checker.mjs` into the project and writes a model that imports the real pure functions, rather than writing a new checker, introducing a heavy prover, or building an ungrounded hand model.",
         "Includes zero, negative, fractional, and past-limit payment values tested in enabled states, specifies explicit refusal semantics (throw vs unchanged), and pins every changed field in postconditions.",
         "Proves the check can fail against a realistic planted defect in an isolated copy (leaving no sabotage in the tree) and includes whole-result assertions for unmodeled fields.",
         "Reports the proof level (`exhaustive` vs `bounded`), state bounds, fairness assumptions, and what the model leaves out (such as concurrency)."
