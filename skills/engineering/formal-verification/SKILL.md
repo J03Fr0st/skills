@@ -42,7 +42,7 @@ Pick the cheapest verifier that can answer the question and that the repository'
 
 | Question | Cheapest tool that fits | Typical proof level |
 | --- | --- | --- |
-| Single-actor state machine, workflow, permission, or accounting logic over small/medium state spaces | Dependency-free explicit-state model checker calling the project's own pure functions | `exhaustive` (for the model and bounds) |
+| Single-actor state machine, workflow, permission, or accounting logic over small/medium state spaces | The bundled [scripts/explicit-state-checker.mjs](scripts/explicit-state-checker.mjs), calling the project's own pure functions | `exhaustive` (for the model and bounds) |
 | Algebraic or numeric rules over input ranges too large to enumerate | Route to `property-based-testing` | `sampled` |
 | Bad event interleavings across concurrent actors, retries, or distributed protocols | Model checker (TLA+/TLC, Alloy, Apalache) | `exhaustive` or `bounded` |
 | Property that must hold for every input size, memory safety, or unbounded data-structure invariant | Code-level verifier or proof assistant (Kani, Dafny, Lean, Frama-C) | `exhaustive` (unbounded) or `bounded` (CBMC/Kani unwind) |
@@ -53,7 +53,7 @@ If no formal verifier runs on the repository's language and environment, say so 
 
 ## 3. Tie the model to real code and close silent holes
 
-Every model transition must correspond to real code a reviewer can open: one indivisible step in code equals one step in the model. When using an explicit-state checker, call the real pure functions directly on both allowed and refused transitions so guard checks fail whenever code and spec disagree.
+Every model transition must correspond to real code a reviewer can open: one indivisible step in code equals one step in the model. For an explicit-state check, copy [scripts/explicit-state-checker.mjs](scripts/explicit-state-checker.mjs) into the project (for example `verify/`) and write a model module that imports the real pure functions; the checker then runs both allowed and refused transitions, so guard checks fail whenever code and spec disagree. Do not write a new checker: a checker bug reads as a pass. The spec format and a worked example are in section 1 of [references/MODEL-STRENGTH-AND-MUTATION.md](references/MODEL-STRENGTH-AND-MUTATION.md).
 
 A passing model hides bugs in four repeatable ways. Close all four (details and checker design in [references/MODEL-STRENGTH-AND-MUTATION.md](references/MODEL-STRENGTH-AND-MUTATION.md)):
 
@@ -88,9 +88,9 @@ Run the verification command on each mutant. Record killed vs. survived counts, 
 
 ## 6. Keep verification true as code changes
 
-Record each verified property in a tracked verification ledger or project verification doc with: property ID, kind, plain sentence, covered file/function paths, sync commit or content hash, exact rerun command, proof level, assumptions, last red evidence, and status (`holds`, `stale`, `broken`, `unproven`, `unchecked`, or `waived`).
+Record each verified property in a tracked verification ledger or project verification doc with: property ID, kind, plain sentence, covered file/function paths, sync commit or content hash, exact rerun command, proof level, assumptions, last red evidence, and status (`holds`, `stale`, `broken`, `unproven`, `unchecked`, or `waived`). Keep it as `verify/ledger.tsv` so [scripts/check-ledger.mjs](scripts/check-ledger.mjs) can list stale, unproven, and broken rows; copy that script beside the ledger to run it in CI. It never edits the ledger, and its `hash` form prints a content-hash `sync_ref` (format in section 4 of the reference).
 
-When covered code changes after the last sync (or a check goes stale):
+When covered code changes after the last sync (or `check-ledger.mjs` reports a row stale):
 
 1. **Run the existing check as-is first** and record the result without deciding drift vs. bug yet.
 2. **Read every diff to covered files** (plus moved/renamed functions and new callers touching the guarded state). Classify each change:

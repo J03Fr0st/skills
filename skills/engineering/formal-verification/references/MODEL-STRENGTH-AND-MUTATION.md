@@ -1,25 +1,66 @@
 # Model Strength, Explicit-State Checking, and Verification Ledgers
 
-Reference guide for [`formal-verification`](../SKILL.md). Load when building a dependency-free explicit-state checker, auditing a model for silent blind spots, running mutation strength checks, or maintaining a verification ledger.
+Reference guide for [`formal-verification`](../SKILL.md). Load when writing an explicit-state model, auditing a model for silent blind spots, running mutation strength checks, or maintaining a verification ledger.
 
-## 1. Designing a lightweight explicit-state model checker
+## 1. The bundled explicit-state checker
 
-When the logic is a single-actor state machine, workflow, permission model, or money flow with a few dozen to a few hundred thousand reachable states, a small zero-dependency BFS checker calling the project's own pure functions gives exhaustive coverage without heavy toolchain setup.
+For a single-actor state machine, workflow, permission model, or money flow with up to a few hundred thousand reachable states, use [`scripts/explicit-state-checker.mjs`](../scripts/explicit-state-checker.mjs). It has no dependencies and needs Node 18 or newer. Copy it into the project, for example as `verify/explicit-state-checker.mjs`, so the team and CI can rerun the check without this skill installed. Do not write a new checker for each project: a bug in a checker reads as a pass, and this one is tested against planted defects.
 
-Core architecture:
+A model is a module that imports the real functions and default-exports a spec:
 
-1. **Canonical state serialization:** represent states as plain JSON-compatible data with sorted object keys so visited states deduplicate deterministically in a `Set` / `Map`. Reject non-serializable values up front.
-2. **Bounded BFS with parent pointers:** start from `init()`, expand every `(action, param)` pair, and record parent pointers so the first violation prints the **shortest counterexample trace** without storing full paths on every node.
-3. **Guard checking on both allowed and refused transitions:**
-   - When `pre(state, param)` is true, `apply(state, param)` must succeed (not throw) and satisfy every `post(before, after, param)` clause.
-   - When `pre(state, param)` is false, `apply(state, param)` must refuse according to `refuses` (`'throw'` raises an error; `'unchanged'` returns a state equal to `before`).
-   - If `apply` accepts a step that `pre` forbids, flag `guard:<action>`, and optionally follow a bounded number of off-model states (`MAX_OFF_MODEL`) so invariants expose the downstream harm without infinite loops.
-4. **Invariants, deadlocks, and coverage:** check every invariant on every reachable state; flag any non-terminal state with zero enabled actions as a deadlock; flag any action that was never enabled anywhere in the state graph as unreachable.
-5. **Liveness under named fairness (exhaustive runs only):**
-   - Never decide liveness if exploration hit `MAX_STATES`, `MAX_DEPTH`, or `MAX_OFF_MODEL` — report `not decided (bounded)`.
-   - Under **strong fairness** (a step enabled infinitely often is eventually taken), liveness holds when every state reachable from a `from` state along paths that avoid `to` can still reach `to`. Equivalently, no terminal state and no closed set of states (bottom strongly connected component) reachable that way avoids `to`. Checking only that each `from` state can reach `to` is not enough: one branch may lead to `to` while another enters a trap.
-   - Under **no fairness**, also report any cycle among those `to`-avoiding states, since an execution can loop there forever even when an exit transition exists.
-6. **Hardened limits:** validate numeric limits (`MAX_STATES`, `MAX_DEPTH`, `MAX_OFF_MODEL`) strictly so a typo never silently turns a limit into `NaN` or unbounded execution.
+```js
+// verify/order.model.mjs
+import { pay, ship, cancel } from '../src/order.js';
+
+export default {
+  name: 'order',
+  init: { status: 'open', total: 3, paid: 0 },
+  refuses: 'throw', // or 'unchanged'; an action may override it
+  limits: { maxStates: 100000 }, // also maxDepth and maxOffModel
+  actions: {
+    pay: {
+      params: [0, -1, 0.5, 1, 2, 4], // zero, negative, fractional, valid, past-limit
+      pre: (s, amount) => s.status === 'open' && Number.isInteger(amount) && amount > 0 && s.paid + amount <= s.total,
+      apply: pay,
+      post: {
+        paid: (before, after, amount) => after.paid === before.paid + amount,
+        status: (before, after) => after.status === (after.paid === after.total ? 'paid' : 'open'),
+        total: (before, after) => after.total === before.total,
+      },
+    },
+    ship: {
+      pre: (s) => s.status === 'paid',
+      apply: ship,
+      post: { status: (b, a) => a.status === 'shipped', paid: (b, a) => a.paid === b.paid, total: (b, a) => a.total === b.total },
+    },
+    cancel: {
+      pre: (s) => s.status === 'open' && s.paid === 0,
+      apply: cancel,
+      post: { status: (b, a) => a.status === 'cancelled', paid: (b, a) => a.paid === b.paid, total: (b, a) => a.total === b.total },
+    },
+  },
+  invariants: { paidWithinTotal: (s) => s.paid >= 0 && s.paid <= s.total },
+  terminal: (s) => s.status === 'shipped' || s.status === 'cancelled',
+  liveness: {
+    settles: { from: (s) => s.status === 'open', to: (s) => s.status === 'shipped' || s.status === 'cancelled', fairness: 'strong' },
+  },
+};
+```
+
+Run it with `node verify/explicit-state-checker.mjs verify/order.model.mjs --require-exhaustive`, and add `--json` for machine-readable output. It exits 0 with no violations, 1 on a violation (or a bounded run under `--require-exhaustive`), and 2 when the model itself is invalid. Use the same command as the ledger's `command` and as the mutation-check command, so a mutant that turns an exhaustive run into a bounded one counts as killed.
+
+What it checks, and the name each violation is reported under:
+
+- **States are data.** States must be plain objects, arrays, strings, finite numbers, booleans, and null; keys are sorted so equal states are visited once. `NaN`, `undefined`, and class instances are model errors (`unserializable:<action>` when the code returns one).
+- **Predicates return booleans.** A `pre`, `post`, invariant, `terminal`, or liveness predicate that returns anything but `true` or `false` (usually a forgotten `return`) is a model error, never a pass. Limits are validated the same way.
+- **Allowed steps.** When `pre` is true, `apply` must not throw (`enabled-threw:<action>`) and every named `post` clause must hold (`post:<action>:<clause>`).
+- **Refused steps.** When `pre` is false, `apply` must refuse as `refuses` says: `throw` raises, `unchanged` returns an equal state (`refusal:<action>`). Code that accepts a forbidden step is `guard:<action>`; up to `maxOffModel` states past it are followed so invariants show the harm.
+- **Pure transitions.** A transition that changes the state it was given is `mutates-input:<action>`.
+- **Whole-graph checks.** Every invariant on every reachable state (`invariant:<name>`), any non-terminal state with nothing enabled (`deadlock`), and, on an exhaustive run, any action never enabled anywhere (`never-enabled:<action>`).
+- **Shortest steps.** Exploration is breadth-first, so each violation prints the shortest step sequence from the initial state.
+- **Liveness under named fairness, exhaustive runs only.** A run that hit `maxStates`, `maxDepth`, or `maxOffModel` reports `bounded` and every liveness property as `not decided (bounded)`. Under **strong fairness** (a step enabled infinitely often is eventually taken), liveness holds when every state reachable from a `from` state along paths that avoid `to` can still reach `to`, so no terminal state or trap reachable that way avoids `to`. Checking only that each `from` state can reach `to` is not enough: one branch may lead to `to` while another enters a trap. Under **no fairness**, any cycle among those `to`-avoiding states is also a violation, since an execution can loop there forever even when an exit exists.
+
+The checker cannot know which parameter values are missing from `params` or which changed field has no `post` clause; section 2 covers those holes.
 
 ## 2. Closing the four silent model holes
 
@@ -60,15 +101,15 @@ Mutation counts cover only the single-edit operators applied (and any sample cap
 
 ## 4. Verification ledger and stale-code upkeep
 
-To prevent verified properties from silently rotting as code evolves, track them in version control alongside the code (for example `verify/ledger.tsv` or a project verification table):
+To prevent verified properties from silently rotting as code evolves, track them in version control alongside the code. The bundled ledger checker reads `verify/ledger.tsv`: a tab-separated file whose header row names these columns (in any order; extra columns are allowed, and lines starting with `#` are comments):
 
 | Column | Purpose |
 | --- | --- |
 | `id` | Stable property identifier |
 | `kind` | `state`, `transition`, `precondition`, `postcondition`, `invariant`, `liveness`, `seam`, or `waiver` |
 | `property` | One plain falsifiable sentence |
-| `covers` | Exact covered file or function paths |
-| `sync_ref` | Commit SHA or content hash of `covers` at the last verified sync |
+| `covers` | Covered files relative to the repository root, separated by commas or semicolons; `src/refund.ts#refund` names a function, but the whole file is compared |
+| `sync_ref` | Commit SHA, or `sha256:` content hash of `covers`, at the last verified sync |
 | `command` | Single reproducible command to run the check |
 | `level` | `exhaustive`, `bounded`, or `sampled` |
 | `assumptions` | Explicit bounds, fairness, and omitted dimensions |
@@ -83,5 +124,14 @@ Status rules:
 - **`unproven`:** green, but never observed failing on a planted defect.
 - **`unchecked`:** recorded, but the current command has never run (a new row or a changed command). It is not evidence either way.
 - **`waived`:** only for rows of kind `waiver`. The `property` column explains why a non-logical path (copy, layout, static assets) has no formal property; no command or red evidence is required.
+
+Check freshness with [`scripts/check-ledger.mjs`](../scripts/check-ledger.mjs), copied beside the ledger when the team wants it in CI:
+
+```bash
+node verify/check-ledger.mjs [--ledger verify/ledger.tsv] [--root .] [--json]
+node verify/check-ledger.mjs hash src/refund.ts src/ledger.ts
+```
+
+The first form lists every row that is not a fresh `holds` or a valid waiver: covered code that changed since `sync_ref` (compared with `git` for a commit, or by content hash), missing files, no red evidence, no sync, or a status other than `holds`. It exits 0 when every row is fresh, 1 when a row needs attention, and 2 when the ledger cannot be read. It never edits the ledger. The `hash` form prints the content hash to record as `sync_ref`; the hash ignores line endings, so it survives Windows checkouts. Use it, or the current commit SHA, only after the check has failed on a planted defect and passed again on the current code.
 
 Never edit a property sentence in place to silence a failure; record intentional contract amendments with the old wording, new wording, and cited evidence (commit, spec, or test).

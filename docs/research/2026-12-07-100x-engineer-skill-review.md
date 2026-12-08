@@ -87,6 +87,15 @@ All 16 repositories in [`docs/source-repos.md`](../source-repos.md) were consult
 3. Review follow-up: scoped the `property-based-testing` / `formal-verification` boundary so stateful and model-based property tests (preconditions and invariants in Hypothesis or fast-check) stay with `property-based-testing`, and added that near-miss as a negative trigger query; corrected the strong-fairness definition and liveness check; reconciled the ledger status values (`unchecked`, `waived`).
 4. Ran `npm run check` (passes) and `claude plugin validate . --strict` (fails only on the pre-existing `ICON_MISSING` and root `CLAUDE.md` warnings).
 
+## Bundled tooling follow-up
+
+After the review, the skill gained two original, dependency-free scripts instead of a `100x`-style global CLI, which would need its own install, cross-platform support, and versioning:
+
+- `scripts/explicit-state-checker.mjs` implements the checker design that `100x-engineer-skill`'s `skills/100x/assets/property-checker.mjs` and `docs/verification.md` describe: breadth-first search over real pure functions, explicit refusal semantics, guard checks with bounded off-model exploration, postcondition clauses, deadlock and never-enabled detection, shortest traces, validated limits, and liveness only on exhaustive runs. Liveness under strong fairness uses the corrected trap check from the review follow-up.
+- `scripts/check-ledger.mjs` implements the stale-row check behind `100x verify status` for `verify/ledger.tsv`, comparing covered files with a commit SHA through `git` or with a line-ending-normalized content hash. It is read-only, matching `cursor/plugins`' rule that only a re-proven check advances the sync point.
+
+Evidence: 19 unit tests (run by `npm test`) and a planted-defect pass in which single-edit bugs in the scripts were caught by the tests; the one surviving mutant (an unchecked waiver status) gained a test. The worked example in `references/MODEL-STRENGTH-AND-MUTATION.md` was run end to end: it passes, fails on a removed guard, and its ledger row turns stale after an edit. No `100x` code was copied.
+
 ## Next action
 
 Run paired behavioral evals for `formal-verification` (with and without the skill, both-order blind judging) before making behavioral claims about it.

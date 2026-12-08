@@ -3,7 +3,7 @@
 `formal-verification` pulls checkable formal properties out of stateful or high-consequence code, checks each block and the seams between blocks with the cheapest tool that can fail, proves every check can catch planted defects, and keeps proofs aligned with the code as it changes.
 
 - **Invocation:** model-invoked for requests to formally verify or model-check code, prove invariants or liveness, verify state machines, workflows, permissions, money flows, or concurrent protocols, audit a model's strength via mutation testing, or update stale verification after covered code changes.
-- **Default:** isolate pure logic, state six properties, verify with the cheapest runnable tool (starting with a dependency-free explicit-state checker over real functions), and report honest proof levels.
+- **Default:** isolate pure logic, state six properties, verify with the cheapest runnable tool (starting with the bundled dependency-free explicit-state checker over real functions), and report honest proof levels.
 - **Output:** falsifiable properties, executable checks, planted-defect / mutation evidence, seam coverage, sync metadata, and an honest proof-level report (`exhaustive`, `bounded`, or `sampled`).
 
 ## The six properties
@@ -36,6 +36,15 @@ Every checked property is labeled `exhaustive`, `bounded` (never a proof and nev
 
 Properties stay tied to covered files via a tracked ledger or verification record with a sync commit or hash. When covered code changes, the check goes `stale` and every diff is classified as *no effect*, *model drifted*, *intentional promise change* (with cited evidence), or *broken promise*. Updates are written from the code rather than shaped to pass, findings stay findings, and checks must prove red again before the sync marker advances.
 
+## Bundled scripts
+
+Two dependency-free Node scripts ship with the skill. The agent copies them into the project (for example `verify/`) so the team and CI can rerun checks without the skill installed:
+
+- **`explicit-state-checker.mjs`** runs a model that imports the project's real functions, visits every reachable state, and prints the shortest steps to each violation: guard and refusal mismatches, failed postconditions and invariants, input mutation, deadlocks, never-enabled actions, and liveness under strong or no fairness. A run that hits a limit is reported as `bounded`, and liveness is then left undecided.
+- **`check-ledger.mjs`** reads `verify/ledger.tsv` and lists rows whose covered code changed since their sync commit or content hash, along with rows that have no red evidence or are not `holds`. It never edits the ledger.
+
+Both scripts are covered by `npm test`, and those tests were checked against single-edit bugs planted in the scripts.
+
 ## Composition and design basis
 
 Generative and stateful property tests (Hypothesis, fast-check, QuickCheck) belong to [`property-based-testing`](property-based-testing.md), example-driven red-green-refactor belongs to [`tdd`](tdd.md), and broader completion verdicts belong to [`verification-before-completion`](verification-before-completion.md).
@@ -46,4 +55,4 @@ This original skill was created from the [2026-12 `100x-engineer-skill` review a
 - [`cursor/plugins`](https://github.com/cursor/plugins) (`ab87fbc2134c`, `pstack/create-formal-verification-skill` and `maintain-formal-verification-skill`) is a co-primary influence: target selection, question-chooses-the-tool, one-indivisible-step fidelity, findings-stay-findings, and the four-way stale-drift classification ("update from the code, not from the result").
 - [`trailofbits/skills`](https://github.com/trailofbits/skills) (`149d7b21f406`, `mutation-testing`, `property-based-testing`, `writing-lean-proofs`) informed surviving-mutant triage (equivalent mutants vs. gaps) and the upper tool-ladder boundaries.
 
-No upstream skill files or scripts are vendored. See the [skill instructions](../../skills/engineering/formal-verification/SKILL.md) and [model strength and mutation reference](../../skills/engineering/formal-verification/references/MODEL-STRENGTH-AND-MUTATION.md).
+No upstream skill files or scripts are vendored; the bundled scripts are original implementations of the checker and ledger ideas. See the [skill instructions](../../skills/engineering/formal-verification/SKILL.md) and [model strength and mutation reference](../../skills/engineering/formal-verification/references/MODEL-STRENGTH-AND-MUTATION.md).
