@@ -121,5 +121,24 @@ left side could complete the sentence "I am currently...".
 Instruction files accumulate **sediment**, because adding feels safe and removing
 feels risky. Review with a bias toward deletion: apply [Pruning](../SKILL.md#pruning) against the repository *as it is now* (commands rename, directories move, conventions get abandoned), and convert vague standing advice into conditionals on observable predicates.
 
+### Claim-level code-over-prose audit
+
+Audit individual claims (not just whole files) into three buckets:
+
+1. **Restates code, types, scripts, or existing checks** — delete.
+2. **Mechanically enforceable** — move into a type, typed API, lint whose error message names the replacement, or test; verify the new check fails on a real violation; then delete the prose completely rather than keeping a duplicate copy beside the check. **Safety floor:** never delete an operational, runtime, or security guardrail on a speculative sketch; keep the prose until real enforcing code exists and passes.
+3. **Irreducible judgement call** — keep concise survivors in always-on files only when every session needs them; move task-specific calls to on-demand skills or scoped files. If zero prose survives or a short file contains only irreducible operational guardrails, stop without ceremony.
+
+### Per-model harness audit lens
+
+Harnesses and instruction files also accumulate workarounds for older models. Classify each constraint before cutting:
+
+- **Stale model guards** (read-before-edit rituals, forced todo/think tools, rigid step chains for open-ended work) — removal hypotheses to test one at a time against the failure each guard prevented.
+- **Per-model settings** (delegation thresholds, verbosity, batching) — recalibrate per model release rather than deleting wholesale.
+- **Measured values** (budgets, timeouts, caps, compaction thresholds) — keep if measured on the target model, else mark `measure` rather than inventing new numbers.
+- **Facts and capabilities the model cannot supply itself** (file-changed-since-read staleness checks, permission boundaries, deterministic validators, security layers, completion paths) — always keep.
+
+Label every proposed edit hunk `mechanical` or `behavioral`, and measure behavioral removals one at a time. An audit that finds nothing real should change nothing.
+
 A shorter file is not the goal on its own. A file where every line changes
 behaviour is.

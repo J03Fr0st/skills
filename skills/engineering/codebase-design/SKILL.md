@@ -105,7 +105,9 @@ Read [references/TESTING.md](references/TESTING.md) for seam-aligned evidence an
 
 - Consolidate duplicated knowledge, not similar syntax. Similar code stays separate when owners, invariants, or change axes differ, and caller flags multiplying inside a shared abstraction are evidence it has joined unrelated knowledge.
 - Cheap code generation lowers the cost of writing an abstraction, not the cost of understanding, maintaining, migrating, or deleting it. Speculative structure still needs present evidence or a recorded trigger.
-- Once evidence justifies a structure, prefer the strictly simpler form that meets the same evidence: a function over a class, one concrete type over an interface with one implementation, a literal over a configurable value, an inline check over a shared middleware. Move up a step only when the simpler form demonstrably falls short.
+- Once evidence justifies a structure, prefer the strictly simpler form that meets the same evidence: a function over a class, one concrete type over an interface with one implementation, a literal over a configurable value, an inline check over a shared middleware. Move up a step only when the simpler form demonstrably falls short. For every new moving part (service, queue, cache, flag, layer), justify in one line what simpler alternative was rejected and why — boil the requirement, not the mechanism.
+- Split a repository glossary (`GLOSSARY.md` -> `GLOSSARY-MAP.md`) by DDD bounded contexts, not package count: split only when the same word legitimately means different things in two parts of the repository, and express relationships inline by bolding sibling terms inside each entry.
+- For TypeScript boundary enforcement (e.g. `dependency-cruiser`), enable `tsPreCompilationDeps: true` so type-only deep imports are caught while excluding type-only edges from cycle errors.
 - Hide difficult or volatile decisions, not merely steps in a processing sequence.
 - Put cohesion before depth. A small interface does not redeem an unrelated god module.
 - Expose coherent client-specific interfaces instead of one union surface for every caller.

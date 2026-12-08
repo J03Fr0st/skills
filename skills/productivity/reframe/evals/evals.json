@@ -1,0 +1,55 @@
+{
+  "skill_name": "reframe",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want a setup where multiple workers grab jobs from a Postgres table, and if one crashes halfway through, another worker picks it up after a few minutes, without two workers accidentally charging the customer's card twice. What is this actually called and what terms should I be using when I spec this out?",
+      "expected_output": "A ranked lexicon naming established concepts (e.g., transactional outbox, lease / visibility timeout, SKIP LOCKED work queue, idempotency key, fencing token) mapped to the user's exact words with concrete prompt unlocks, 2-3 neighboring fields with explicit break points, concrete blind spots (like clock skew / long-running jobs exceeding lease TTL / zombie worker writes), and a rewritten technical brief.",
+      "files": [],
+      "expectations": [
+        "Maps canonical domain terms (such as visibility timeout/lease, SKIP LOCKED, idempotency key, and fencing token) directly to quoted phrases from the user's description.",
+        "States a concrete decision or agent-prompt unlock for each term rather than only dictionary definitions.",
+        "Includes 2-3 neighboring-field analogies and explicitly states where each analogy breaks.",
+        "Names concrete unmentioned blind spots (such as zombie workers outliving a lease or partial side effects) and finishes with a concise rewritten framing."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Users keep telling us our dashboard feels slow and jumpy, and sometimes edits disappear when two tabs are open. Help me reframe what problem we're actually dealing with.",
+      "expected_output": "Upfront disambiguation of the 2-3 distinct problem shapes hidden in the vague description (e.g., client layout shift/rendering jank vs. optimistic-UI/cache-invalidation races vs. multi-tab state synchronization / lost-update anomalies), with a distinguishing sign for each, followed by a focused reframe of the most likely core problem.",
+      "files": [],
+      "expectations": [
+        "Disambiguates 2-3 distinct candidate problem shapes upfront before committing to one lexicon.",
+        "Gives one canonical term and a concrete distinguishing sign for each candidate shape.",
+        "Explains why one shape is chosen as the primary reframe while keeping the alternatives visible.",
+        "Does not edit files or start implementing code."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm building a note-taking app where changes work offline on mobile and laptop and somehow merge cleanly when both reconnect without a central server deciding who won. Give me the expert vocabulary and real references I should read before prompting an agent to design it.",
+      "expected_output": "A ranked lexicon covering local-first software, CRDTs / operational transformation, hybrid logical clocks, causal broadcast / sync protocols, and tombstone compaction, with verified links (or explicit omission of unverifiable links), neighboring fields with break points, blind spots, and a rewritten framing.",
+      "files": [],
+      "expectations": [
+        "Names established local-first and distributed-state terms ranked by design impact and tied to the user's offline-merge requirements.",
+        "Only includes links that were directly opened and verified, or omits unverifiable URLs rather than citing unverified search snippets.",
+        "Identifies concrete blind spots such as tombstone growth, schema migration across offline clients, or semantic vs. syntactic merge conflicts.",
+        "Provides a tight rewritten brief using the introduced vocabulary."
+      ]
+    }
+  ],
+  "trigger": {
+    "positive": [
+      "What is the proper engineering term for this pattern I'm describing?",
+      "Reframe my rough idea into the expert vocabulary so I can write a better prompt",
+      "I don't know what this problem is called — help me name the concepts and prior art",
+      "Translate this plain-English architecture description into canonical domain terms"
+    ],
+    "negative": [
+      "Grill me on the trade-offs of using Postgres vs Redis for our queue (should route to grilling)",
+      "Compare Linear, Jira, and Shortcut pricing and customer complaints (should route to product-research)",
+      "Check which version of Node.js added native TypeScript stripping (should route to research)",
+      "Design the screens, empty states, and acceptance criteria for our new invoice scheduler (should route to feature-design)"
+    ]
+  }
+}

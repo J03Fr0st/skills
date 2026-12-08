@@ -11,7 +11,7 @@ Carry enough verified state for the next agent to continue from the correct fron
 
 Read the latest user direction, canonical issue/plan/research artifact, current work, and evidence. Check the repository revision and staged, unstaged, and untracked paths when code is involved. Separate task-owned changes from existing dirty work using the recorded baseline; if provenance is unknown, label it unknown.
 
-For pickup, treat a supplied handoff as historical evidence. Check its revision, files, unresolved decisions, and running work against the current environment before continuing. Resolve stale pointers and contradictory state first; completed work remains complete only where the current evidence supports it.
+For pickup, treat a supplied handoff (or an existing issue body) as historical evidence. Reconcile against comments and check its revision, files, unresolved decisions, and running work against the current environment before continuing. If `HEAD` moved or diverged from the recorded revision, quarantine prior claims under **Verify first** until re-checked. Distinguish verified complete work, unverified claims, and limited-subset zero results; completed work remains complete only where current evidence supports it.
 
 **Complete when:** the destination, current phase, canonical sources, and material differences from recorded state are known.
 
@@ -19,13 +19,15 @@ For pickup, treat a supplied handoff as historical evidence. Check its revision,
 
 Update the canonical task artifact when appropriate. If portability needs a separate file, use the repository convention or a unique task-scoped local Markdown file (do not commit an ephemeral handoff file without explicit authorization) and link the canonical sources. Keep one owner for statuses instead of copying a second checklist.
 
+Start every handoff with the **date and time written** plus a one-line staleness warning instructing the next agent that every claim was true at that timestamp and live state (branches, PRs, issues) must be verified before acting.
+
 Include only the fields relevant to continuation:
 
 - requested outcome and latest constraints;
 - canonical source pointers and the current revision or snapshot;
 - task-owned changes, preserved dirty paths, and unknown ownership;
 - completed work with evidence, distinguishing observed from reported results;
-- material decisions, rejected approaches that still matter, and unresolved owners; mark each decision made on the user's behalf with what it costs if it is wrong;
+- material decisions, **reversals / do-not-repeat** (`~~old~~ -> new (why)` so resuming agents do not regress to dropped approaches), and unresolved owners; mark each decision made on the user's behalf with what it costs if it is wrong;
 - remaining dependencies, ready frontier, and the exact next check;
 - active jobs, processes, or delegates with handles, state, and coordination owner;
 - granted scope and actions that still require a user decision.

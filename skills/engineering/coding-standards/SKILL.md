@@ -65,7 +65,12 @@ the shared baseline; unrelated domains stay unloaded.
   or source that owns the shape rather than maintaining parallel declarations.
 - **Boundaries:** validate untrusted input where it enters. Pass validated domain
   values internally. Keep failure distinguishable from an empty or successful
-  result, and preserve useful error context without exposing sensitive data.
+  result, and preserve useful error context without exposing sensitive data. For
+  CLIs intended for scripts or agents, keep commands non-interactive, emit
+  parseable output, use explicit exit codes distinguishing success vs. empty
+  result vs. error, keep output deterministic, support safe read-only probing,
+  and fail closed on unknown flags or missing flag values; when emitting TOML
+  strings, escape control characters and lone `\r`.
 - **State:** make ownership and mutation visible. Update shared or observable
   state through its established owner. Local mutation during construction is
   acceptable when it cannot alter another caller's state.

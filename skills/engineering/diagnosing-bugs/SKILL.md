@@ -73,6 +73,7 @@ Change one investigative variable at a time. Prefer checks that can disprove the
 
 - compare failing and healthy inputs at the same boundary;
 - trace data and control flow backward from the symptom;
+- on huge logs or minified artifacts, slice narrow context windows around the signal rather than dumping whole files, tagging each detail `seen`, `inferred`, or `unknown`;
 - inspect ownership of retries, caching, concurrency, configuration, and error translation;
 - reduce to a minimal example;
 - bisect revisions or configuration when history supports it;
@@ -96,7 +97,7 @@ A root cause is confirmed only when the evidence:
 - survives checks for plausible alternatives;
 - yields a regression condition that a later fix can satisfy.
 
-A proposed patch that suppresses the symptom is not confirmation by itself. When evidence cannot reach this bar, preserve the leading hypothesis as such.
+A proposed patch that suppresses the symptom is not confirmation by itself. When evidence cannot reach this bar, preserve the leading hypothesis as such. Keep mitigating steps under **Recovery actions** rather than **Resolution**: when two mitigations landed together or errors cleared before a rollback/failover, never credit an action for mere temporal coincidence — leave root cause unconfirmed (`INCONCLUSIVE`), state what will confirm each competing hypothesis, and stop "5 Whys" chains wherever the evidence stops rather than speculating.
 
 Ask whether the state that triggered the symptom is legitimate. If the system may be in that state, the code that broke on it is the root cause, and handling the state there is the fix. If the state should never exist, a check where it broke hides the bug; trace back to what produced the state. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways a symptom fix hides a cause.
 

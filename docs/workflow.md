@@ -15,6 +15,8 @@ Start from the question or outcome you have. Most skills can be selected by the 
 | Design a new feature before building it | [feature-design](product/feature-design.md) | A design doc with flow, states, scope, measures, and acceptance criteria |
 | Research competitors, customers, or a product's UX | [product-research](product/product-research.md) | A graded decision brief with a flip condition and next check |
 | Stress-test a consequential decision | [grilling](productivity/grilling.md) | Confirmed understanding and owned unknowns |
+| Name a rough problem or find expert domain vocabulary | [reframe](productivity/reframe.md) | Ranked canonical lexicon, neighboring-field analogies, blind spots, and rewritten brief |
+| Audit or fix UI accessibility (WCAG 2.2 AA) | [accessibility-engineering](engineering/accessibility-engineering.md) | WCAG-mapped violations, root fixes, and honest manual-AT verification gaps |
 | Test invariants across many generated inputs | [property-based-testing](engineering/property-based-testing.md) | Strong properties, generators, and triaged counterexamples |
 | Formally verify stateful logic, seams, or protocols | [formal-verification](engineering/formal-verification.md) | Six properties, model/mutation checks, honest proof levels, and sync ledger |
 | Record or prune a lesson worth keeping | [compound-learnings](engineering/compound-learnings.md) | One durable lesson, or a refreshed lesson store |

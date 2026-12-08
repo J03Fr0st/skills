@@ -6,6 +6,7 @@ See the [workflow map](../../docs/workflow.md) for entry points and handoffs.
 
 ## Model-invoked
 
+- [accessibility-engineering](../../docs/engineering/accessibility-engineering.md) - audit and remediate UIs for WCAG 2.2 AA conformance across semantics, keyboard, focus, ARIA, contrast, targets, and motion.
 - [babysit-pr](../../docs/engineering/babysit-pr.md) - own the PR repair and watch loop through an explicit, verified endpoint.
 - [codebase-design](../../docs/engineering/codebase-design.md) - design cohesive modules, evidence-gated abstractions, intentional dependency direction, and explicit inter-module contracts.
 - [code-review](../../docs/engineering/code-review.md) - review changes at quick, standard, deep, or multi-model council depth with a bounded default and evidence-backed findings.

@@ -22,7 +22,9 @@ A council sends the packet to other providers through the user's own CLIs. Befor
 
 ## 3. Choose the reviewers
 
-The families are `codex` (OpenAI), `gemini` (Google), and `claude` (Anthropic). Select every family other than your own: a Claude host selects `codex,gemini`; a Codex host selects `claude,gemini`; a Gemini host selects `claude,codex`. Add your own family only when the user asks for a fresh-context pass from it. When the user names reviewers, use exactly those.
+The families are `codex` (OpenAI), `gemini` (Google), and `claude` (Anthropic). Select every family other than your own: a Claude host selects `codex,gemini`; a Codex host selects `claude,gemini`; a Gemini host selects `claude,codex`. Distinct models from the same vendor still count as one vendor family, never an independent external family. Add your own family only when the user asks for a fresh-context pass from it. When the user names reviewers, use exactly those. Note that a fallback model invoked through the same CLI/account shares quota exhaustion with the primary model; true fallback resilience requires another provider.
+
+When an external peer CLI refuses an editorial default model or effort setting for the user's account, retry once pre-egress with that provider's accepted default and record `effort_requested: unverified` — but keep user-pinned model overrides fail-closed. Use neutral defensive framing in external briefs ("defensive security", "edge-case violation") rather than "red-team/exploit/attacker" phrasing that can trigger false safety refusals.
 
 ## 4. Launch the external reviewers
 

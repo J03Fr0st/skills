@@ -46,6 +46,18 @@ guidance lines; the `-c` pins the comment character for this invocation only:
 git -c core.commentChar="#" commit --file "PATH_TO_FILLED_COMMIT_MESSAGE.txt" --cleanup=strip
 ```
 
+To avoid parallel-session temp-file races (and preserve literal `$`, backticks, and newlines), pass commit messages directly on stdin with explicit paths:
+
+```sh
+git commit -F - -- path/to/file <<'END'
+Imperative subject
+
+Motivation body.
+END
+```
+
+In PowerShell, set UTF-8 encoding (`$OutputEncoding = [Console]::InputEncoding = [Text.UTF8Encoding]::new()`) and pipe a single-quoted here-string (`@' ... '@ | git commit -F - -- path/to/file`).
+
 This commits whatever is staged, so inspect the index first; use the
 [selected-path recipe](recipes.md) when unrelated staging exists. For an
 explicitly requested persistent setup, configure `commit.template` locally to a

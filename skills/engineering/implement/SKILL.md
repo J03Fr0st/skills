@@ -21,7 +21,7 @@ Preserve work already present. Never discard, overwrite, reset, clean, or hide a
 
 Read the repository instructions, relevant source, nearby tests, and supplied intent. State the observable outcome, acceptance conditions, explicit exclusions, and any constraint that changes the implementation approach.
 
-When the user passes an issue or ticket reference, fetch it and state its title as the tracker gives it before starting. If the reference could name more than one item, ask which.
+When the user passes an issue or ticket reference, fetch both the ticket and its parent spec (when one exists) and state its title as the tracker gives it before starting. If the reference could name more than one item, ask which. Run package-manager or toolchain detection from the target project's working directory, not from a skill or harness directory.
 
 Inspect the current branch, HEAD, staged and unstaged changes, and untracked files before editing. Ask only when a missing decision would materially change behavior, architecture, external state, cost, or risk. Otherwise make the smallest reasonable assumption and record it.
 

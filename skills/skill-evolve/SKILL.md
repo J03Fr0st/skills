@@ -110,27 +110,43 @@ against the incumbent, and has at least one failure case.
 
 ## 4. Evaluate against the incumbent
 
-State the planned runs (cases, arms, reps, models) and their rough cost, then
-wait for the user to accept them. Run mechanics, including fresh contexts, the
-incumbent as control, and script checks, are in `writing-for-agents`
-`references/TESTING-SKILLS.md`. What this skill adds:
+Before paying for behavioral runs, do a quick **prose read-back** on each
+candidate (hand the edited text + a realistic prompt to fresh agents without
+stating intent and ask what they would do and why) to catch misreadings early;
+read-back never counts as a behavioral eval.
+
+State the planned runs (cases, arms, reps, models, frozen promote threshold,
+and per-run/total rough cost), then wait for the user to accept them. Run
+mechanics, including fresh contexts, the incumbent as control, hostile-repo
+isolation, negative controls, ablation, transcript adherence/contamination
+checks, ITT-before-per-protocol reporting, and script checks, are in
+`writing-for-agents` `references/TESTING-SKILLS.md`. What this skill adds:
 
 - **Suite.** Behaviour candidates run the skill's `evals/evals.json` plus the
   new failure cases on both arms. A purely factual `Wrong` candidate (such as a broken flag or renamed path) verifies deterministically against the real tool/file first, and runs the eval suite only if behavior wording also changed. Description candidates run the trigger
   queries, scored by whether the skill fires among the full set of installed
   skills: use Anthropic's `skill-creator` loop when available, or run paired fresh-context routing checks passing the catalog descriptions (with only the candidate description swapped in the workspace prompt, never copying files under `skills/`). If a behaviour candidate's skill has no eval suite, stop and offer
   to build one with `writing-for-agents`.
-- **Reproduce first.** The failure case must fail on the incumbent. If the
-  incumbent passes it, the failure was not reproduced. Report that, and do not
-  claim the candidate fixes it.
-- **Reps.** At least three per case per arm. A result from fewer reps is
-  undecided, however good it looks.
+- **Reproduce first.** The failure case must fail on the incumbent — and when
+  the failure depends on an artifact the agent generates itself (such as its
+  own review finding or patch), run that upstream step rather than supplying a
+  pre-written artifact, which can mask the defect. If the incumbent passes it,
+  the failure was not reproduced. Report that, and do not claim the candidate
+  fixes it.
+- **Reps & controls.** At least three per case per arm (start with a cheap smoke
+  check to confirm the baseline is below ceiling before scaling up). A result
+  from fewer reps is undecided, however good it looks. Add a negative-control
+  case when an edit could over-trigger or bloat unrelated work; for guard
+  removals, include the exact failure the guard prevented.
 - **Judge.** Where a script cannot decide, use a judge that is blind to which
   arm produced the output, on a different model family from the one that
   drafted the candidate. Judge each pair in both orders (A/B and B/A), count a
-  pair decisive only when both orders agree, and report flips. Scrub arm names,
+  pair decisive only when both orders agree, report flips, and check for
+  verbosity bias (winners systematically much longer). Scrub arm names,
   skill names, and self-identifying output markers before judging so a skill's
-  own banner or wording cannot unblind the pair. Spot-check the judge against
+  own banner or wording cannot unblind the pair. Audit raw transcripts for
+  actual file opens and cross-arm contamination, and report intention-to-treat
+  (ITT) totals before any per-protocol slice. Spot-check the judge against
   hand-labelled outputs — plus a known-bad control pair and an identical pair
   when practical — before its scores count. If no separate model family is
   available, say so and mark those verdicts as weaker evidence.
