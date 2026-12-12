@@ -1,10 +1,16 @@
 ---
 name: adlc-gate
-description: Record a named human sign-off on an ADLC intent, spec, plan, or delivery slice.
+description: Record a revision-bound ADLC decision for a plan, stage or slice.
 disable-model-invocation: true
 ---
 
 # ADLC Gate
+
+## Start here
+
+Read [the review paths](references/WORKFLOW.md) first. For a combined plan or its complex intent, use the concise review there, then step 4 below. Do not request a spec gate, visible hash, formatted reply or extra draft acknowledgment. Slice decisions still use the evidence rules below. The full stage procedure applies to strict work.
+
+## Strict review and shared recording
 
 Put a named human decision between each ADLC stage and the next, and at the specific decisions delivery requires. Routine reversible execution inside the approved scope needs no new gate. The agent checks the artifact against its exit criteria and records what the human decides. The human alone approves, and an approval covers only the exact revision they reviewed.
 
@@ -76,6 +82,6 @@ Commit the record only within explicit commit authorization, naming the stage or
 
 ## 5. Name the next stage
 
-After approval, return the next command: `/adlc-spec` after intent, `/adlc-plan` after spec, and `/adlc-flow` after plan or a slice for the delivery handoff. After a stage's rejection, return that stage's command with the reasons; after a slice's rejection, return the reasons and `/adlc-flow`. Stop.
+An approved complex intent leads directly to the combined plan. In strict work, intent leads to `/adlc-spec` and spec to `/adlc-plan`. After a plan or slice decision, use `/adlc-flow` for the delivery handoff. A rejection returns the reasons to the relevant author or slice owner. For a standalone gate, report the decision and next step, then stop. In an authorized flow continue within the existing scope.
 
-**Complete when:** the decision and the one next command are visible.
+**Complete when:** the decision is recorded and the next step respects its scope.

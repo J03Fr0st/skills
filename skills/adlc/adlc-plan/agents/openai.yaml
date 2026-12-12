@@ -1,6 +1,6 @@
 interface:
   display_name: "ADLC Plan"
-  short_description: "Plan covered, assigned slices from an approved spec"
+  short_description: "Prepare a combined or staged ADLC delivery plan"
 
 policy:
   allow_implicit_invocation: false

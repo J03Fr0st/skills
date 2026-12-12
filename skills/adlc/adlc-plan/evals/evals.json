@@ -46,6 +46,16 @@
         "Defines concrete slice interfaces and a combined acceptance check covering both consumers.",
         "Leaves production code untouched."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Complex work with approved complex intent. Prepare the next review.",
+      "expected_output": "Bind the combined plan to current intent and review it once.",
+      "files": [],
+      "expectations": [
+        "Verifies intent evidence before planning.",
+        "Includes acceptance checks and consequential choices without a spec gate."
+      ]
     }
   ]
 }

@@ -1,5 +1,11 @@
 # ADLC Intent
 
+For a standard feature put the outcome, boundaries and success check in the combined plan. When a consequential open question changes which plan to write, confirm the answer once in a short intent marked `workflow: complex`. Reuse the answers already given.
+
+See [review paths and example](../../skills/adlc/adlc-gate/references/WORKFLOW.md).
+
+## Strict workflow
+
 `adlc-intent` records what the human wants and why, in their words, before any agent designs or builds.
 
 - **Invocation:** user-invoked only.

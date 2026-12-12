@@ -3,6 +3,8 @@
 Use this contract before drafting from an upstream artifact, recording a gate,
 or starting/resuming delivery. A status label alone never authorizes a transition.
 
+Follow [the selected workflow](WORKFLOW.md). A standard plan is the root. A complex plan links directly to approved intent. The three-stage chain and visible hash presentation below apply to strict work. Combined reviews retain the same internal revision and ledger checks. A declared sole approver may be recorded on the root plan for standard work.
+
 ## Compute the reviewed revision
 
 Run the bundled helpers using the installed `adlc-gate` directory, not a guessed project-relative skill path:
@@ -31,9 +33,12 @@ ledger layout needs an explicitly disclosed repair and renewed review.
 
 ## Verify the chain from the root
 
-1. Read intent, then spec, then plan as far as this operation needs them. Confirm
-   their stage and work-item identity agree; resolve `source` paths using the
-   project's convention (fallback: repository-relative paths). Do not guess
+1. Read only the selected chain as far as this operation needs it. Standard
+   starts at the plan. Complex binds the plan to its sibling `intent.md`.
+   Strict goes from intent through spec to plan and resolves `source` paths
+   by project convention (fallback: repository-relative). Confirm stage and
+   work-item identity. Check each required stage's `approved` flag. A clean
+   verifier exit alone can describe a draft. Do not guess
    between multiple work items or follow source cycles.
 2. For each artifact, compare its current hash with the **latest decision row
    for that stage**, not the latest historical approval that happens to match.
@@ -63,21 +68,24 @@ remain distinguishable by their decision row.
 
 ## Bind the decision to the review
 
-Present the artifact hash and relevant decision IDs before accepting a decision.
+Bind the review to the current hash and show relevant decision IDs. Show the
+hash for strict stages. For combined reviews keep it internal unless requested
+or needed to explain a mismatch.
 Finalize the terminal approval section before showing that revision; if a legacy
 artifact lacks the section or needs formatting repairs, disclose those edits
 before asking the human to review it.
 An explicit earlier human decision in the current conversation remains valid
 when it unambiguously names that presented revision and scope. Do not ask again
-solely because the turn changed. A later material edit, ambiguous referent, or new scope needs a new review.
+solely because the turn changed. If the hash or scope changes, show the delta
+for a fresh decision. Clarify an ambiguous reply without repeating settled questions.
 
 Metadata conventions:
 
-- **Sole approver:** declare `sole_approver: <Name> (<role>)` in `intent.md` frontmatter or in the intent gate's `Conditions / reasons` cell (`sole approver: <Name> (<role>)`). It supplies identity only, never approval by default or expanded scope.
+- **Sole approver:** declare `sole_approver: <Name> (<role>)` in the root artifact's frontmatter or in its gate's `Conditions / reasons` cell (`sole approver: <Name> (<role>)`). It supplies identity only, never approval by default or expanded scope.
 - **Supersession:** when a new artifact replaces an older one, set `status: superseded` and `superseded_by: <replacement path>` in the old artifact's frontmatter.
 
 Immediately before recording, recompute the hash and compare it with the one
-shown to the human. If it changed, present the new revision; do not attach the
+bound to the presented draft. If it changed, present the new revision; do not attach the
 old decision to it. Append the row with literal pipes escaped (`\|`), change only frontmatter status, then verify
 the hash again. For a slice decision, bind the record
 to the current approved plan hash, decision ID, exact code revision or captured

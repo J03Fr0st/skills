@@ -1,5 +1,11 @@
 # ADLC Gate
 
+The standard review shows the outcome, exclusions, test plan and choices needing judgment. An explicit yes to that specific proposal works when identity and scope are clear. The agent checks and records the revision internally. An edit to reviewed content needs a fresh decision. A review alone grants no delivery permissions.
+
+See [review paths and example](../../skills/adlc/adlc-gate/references/WORKFLOW.md).
+
+## Strict workflow
+
 `adlc-gate` puts a named human decision between each ADLC stage and the next.
 
 - **Invocation:** user-invoked only, with the stage: `/adlc-gate intent`, `/adlc-gate spec`, `/adlc-gate plan`, or `/adlc-gate slice <id>` for a decision during delivery.
@@ -31,7 +37,7 @@ it stale. Before recording a decision, the gate recomputes the hash to ensure
 the human saw the same revision. Existing well-formed LF hashes remain valid.
 Legacy mismatches need renewed review, never a rewritten historical hash.
 
-Downstream work checks the entire intent → spec → plan chain, including latest
+Downstream work checks the selected chain, including latest
 decisions, source hashes, conditions, and waiver restrictions. Reapproving changed
 intent does not refresh a spec based on the old intent. Conditions carry an ID,
 owner, and deadline; dependent work waits when one is due. Waivers retain the

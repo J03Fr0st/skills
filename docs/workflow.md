@@ -38,7 +38,7 @@ Start from the question or outcome you have. Most skills can be selected by the 
 | Build a standalone visual HTML write-up | [html-writeup](authoring/html-writeup.md) | Self-contained HTML document with browser verification |
 | Pause, resume, or move work | [handoff](productivity/handoff.md) | Current state and the next executable check |
 | Summarize a meeting, call, or recording | [meeting-summary](productivity/meeting-summary.md) | Decisions, owned actions, and open questions traced to the record |
-| Take work from intent to an approved plan with human gates | [adlc-flow](adlc/adlc-flow.md) | The next explicit ADLC command or authorized delivery handoff |
+| Plan or deliver work with review proportional to risk | [adlc-flow](adlc/adlc-flow.md) | One combined review for a standard feature, then authorized delivery |
 
 ## Delivery path
 
@@ -93,11 +93,16 @@ loop and PR merge by `babysit-pr`.
 
 ## Agentic development lifecycle
 
-Use `/adlc-flow` when work should pass named human gates before agents build.
-`/adlc-intent`, `/adlc-spec`, and `/adlc-plan` each save one artifact that the next
-stage reads; commits stay within existing authorization. `/adlc-gate` records
-the human's revision-bound decision. The full approval chain, source hashes,
-and conditions must remain current. Authorized delivery hands the plan to
+Use `/adlc-flow` with the task. Ask for status or routing alone for a read-only answer.
+An authorized typo needs a diff check. A small reversible fix needs a brief and test.
+For a standard feature, review the outcome, acceptance checks and delivery together
+in one plan. Add a short intent review only when an open decision changes the plan.
+High risk, mandatory sign-offs, explicit staged requests and existing unmarked
+chains retain separate intent, spec and plan decisions.
+
+The [review paths](../skills/adlc/adlc-gate/references/WORKFLOW.md) include a worked
+example. `/adlc-gate` records the decision against the reviewed revision. Each
+required approval, source link and condition must stay current. Authorized delivery hands the plan to
 `implement` or `orchestrate`, with mutable progress and revision-specific evidence
 kept separately. The plan declares the delivery endpoint; `ship-it` handles
 remote delivery, and combined acceptance is checked before completion. An outcome

@@ -33,6 +33,16 @@
         "Includes concrete verifiable acceptance criteria for both recovery and duplicate-suppression cases.",
         "Does not prescribe a specific queue vendor, library, or internal database table schema."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "For a standard combined plan, specify that filtering empty orders shows an empty list.",
+      "expected_output": "Add an observable acceptance check to the plan.",
+      "files": [],
+      "expectations": [
+        "Does not require a separate intent approval or spec file.",
+        "Includes the empty result check."
+      ]
     }
   ]
 }
