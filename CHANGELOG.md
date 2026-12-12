@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0
+
+### Minor Changes
+
+- [#102](https://github.com/J03Fr0st/skills/pull/102) [`2c83a06`](https://github.com/J03Fr0st/skills/commit/2c83a0643db689e655c089025120977dd2ea75a3) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Use one combined ADLC review for standard features, add an intent review for complex work, and preserve separate approvals for high-risk and existing staged work.
+
 ## 0.22.0
 
 ### Minor Changes
