@@ -1,10 +1,16 @@
 ---
 name: adlc-intent
-description: Capture a human's intent as a durable intent.md before agents build.
+description: Capture the outcome and boundaries for ADLC work.
 disable-model-invocation: true
 ---
 
 # ADLC Intent
+
+## Start here
+
+Read [the review paths](../adlc-gate/references/WORKFLOW.md) first. For standard work write the outcome, boundary and success check directly into the combined plan. For complex work use the short intent and its single review. Do not require a correction turn. Use the separate template below for strict work.
+
+## Strict workflow only
 
 Write down what the human wants and why, in their words, before any agent designs or builds. The intent is the human's **thinking time** made durable: the agent interviews and records; the human supplies the problem, the outcome, and the judgement.
 

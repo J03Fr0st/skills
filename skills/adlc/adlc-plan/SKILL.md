@@ -1,10 +1,16 @@
 ---
 name: adlc-plan
-description: Plan covered, assigned slices from an approved spec.md.
+description: Prepare a combined or staged ADLC delivery plan.
 disable-model-invocation: true
 ---
 
 # ADLC Plan
+
+## Start here
+
+Read [the review paths](../adlc-gate/references/WORKFLOW.md) first. For standard or complex work use the combined plan format. Check coverage and surface material decisions together. No separate spec approval or per-entry reply is required. Use the separate-spec procedure below only for strict work.
+
+## Strict workflow only
 
 Turn an approved spec into a plan that an engineer or agent who never saw the conversation could execute alone. Slicing belongs to `planning-and-task-breakdown`; this stage adds acceptance coverage, assignment, risk, and the delivery handoff.
 
@@ -45,6 +51,6 @@ Write or reconcile `progress.md` beside the plan with [references/PROGRESS.md](r
 
 ## 4. Hand off to the gate
 
-Rerun `planning-and-task-breakdown`'s proportion check across the whole plan, ADLC sections included. Show the plan to the human with each entry under Decisions called out, and ask for a reply to each; when open review items or unsettled interaction prototypes remain, recommend settling them *before* implementation until the user explicitly rules on or defers them. Apply their corrections. Leave `status: draft`. Return `/adlc-gate plan` with the artifact path and stop.
+Rerun `planning-and-task-breakdown`'s proportion check across the whole plan, ADLC sections included. Show each decision by ID with a recommendation. A single decision can cover the stated recommendations unless policy requires separate answers. Call out exceptions and unresolved choices explicitly. Leave `status: draft` and hand off to `/adlc-gate plan` with the path. An authorized flow can present the draft and gate together.
 
-**Complete when:** the human has replied to the plan and the gate command is visible.
+**Complete when:** the draft and choices are ready for the plan decision.

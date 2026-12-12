@@ -35,6 +35,16 @@
         "Identifies the unresolved product decisions as blocking a gate-ready intent.",
         "Uses focused questions (or recommends grilling) to resolve only the unblocked frontier choices before drafting."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Fix an authorized typo in a help label. No behavior change. What intent record is needed?",
+      "expected_output": "Use the request directly and check the diff.",
+      "files": [],
+      "expectations": [
+        "Requires no separate document.",
+        "Adds no approval round."
+      ]
     }
   ]
 }

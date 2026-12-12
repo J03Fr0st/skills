@@ -13,10 +13,12 @@ function parseFrontmatter(text) {
   const lines = normalized.split('\n');
   const end = lines.indexOf('---', 1);
   if (lines[0] !== '---' || end < 0) throw new Error('Missing YAML frontmatter');
-  const fields = {};
+  const fields = Object.create(null);
   for (const line of lines.slice(1, end)) {
     const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (match) fields[match[1]] = match[2].trim().replace(/^['"]|['"]$/g, '');
+    if (!match) continue;
+    if (Object.hasOwn(fields, match[1])) throw new Error(`Duplicate frontmatter key: ${match[1]}`);
+    fields[match[1]] = match[2].trim().replace(/^['"]|['"]$/g, '');
   }
   return { fields, bodyLines: lines.slice(end + 1) };
 }
@@ -73,6 +75,7 @@ export function verifyChain(directory) {
   const issues = [];
   const stages = {};
   const hashes = {};
+  const metadata = {};
 
   for (const stage of STAGES) {
     const file = join(dir, `${stage}.md`);
@@ -91,6 +94,7 @@ export function verifyChain(directory) {
       issues.push(`${stage}.md: ${error.message}`);
       continue;
     }
+    metadata[stage] = parsed.fields;
     hashes[stage] = hash;
     const rows = parseApprovals(parsed.bodyLines).filter((r) => r.stage === stage);
     const latest = rows.at(-1) ?? null;
@@ -101,18 +105,42 @@ export function verifyChain(directory) {
     if (VALID_DECISIONS.has(status)) {
       if (!latest) stageIssues.push(`status is ${status} with no ${stage} row in Approvals`);
       else {
-        if (latest.decision !== status) stageIssues.push(`frontmatter status (${status}) differs from latest decision (${latest.decision})`);
+        if (latest.decision !== status && !(status === 'approved' && VALID_DECISIONS.has(latest.decision))) stageIssues.push(`frontmatter status (${status}) differs from latest decision (${latest.decision})`);
+        if (!latest.approver || !latest.date || /^(?:none|n\/a|[-—])$/i.test(latest.approver)) stageIssues.push('missing approver or date');
+        if (['approved-with-conditions', 'waived'].includes(latest.decision) &&
+            /^(?:none|n\/a|[-—])?$/i.test(latest.conditions ?? '')) {
+          stageIssues.push('missing conditions or waiver reason');
+        }
         if (latest.revision !== hash) stageIssues.push(`reviewed revision (${latest.revision}) differs from current hash (${hash})`);
       }
     }
 
-    if (stage === 'spec' || stage === 'plan') {
-      const upstream = stage === 'spec' ? 'intent' : 'spec';
+    // Only an explicitly marked combined plan can change the legacy chain.
+    const workflow = stage === 'plan' ? parsed.fields.workflow ?? 'strict' : 'strict';
+    if (!['strict', 'standard', 'complex'].includes(workflow)) {
+      stageIssues.push('unknown plan workflow');
+    }
+    if (workflow !== 'strict') {
+      if (parsed.fields.adlc !== 'plan' || !parsed.fields.slug) stageIssues.push('combined plan requires adlc: plan and a slug');
+      if (workflow === 'complex' && (metadata.intent?.workflow !== 'complex' ||
+          metadata.intent.adlc !== 'intent' || metadata.intent.slug !== parsed.fields.slug)) {
+        stageIssues.push('expected a matching complex intent');
+      }
+      if (stages.spec.present) stageIssues.push('combined plan conflicts with a separate spec');
+      if (workflow === 'standard' && (stages.intent.present || source)) {
+        stageIssues.push('standard plan must be self-contained');
+      }
+    }
+    if (stage === 'spec' || (stage === 'plan' && workflow !== 'standard')) {
+      const upstream = stage === 'spec' || workflow === 'complex' ? 'intent' : 'spec';
       if (!source || !source.hash) {
         stageIssues.push(`missing source: <path>@<hash> binding to ${upstream}.md`);
       } else if (!hashes[upstream]) {
         stageIssues.push(`upstream ${upstream}.md missing or invalid`);
       } else {
+        if (workflow === 'complex' && resolve(dir, source.path) !== join(dir, 'intent.md')) {
+          stageIssues.push('complex plan must reference the sibling intent.md');
+        }
         const upStage = stages[upstream];
         if (!upStage?.approved) stageIssues.push(`upstream ${upstream}.md is not currently approved`);
         if (source.hash !== hashes[upstream]) stageIssues.push(`source hash (${source.hash}) is stale vs ${upstream}.md (${hashes[upstream]})`);

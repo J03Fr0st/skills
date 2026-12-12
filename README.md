@@ -13,14 +13,14 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
 
 ### User-invoked
 
-- [adlc-flow](docs/adlc/adlc-flow.md) — verify the approval chain and route work
-  from its evidenced stage to the next command or declared delivery endpoint.
-- [adlc-intent](docs/adlc/adlc-intent.md) — interview the human and record the problem,
-  outcome, and success signal before agents build.
-- [adlc-spec](docs/adlc/adlc-spec.md) — turn approved intent into observable behavior
+- [adlc-flow](docs/adlc/adlc-flow.md) — use one review for standard features, scale checks to risk
+  and resume authorized work from recorded evidence.
+- [adlc-intent](docs/adlc/adlc-intent.md) — reuse known answers and clarify the
+  problem, outcome and success signal before agents build.
+- [adlc-spec](docs/adlc/adlc-spec.md) — turn intent into observable behavior
   and numbered, verifiable acceptance criteria.
 - [adlc-plan](docs/adlc/adlc-plan.md) — plan covered, assigned slices with separate
-  verifiers and rollback from an approved spec.
+  verifiers and rollback in a combined or separate plan.
 - [adlc-gate](docs/adlc/adlc-gate.md) — record revision-bound human sign-off with
   portable content hashes, explicit conditions, and freshness checks.
 
