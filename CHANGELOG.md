@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0
+
+### Minor Changes
+
+- [#104](https://github.com/J03Fr0st/skills/pull/104) [`fb5b2bf`](https://github.com/J03Fr0st/skills/commit/fb5b2bf50db2378f92931bc99ec63910fa6f1459) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Add the `takeover` and `catch-up` skills from the `t3dotgg/tstack` review (co-informed by `EveryInc/compound-engineering-plugin` and a `last30days` community scan), and apply targeted updates to `babysit-pr` (including `watch_pr.py` `--check-gates` and transient retries), `ship-it` (WIP-on-pushback and bounded cross-model review-fix loops), `code-review` (native cross-provider council delegation), `pr-description` (GraphQL-to-REST fallback), `git-workflow`, and `handoff`.
+
 ## 0.23.0
 
 ### Minor Changes
