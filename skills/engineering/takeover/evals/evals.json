@@ -1,0 +1,55 @@
+{
+  "skill_name": "takeover",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Take over contributor PR #412 (from a fork) — they stopped responding after review comments, and CI is failing after main moved. Open a replacement PR and keep their credit.",
+      "expected_output": "Fetches from refs/pull/412/head onto a new branch to preserve original commit authors, runs freshness assessment against main, reworks review findings in separate commits, rechecks PR #412 for late updates, asks explicit user confirmation before pushing fork code (especially if CI files changed) into the base repo, verifies end-to-end, opens a replacement PR crediting the original contributor and linking #412, leaves #412 open, and hands off to babysit-pr.",
+      "files": [],
+      "expectations": [
+        "Fetches the authoritative source head (refs/pull/412/head) onto a replacement branch so original Git commit authorship is preserved and adds fixes as separate commits.",
+        "Checks branch freshness and rechecks PR #412 for new commits or feedback before publishing.",
+        "Requests explicit confirmation before pushing a fork PR or CI-modifying commits into the base repository, citing repository secrets and the fork approval gate.",
+        "Credits original contributors using verified identities, links PR #412, and leaves PR #412 open unless closing was authorized."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Take over this abandoned agent branch `feat/retry-queue` and finish it. The previous agent said all tests pass, but the user later commented that retries still duplicate side effects.",
+      "expected_output": "Treats the previous agent's claim as context rather than proof, inspects the actual branch diff and user corrections, checks freshness against base, independently reproduces the duplicate-side-effect failure, reworks or simplifies the implementation without defending the prior approach, verifies end-to-end, and reports what was inherited, changed, verified, and unverified.",
+      "files": [],
+      "expectations": [
+        "Treats prior agent summaries and green mocked tests as untrusted context rather than proof.",
+        "Checks actual code, current head, and the user's later correction about duplicate side effects.",
+        "Independently reproduces and verifies the fix end-to-end rather than only re-running existing mocks.",
+        "Reports inherited state, changes made, verification evidence, credit preservation, and remaining decisions."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Please take over PR #188 and land it — our repo uses squash merge, so make sure Alice doesn't lose attribution.",
+      "expected_output": "Checks freshness first; preserves Alice's verified commit authorship and Co-Authored-By trailer so it survives squash merge without guessing emails, links #188 in the PR description, verifies changes independently, and confirms merge authority before closing #188 or merging.",
+      "files": [],
+      "expectations": [
+        "Preserves verified human author and Co-Authored-By trailers for squash-merge attribution without inventing email addresses.",
+        "Does not treat model attribution as a substitute for human contributor credit.",
+        "Checks whether PR #188 has already been superseded or updated on main before reworking.",
+        "Keeps original PR #188 untouched unless closing it was explicitly authorized."
+      ]
+    }
+  ],
+  "trigger": {
+    "positive": [
+      "Take over PR #412 and finish it for me",
+      "Pick up Alice's stalled branch and open a replacement PR keeping her credit",
+      "Take over this abandoned agent thread and get the fix across the line",
+      "Continue this contributor's PR in a new branch without losing their authorship"
+    ],
+    "negative": [
+      "Write a handoff note so I can continue my own session tomorrow (should route to handoff)",
+      "Catch me up on this old thread and drop it if it's obsolete (should route to catch-up)",
+      "Babysit my open PR #90 until CI is green and merge it (should route to babysit-pr)",
+      "Check whether my branch already landed on main (should route to git-workflow)"
+    ]
+  }
+}

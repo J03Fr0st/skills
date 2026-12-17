@@ -30,6 +30,7 @@ Start from the question or outcome you have. Most skills can be selected by the 
 | Open or update a pull request title and body | [pr-description](engineering/pr-description.md) | Diff-grounded PR description with evidence and merge-danger notes |
 | Capture, privacy-check, and attach PR/issue images | [pr-images](engineering/pr-images.md) | Clean before/after screenshots uploaded and refreshed on head changes |
 | Carry an open PR through CI, review, and merge | [babysit-pr](engineering/babysit-pr.md) | Resolved feedback, green checks, and verified readiness or merge |
+| Inherit and finish someone else's PR, branch, or abandoned thread | [takeover](engineering/takeover.md) | Reworked continuation, preserved human credit, verified replacement PR |
 | Ship finished changes | [ship-it](engineering/ship-it.md) | A verified PR, merge, or deployment endpoint |
 | Apply or define coding conventions | [coding-standards](engineering/coding-standards.md) | Project-first rules for the affected code domain |
 | Run a dedicated security audit | [security-review](engineering/security-review.md) | Scoped threat model, findings, and closing checks |
@@ -37,6 +38,7 @@ Start from the question or outcome you have. Most skills can be selected by the 
 | Draft or edit human-facing prose | [writing-for-humans](authoring/writing-for-humans.md) | Clear, natural, meaning-preserved prose in the right genre |
 | Build a standalone visual HTML write-up | [html-writeup](authoring/html-writeup.md) | Self-contained HTML document with browser verification |
 | Pause, resume, or move work | [handoff](productivity/handoff.md) | Current state and the next executable check |
+| Re-enter a stale thread or PR to drop or continue it | [catch-up](productivity/catch-up.md) | Clean drop with safe handle-only cleanup, or modernized 15-second ELI5 brief |
 | Summarize a meeting, call, or recording | [meeting-summary](productivity/meeting-summary.md) | Decisions, owned actions, and open questions traced to the record |
 | Plan or deliver work with review proportional to risk | [adlc-flow](adlc/adlc-flow.md) | One combined review for a standard feature, then authorized delivery |
 
