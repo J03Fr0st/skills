@@ -16,12 +16,25 @@ base, staged and unstaged changes, untracked files, and any existing PR. Identif
 the task-owned change and preserve unrelated work, including its staging state.
 
 Resolve the endpoint from the user's request and prior decisions. For a bare
-"ship it" on finished work, state the default: **a merge-ready PR**. A `local-only`
+"ship it" on finished work, state the default: **a merge-ready PR**. Treat
+"full stop" as **a merge-ready PR** (never merge) and "full send" as **a merged
+PR** (unattended end-to-end through confirmed merge via the repository's normal
+method, never `--admin`). A `local-only`
 caller handoff stops after local review and verification so the caller owns
 pushing and PR creation; an explicit request to open a PR stops at publication;
 a request to land or merge continues through confirmed merge. When deployment
 is requested, read [deployment](references/DEPLOYMENT.md) before preparing that
 transition.
+
+When the endpoint is **ready** (never merge), verify that auto-merge is disabled
+and the PR is not in a merge queue before starting and before each push. If an
+open PR receives user pushback (the user disagrees, requests changes, or
+questions the diff), **immediately mark it WIP before investigating or editing**:
+convert it to draft (`gh pr ready --undo`), prefix the title with `WIP:`, and
+confirm auto-merge/merge-queue is off (if already merged or closed, stop and
+report at once); keep draft + `WIP:` until resolved and pushed, then remove
+`WIP:` and mark ready (`gh pr ready`) so CI and review bots run before stopping
+at the gate.
 
 Scale local ceremony to change size: a **small change** (such as a version bump
 or under ~10 changed lines touching no security, data, or runtime risk surface)
@@ -55,10 +68,20 @@ out-of-scope changes silently or discard user work. A changed behavior that no
 check exercises is a gap to report even when every check passes.
 
 Reuse a completed review when it covers the current diff. Otherwise review the
-delivery diff and address supported blockers. After a repair or base update,
+delivery diff and address supported blockers (wait for all parallel reviewers in
+a round to finish before editing files). After a repair or base update,
 refresh verification evidence and re-review the **full merge-base diff** (never
-only the follow-up commit, which misses cross-file regressions), capping local
-review-repair loops at 2 rounds per PR before escalating remaining conflicts.
+only the follow-up commit, which misses cross-file regressions), tracking prior
+finding IDs as `resolved` or `still open: <reason>`. Cap local review-repair
+loops at 2 rounds per PR (or up to 3 rounds — 5 for security, auth, data loss,
+or concurrency — when running an explicit cross-model review-fix loop; stop
+early if a round produces only nits or edits touch only docs, comments,
+formatting, or deleting redundant tests). Hitting the round cap is not approval:
+summarize both sides concisely and escalate to the user. Prefer deleting or
+narrowing code over adding helpers or low-value tests; remove temporary
+reproduction tests unless they clear the repository's permanent testing bar, and
+stop to check with the user if `git diff --shortstat` grows meaningfully from
+review fixes.
 Resolve check failures through their cause; keep unavailable checks explicit.
 Select specialist audits or product checks when the change or repository
 requires them. Select `simplify` only for a useful, authorized cleanup within
@@ -94,7 +117,10 @@ native tools. If the tools cannot establish required evidence, name the missing
 capability and retain the unresolved state. A handoff, queued merge, scheduled
 check or older green revision is progress, not completion.
 
-For deployed delivery, continue through the deployment reference. At an actual
+For deployed delivery, continue through the deployment reference. When blocked
+on an unprovable change, failed gate, obsolete PR, or out-of-scope action, stop
+any active PR watch (`unwatch_pull_request` when applicable) before asking the
+user with the PR link, blocker, and options (recommendation first). At an actual
 pause, use `handoff` to preserve the PR, revision, completed checks, pending actions
 and next observation. State whether monitoring remains active.
 

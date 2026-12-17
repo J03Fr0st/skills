@@ -99,6 +99,59 @@ class WatchTests(unittest.TestCase):
             sleep.assert_called_once_with(1)
             self.assertEqual(result["reason"], "unchanged")
 
+    def test_missing_required_checks_reported_until_registered(self):
+        rollup = [
+            {"workflowName": "CI", "name": "lint", "status": "COMPLETED", "conclusion": "SUCCESS"},
+        ]
+        summary = watcher.summarize_checks(rollup, required=["lint", "build", "unit-tests"])
+        self.assertEqual(summary["missing_required"], ["build", "unit-tests"])
+        self.assertEqual(summary["actionable_failures"], [])
+
+    def test_fetch_required_checks_combines_rulesets_and_protection(self):
+        rules = [{"type": "required_status_checks",
+                  "parameters": {"required_status_checks": [{"context": "build"}]}}]
+        prot = {"contexts": ["lint"], "checks": [{"context": "build"}, {"context": "test"}]}
+        with patch.object(watcher, "gh", side_effect=[rules, prot]) as mock_gh:
+            self.assertEqual(watcher.fetch_required_checks("github.com", "o/r", "release/2.0"),
+                             ["build", "lint", "test"])
+        self.assertIn("repos/o/r/rules/branches/release%2F2.0", mock_gh.call_args_list[0].args)
+        self.assertIn("repos/o/r/branches/release%2F2.0/protection/required_status_checks",
+                      mock_gh.call_args_list[1].args)
+
+    def test_fetch_base_overlap_intersects_pr_and_base_files(self):
+        pr_files = [[{"filename": "a.py"}, {"filename": "b.py"}]]
+        compare = {"files": [{"filename": "b.py"}, {"filename": "c.py"}]}
+        with patch.object(watcher, "gh", side_effect=[pr_files, compare]):
+            self.assertEqual(watcher.fetch_base_overlap("github.com", "o/r", 1, "b1", "b2"), ["b.py"])
+
+    def test_gh_retries_transient_errors_and_fails_fast_on_permanent(self):
+        transient = watcher.subprocess.CompletedProcess(["gh"], 1, "", "HTTP 502 Bad Gateway")
+        ok = watcher.subprocess.CompletedProcess(["gh"], 0, '{"ok": true}', "")
+        with patch.object(watcher.subprocess, "run", side_effect=[transient, ok]), \
+                patch.object(watcher.time, "sleep") as sleep:
+            self.assertEqual(watcher.gh("api", "test"), {"ok": True})
+        sleep.assert_called_once_with(watcher.GH_BASE_DELAY)
+
+        perm = watcher.subprocess.CompletedProcess(["gh"], 1, "", "HTTP 404 Not Found")
+        with patch.object(watcher.subprocess, "run", return_value=perm), \
+                patch.object(watcher.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, "404"):
+                watcher.gh("api", "missing")
+        sleep.assert_not_called()
+
+    def test_check_gates_enriches_required_and_base_overlap(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            first = {"pr": dict(PR, baseRefOid="b1", statusCheckRollup=[]), "checks": {}}
+            watcher.save(path, {"target": "github.com/o/r/1", "digest": "old", "snapshot": first})
+            second = {"pr": dict(PR, baseRefOid="b2", statusCheckRollup=[]), "checks": {}}
+            with patch.object(watcher, "snapshot", return_value=second), \
+                    patch.object(watcher, "fetch_required_checks", return_value=["ci/test"]), \
+                    patch.object(watcher, "fetch_base_overlap", return_value=["src/app.ts"]):
+                result = watcher.watch("github.com", "o/r", 1, path, 1, 1, once=True, check_gates=True)
+            self.assertEqual(result["snapshot"]["checks"]["missing_required"], ["ci/test"])
+            self.assertEqual(result["snapshot"]["base_overlap"], ["src/app.ts"])
+
 
 if __name__ == "__main__":
     unittest.main()

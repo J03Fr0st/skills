@@ -73,3 +73,5 @@ The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) adds: s
 The `council` level comes from the [2026-11 council research](../research/2026-11-24-code-review-council.md): the reviewer CLI invocations follow Trail of Bits' `second-opinion`, the host-only validation and per-model calibration follow published comparisons of Claude and Codex reviews.
 
 The [2026-12 `100x-engineer-skill` review](../research/2026-12-07-100x-engineer-skill-review.md) adds suspicion-first probing and clean-pass rechecking for same-model sequential deep passes (`solo.md`), steelman-before-rejection during candidate validation (`100x-judge`), and ran-model verification plus no-summary-substitution for missing reviewer output in `council`.
+
+The [2026-12 `tstack` review](../research/2026-12-18-tstack-review.md) adds native harness cross-provider delegation alongside `council.mjs`, guidance to flag dead guards and low-value tests without demanding tests for narrow fixes, waiting for every parallel reviewer to finish before editing in review-fix loops, and explicit `no score` honesty if a user requests numeric council scores.

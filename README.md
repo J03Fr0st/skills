@@ -31,6 +31,9 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
   semantics, keyboard, focus, ARIA, contrast, targets, and motion.
 - [babysit-pr](docs/engineering/babysit-pr.md) — carry an existing PR through review
   feedback, CI repairs, and verified completion with resumable monitoring.
+- [catch-up](docs/productivity/catch-up.md) — re-enter a stale thread, branch, or PR
+  against live forge state to either drop and clean it up safely or modernize it
+  into a 15-second plain-English re-entry brief.
 - [codebase-design](docs/engineering/codebase-design.md) — design cohesive modules,
   evidence-gated abstractions, intentional dependency direction, and explicit
   inter-module contracts.
@@ -95,6 +98,8 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
   apply them after approval.
 - [sprint-planning](docs/engineering/sprint-planning.md) — plan a team sprint with a goal,
   capacity, stories and spikes, and Fibonacci points anchored to reference stories.
+- [takeover](docs/engineering/takeover.md) — inherit and finish someone else's PR,
+  branch, or abandoned agent thread while preserving original contributor credit.
 - [tdd](docs/engineering/tdd.md) — drive behavior changes through observable red, green,
   and refactor evidence, with example or property tests and bounded practical exceptions.
 - [verification-before-completion](docs/engineering/verification-before-completion.md) —
@@ -237,3 +242,13 @@ Lens in [`EveryInc/compound-engineering-plugin`](https://github.com/EveryInc/com
 `accessibility-engineering` is informed primarily by `accessibility-engineering`
 in [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills). No
 upstream skill file or script is vendored.
+
+`takeover` and `catch-up` were added from the
+[2026-12 `tstack` review](docs/research/2026-12-18-tstack-review.md), which
+covers all seventeen preferred repositories. `takeover` is co-informed by
+`skills/takeover` in [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) and
+`skills/ce-babysit-pr/references/takeover.md` in
+[`EveryInc/compound-engineering-plugin`](https://github.com/EveryInc/compound-engineering-plugin);
+`catch-up` is informed primarily by `skills/catch-up` in
+[`t3dotgg/tstack`](https://github.com/t3dotgg/tstack). No upstream skill file or
+script is vendored.

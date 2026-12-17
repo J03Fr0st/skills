@@ -29,3 +29,4 @@ research citations. Change the list only when the owner's preferences change.
     with its own focused skills, tools, and verification workflows
 15. [`humanlayer/skills`](https://github.com/humanlayer/skills)
 16. [`testdouble/han`](https://github.com/testdouble/han)
+17. [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack)

@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from urllib.parse import quote
 
 
 FIELDS = (
@@ -33,14 +34,89 @@ query($owner:String!,$name:String!,$number:Int!,$endCursor:String) {
 """
 
 
-def gh(*args):
-    result = subprocess.run(
-        ["gh", *args], capture_output=True, text=True, encoding="utf-8",
-        timeout=90, check=False,
-    )
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "GitHub CLI request failed")
-    return json.loads(result.stdout)
+TRANSIENT_RE = re.compile(
+    r"HTTP (5\d\d|429)|rate limit|timed? ?out|connection (reset|refused)|EOF|"
+    r"temporar|could not resolve host|TLS handshake|Something went wrong",
+    re.IGNORECASE,
+)
+GH_MAX_ATTEMPTS = 4
+GH_BASE_DELAY = 2
+
+
+def gh(*args, max_attempts=GH_MAX_ATTEMPTS):
+    delay = GH_BASE_DELAY
+    for attempt in range(max_attempts):
+        result = subprocess.run(
+            ["gh", *args], capture_output=True, text=True, encoding="utf-8",
+            timeout=90, check=False,
+        )
+        if result.returncode == 0:
+            return json.loads(result.stdout)
+        stderr = result.stderr.strip() or "GitHub CLI request failed"
+        if not TRANSIENT_RE.search(stderr) or attempt == max_attempts - 1:
+            raise RuntimeError(stderr)
+        time.sleep(delay)
+        delay *= 2
+    raise AssertionError("unreachable")
+
+
+def fetch_required_checks(host, repo, base):
+    """Best-effort required check names from branch rulesets and classic protection."""
+    names = set()
+    encoded_base = quote(base, safe="")
+    rules_path = f"repos/{repo}/rules/branches/{encoded_base}"
+    try:
+        rules = gh("api", "--hostname", host, "--method", "GET", rules_path)
+        if isinstance(rules, list):
+            for rule in rules:
+                if rule.get("type") == "required_status_checks":
+                    for item in (rule.get("parameters") or {}).get("required_status_checks") or []:
+                        if item.get("context"):
+                            names.add(item["context"])
+    except RuntimeError:
+        pass
+    prot_path = f"repos/{repo}/branches/{encoded_base}/protection/required_status_checks"
+    try:
+        prot = gh("api", "--hostname", host, "--method", "GET", prot_path)
+        if isinstance(prot, dict):
+            for ctx in prot.get("contexts") or []:
+                if ctx:
+                    names.add(ctx)
+            for item in prot.get("checks") or []:
+                if item.get("context"):
+                    names.add(item["context"])
+    except RuntimeError:
+        pass
+    return sorted(names)
+
+
+def fetch_base_overlap(host, repo, number, old_base, new_base):
+    """Return sorted PR files also modified between old_base and new_base."""
+    if not old_base or not new_base or old_base == new_base:
+        return []
+    try:
+        pr_pages = gh(
+            "api", "--hostname", host, "--method", "GET",
+            f"repos/{repo}/pulls/{number}/files?per_page=100",
+            "--paginate", "--slurp",
+        )
+        pr_files = {
+            item["filename"]
+            for page in pr_pages if isinstance(page, list)
+            for item in page if item.get("filename")
+        }
+        compare = gh(
+            "api", "--hostname", host, "--method", "GET",
+            f"repos/{repo}/compare/{old_base}...{new_base}",
+        )
+        moved = {
+            item["filename"]
+            for item in (compare.get("files") or [])
+            if item.get("filename")
+        }
+        return sorted(pr_files.intersection(moved))
+    except RuntimeError:
+        return []
 
 
 FAILING_CONCLUSIONS = {"FAILURE", "TIMED_OUT", "STARTUP_FAILURE", "ACTION_REQUIRED", "CANCELLED"}
@@ -54,10 +130,14 @@ def _check_key(item):
     return ("check", item.get("workflowName") or "", item.get("name") or "")
 
 
-def summarize_checks(rollup):
+def summarize_checks(rollup, required=None):
     items = rollup or []
     in_progress_keys = set()
+    seen_names = set()
     for item in items:
+        name = item.get("name") or item.get("context") or ""
+        if name:
+            seen_names.add(name)
         status = (item.get("status") or "").upper()
         state = (item.get("state") or "").upper()
         if (status and status != "COMPLETED") or state in PENDING_STATES:
@@ -79,10 +159,12 @@ def summarize_checks(rollup):
                 held_failures.append(name)
             else:
                 actionable_failures.append(name)
+    missing_required = sorted(name for name in (required or []) if name not in seen_names)
     return {
         "in_progress": in_progress,
         "held_failures": held_failures,
         "actionable_failures": actionable_failures,
+        "missing_required": missing_required,
     }
 
 
@@ -164,16 +246,30 @@ def save(path, value):
             os.unlink(temporary)
 
 
-def watch(host, repo, number, path, interval, timeout, once=False):
+def watch(host, repo, number, path, interval, timeout, once=False, check_gates=False):
     target = f"{host}/{repo}/{number}"
     previous = None
     if path.exists():
         previous = json.loads(path.read_text(encoding="utf-8"))
         if previous.get("target") != target:
             raise RuntimeError("Observation file belongs to another PR; use a separate path")
+    prev_base = ((previous or {}).get("snapshot") or {}).get("pr", {}).get("baseRefOid")
+    required_cache = {}
     deadline = time.monotonic() + timeout
     while True:
         current = snapshot(host, repo, number)
+        if check_gates and current["pr"]["state"] == "OPEN":
+            base_ref = current["pr"].get("baseRefName")
+            if base_ref and base_ref not in required_cache:
+                required_cache[base_ref] = fetch_required_checks(host, repo, base_ref)
+            req = required_cache.get(base_ref, [])
+            current["required_checks"] = req
+            current["checks"] = summarize_checks(current["pr"].get("statusCheckRollup"), required=req)
+            new_base = current["pr"].get("baseRefOid")
+            if prev_base and new_base and prev_base != new_base:
+                current["base_overlap"] = fetch_base_overlap(host, repo, number, prev_base, new_base)
+            else:
+                current["base_overlap"] = []
         fingerprint = digest(current)
         terminal = current["pr"]["state"] in ("MERGED", "CLOSED")
         changed = previous is None or previous.get("digest") != fingerprint
@@ -195,6 +291,8 @@ def main():
     parser.add_argument("--interval", type=float, default=30, help="Seconds between reads")
     parser.add_argument("--timeout", type=float, default=300, help="Seconds before periodic wake")
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--check-gates", action="store_true",
+                        help="Query branch rulesets/protection for missing required checks and detect base-file overlap")
     args = parser.parse_args()
     if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", args.host)
             or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", args.repo)
@@ -203,7 +301,8 @@ def main():
         parser.error("Use a hostname, owner/repo, positive PR, and 1-3600 second intervals")
     try:
         print(json.dumps(watch(args.host, args.repo, args.pr, args.state,
-                               args.interval, args.timeout, args.once), ensure_ascii=False))
+                               args.interval, args.timeout, args.once,
+                               check_gates=args.check_gates), ensure_ascii=False))
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.TimeoutExpired) as exc:
         print(json.dumps({"error": str(exc), "monitoring": "stopped"}), file=sys.stderr)
         return 1

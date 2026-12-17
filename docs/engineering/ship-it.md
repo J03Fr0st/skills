@@ -48,3 +48,5 @@ paired text-scenario results from structural validation. Text simulations do not
 prove real Git preservation, CI monitoring, merges or deployment behavior.
 
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) adds a scope comparison before review and treats an unexercised changed behavior as a gap even when checks pass, from ECC's `change-impact` and gstack's `verify`.
+
+The [2026-12 `tstack` review](../research/2026-12-18-tstack-review.md) adds the WIP-on-pushback protocol (convert to draft, prefix `WIP:`, and confirm auto-merge/merge-queue is off before editing on user pushback), pre-push auto-merge/queue disarming when the endpoint is `ready`, `"full send"` / `"full stop"` endpoint shorthands, unwatch-before-asking on blockers, and a bounded cross-model review-fix loop with round caps, ID tracking, and diff-growth checks.

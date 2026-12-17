@@ -73,3 +73,5 @@ covers the stale-branch verdict, its sources including Theo Browne's tstack
 freshness scenarios.
 
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) extends the freshness check with conceptual conflicts in untouched files, merge commits a rebase would silently drop, and an explanation for every changed hunk in `git range-diff`. These come from gstack's `modernize`.
+
+The [2026-12 `tstack` review](../research/2026-12-18-tstack-review.md) adds explicit `"modernize"` trigger phrasing, disposable-worktree isolation via `git-worktrees` when rebasing from a dirty checkout, and mid-rebase reassessment if a conflict exposes an architecture clash.

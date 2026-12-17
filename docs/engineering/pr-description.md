@@ -65,3 +65,9 @@ docs-only changes, screenshot, privacy, and closing-keyword rules come from a
 [comparison with Sentry's `pr-writer`](../research/2026-10-22-pr-description-comparison.md),
 which also records why Sentry's choice to ignore repository templates was not
 followed.
+
+The [2026-12 `tstack` review](../research/2026-12-18-tstack-review.md) adds an
+existing-PR check before creation, a GraphQL-to-REST fallback for `gh pr create`,
+opening a ready PR when ready so CI/review bots run, and avoiding unasked
+follow-up PR comments while keeping this repository's human-only attribution
+policy.

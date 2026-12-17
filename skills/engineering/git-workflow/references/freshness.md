@@ -75,13 +75,17 @@ superseded, or residual, and each claim names its evidence.
 | **SUPERSEDED** | Another merged or open PR covers the same goal | Name it and recommend closing or joining it instead of rebasing |
 | **REWORK** | The goal still matters, but the base changed APIs, types, or architecture so a mechanical rebase keeps the wrong shape | Describe the smallest credible rewrite and stop before pushing unless the rework was requested |
 
-Before any rebase, check the branch's range for merge commits with
+Before any rebase, use a disposable worktree via `git-worktrees` if the active
+checkout is dirty or in use, and check the branch's range for merge commits with
 `git rev-list --merges MERGE_BASE..HEAD`. A plain rebase drops a conflict
 resolution made in a merge commit, and `git range-diff` compares only
 non-merge patches, so the loss would not show. Stop and turn that work into
 ordinary commits first. During the rebase, resolve conflicts by the branch's
 intent and keep the author's commits as theirs, with your fixes as separate
-commits on top. A changed hunk you cannot explain is lost intent.
+commits on top. If conflict resolution exposes an underlying architecture or
+invariant clash, stop and reassess (`REWORK` or `SUPERSEDED`) rather than
+forcing through a mechanical rebase. A changed hunk you cannot explain is lost
+intent.
 
 Age is not evidence in either direction, and effort already spent is not a
 reason to keep a branch. When the evidence cannot separate two verdicts, report
