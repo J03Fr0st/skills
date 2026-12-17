@@ -100,7 +100,5 @@ Show the whole block instead when omitted context would hide ownership or order.
 
 ---
 
-Adapted from Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md)
-skill, whose visual menu comes from Dex Horthy's
-[`show-me`](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md)
-skill (both MIT).
+Adapted from [Matt Pocock's pull request guidance](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md)
+and [Dex Horthy's visual menu](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md) (both MIT).

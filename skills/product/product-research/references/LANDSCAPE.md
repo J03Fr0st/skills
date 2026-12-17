@@ -15,7 +15,7 @@ Include every kind of alternative the user actually has:
 - **The status quo**: what the user does today, including the manual workaround.
 - **Do nothing** and **build the small version** when the user is deciding whether to build.
 
-Find candidates through category and "alternatives to X" searches, app stores and directories, GitHub for open-source tools, community threads (through `last30days` when installed), and lists the user supplies. Stop searching when new queries return names already in the set; say how many queries that took.
+Find candidates through category and "alternatives to X" searches, app stores and directories, GitHub for open-source tools, community threads, and lists the user supplies. Stop searching when new queries return names already in the set; say how many queries that took.
 
 ## Profile each candidate
 

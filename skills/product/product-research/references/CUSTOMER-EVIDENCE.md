@@ -21,7 +21,7 @@ Answer each from evidence, or mark it open:
 
 Read what already exists before proposing new research: the user's own tickets, support logs, analytics, sales notes, and feature requests; public reviews (app stores, review sites); community threads; competitors' issue trackers and changelogs; job posts describing the workflow.
 
-For recent community signal, use `last30days` when it is installed and follow its own instructions. Read its source outcomes: a partial, rate-limited, blocked, or unconfigured source is incomplete coverage, never evidence that people are quiet.
+For recent community reports, follow the recent evidence guidance in `research`. Report partial, rate-limited, blocked, or unconfigured sources as gaps in coverage. They say nothing about how often customers raise a problem.
 
 ## Build themes
 

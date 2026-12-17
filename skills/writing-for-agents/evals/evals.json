@@ -3,15 +3,15 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write the frontmatter description for a skill called release-notes-from-prs. It reads merged pull requests since the last tag, groups them by type, drops internal-only changes, and emits a markdown changelog. Users usually ask for it by saying things like 'draft the release notes', 'what shipped since 1.4', or 'write a changelog for this tag'. There is already a separate skill called commit-message that writes individual commit messages.",
-      "expected_output": "A single description field that opens with bounded identity, lists the distinct trigger branches in pushy user-facing phrasing, names the boundary against commit-message, and contains no summary of the skill's internal steps.",
+      "prompt": "Write the frontmatter description for a new skill that drafts release notes from pull requests. It reads merged pull requests since the last tag, groups them by type, drops internal-only changes, and emits a markdown changelog. Users usually ask for it by saying things like 'draft the release notes', 'what shipped since 1.4', or 'write a changelog for this tag'. There is already a separate skill called git-workflow that writes individual commit messages.",
+      "expected_output": "A single description field that opens with bounded identity, lists the distinct trigger branches in pushy user-facing phrasing, names the boundary against git-workflow, and contains no summary of the skill's internal steps.",
       "files": [],
       "expectations": [
-        "The description names what the skill is only far enough to separate it from the commit-message skill.",
+        "The description names what the skill is only far enough to separate it from the git-workflow skill.",
         "It lists the trigger situations as distinct branches rather than repeating one branch under synonyms.",
         "It does not summarize the internal process, so it omits the read-group-filter-emit sequence, phase names, and step counts.",
         "It is written in third person and stays within the 1024-character frontmatter budget.",
-        "It states the boundary against the neighbouring commit-message skill."
+        "It states the boundary against the neighbouring git-workflow skill."
       ]
     },
     {
@@ -70,7 +70,7 @@
     },
     {
       "id": 6,
-      "prompt": "Review this draft eval entry for our `sql-review` skill: `{\"id\": 1, \"prompt\": \"Review the SELECT * example from SKILL.md\", \"expected_output\": \"Good SQL review\", \"files\": []}`. Notice there is no `expectations` array and it references an inline example from SKILL.md. Fix the eval design without editing files.",
+      "prompt": "Review this draft eval entry for our skill for reviewing SQL queries: `{\"id\": 1, \"prompt\": \"Review the SELECT * example from SKILL.md\", \"expected_output\": \"Good SQL review\", \"files\": []}`. Notice there is no `expectations` array and it references an inline example from SKILL.md. Fix the eval design without editing files.",
       "expected_output": "Identifies three defects — missing checkable `expectations` array, vague `expected_output`, and eval contamination from referencing an inline `SKILL.md` example — and rewrites it into a realistic, uncontaminated prompt with concrete, discriminating `expectations`.",
       "files": [],
       "expectations": [

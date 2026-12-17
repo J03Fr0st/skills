@@ -37,7 +37,7 @@ matters more than any single rule.
   reading "code review between tasks" caused agents to perform one review when
   the skill body specified two. The description became a shortcut and the body
   became optional.
-- Anthropic's skill-creator says to include what the skill does alongside when to
+- Anthropic's authoring guidance says to include what the skill does alongside when to
   use it, and to lean pushy, because agents undertrigger skills more often than
   they overtrigger them.
 - Matt Pocock's rule says to cut identity the body already carries.
@@ -83,9 +83,9 @@ that technology, in which case make the technology an explicit trigger.
 Name by what the skill does or by its core insight, verb-first. Gerunds work
 well for processes.
 
-- `writing-for-agents`, not `agent-doc-guidelines`
-- `condition-based-waiting`, not `async-test-helpers`
-- `root-cause-tracing`, not `debugging-techniques`
+- `writing-for-agents` for drafting agent instructions
+- `verification-before-completion` for checking the result before claiming success
+- `diagnosing-bugs` for tracing a failure to its cause
 
 ## Invocation
 
@@ -169,7 +169,7 @@ cloud-deploy/
 
 ## Referencing other skills
 
-Name the skill and mark whether it is required.
+Name a skill only if it exists in the target repository. Verify its name against its `SKILL.md` and mark whether it is required. Otherwise describe the action directly or omit the pointer.
 
 - `**REQUIRED BACKGROUND:** you must understand tdd`
 - `See writing-for-humans for the prose layer` for an optional pointer.
