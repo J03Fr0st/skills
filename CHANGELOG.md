@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.1
+
+### Patch Changes
+
+- [#105](https://github.com/J03Fr0st/skills/pull/105) [`1fcef5d`](https://github.com/J03Fr0st/skills/commit/1fcef5df14b62331e17ffd49c93fca134b236ef1) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Keep skill references within the published library. Describe research and evaluation steps directly when no bundled skill covers them.
+
 ## 0.24.0
 
 ### Minor Changes
