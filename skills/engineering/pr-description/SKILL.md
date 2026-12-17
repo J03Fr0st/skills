@@ -132,24 +132,34 @@ no private data appears, and required template fields are present.
 
 ## 3. Deliver or apply
 
-For a text-only request, return the title and body. Before creating a PR, confirm
-the head branch exists on the remote with the intended commits; commit and push
-through `git-workflow` when it does not. For authorized creation or metadata
-updates, use a structured tool argument or a UTF-8 body file so newlines
-and literal shell characters survive unchanged:
+For a text-only request, return the title and body. Before creating a PR, check
+whether a PR for this branch already exists (update it rather than duplicating)
+and confirm the head branch exists on the remote with the intended commits;
+commit and push through `git-workflow` when it does not. For authorized creation
+or metadata updates, use a structured tool argument or a UTF-8 body file so
+newlines and literal shell characters survive unchanged:
 
 ```sh
 gh pr create --repo OWNER/REPO --base "BASE_BRANCH" --head "HEAD_BRANCH" --title "REVIEWED_TITLE" --body-file "PATH_TO_REVIEWED_BODY.md"
 gh pr edit NUMBER --repo OWNER/REPO --title "REVIEWED_TITLE" --body-file "PATH_TO_REVIEWED_BODY.md"
 ```
 
+If `gh pr create` fails due to an exhausted GitHub GraphQL rate limit, fall back
+to the REST endpoint:
+
+```sh
+gh api repos/OWNER/REPO/pulls -f title="REVIEWED_TITLE" -f head="HEAD_BRANCH" -f base="BASE_BRANCH" -F body=@"PATH_TO_REVIEWED_BODY.md"
+```
+
 When `pr-images` is attaching screenshots to a new PR, hand it the reviewed
 title and body file so it runs `gh pr create --attach` once with the final body
 and images together rather than creating the PR twice.
 
-Set base/head explicitly when publishing; choose draft/ready from the task's
-readiness and repository policy. Re-read the saved metadata after the write,
-return the confirmed PR URL, and attach it through the host when supported.
+Set base/head explicitly when publishing; open a ready PR rather than a draft
+when the change is ready and repository policy expects CI/review bots to run.
+Do not post an unasked follow-up PR comment after creating or updating a PR.
+Re-read the saved metadata after the write, return the confirmed PR URL, and
+attach it through the host when supported.
 
 **Complete when:** the requested text is returned, or the saved PR metadata has
 been re-read and matches the reviewed title and body.

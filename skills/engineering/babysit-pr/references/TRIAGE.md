@@ -271,16 +271,15 @@ in the skill's step 1.
 - **Bot thread:** resolve it after the Fix push lands, or after posting the
   Dismiss reply. Leave escalated threads open. Leave threads a bot resolved
   itself as they are; the skill's step 2 still inspects them.
-- **Reply content:** one reply per thread per outcome. Quote the sentence being
-  answered, then give the commit or the evidence. A duplicate thread gets a
-  link to the primary thread.
+- **Reply content:** one reply per thread per outcome. Lead with the conclusion, cite the relevant commit, code location, check, or reproduction (distinguishing verified facts from judgment), and skip filler, canned thanks, or status narration. Quote the sentence being answered when it clarifies which claim is addressed. A duplicate thread gets a link to the primary thread. Mark automated replies clearly (using a concise `> [!NOTE]` callout if the repository or user wants visible bot/agent reply formatting, never guessing or substituting another model's name).
+- **Privacy check before posting:** inspect every reply, quote, and attachment for secrets, tokens, customer/organization names, and personal data before posting.
 - **Findings with no thread** (review bodies and issue comments): post one
   top-level comment per round that lists their outcomes.
 - **Bot mentions and controls:** refer to a bot by name in plain text. Bot
   mentions (`@codex review`, `@coderabbitai`, `@kody`) and autofix checkboxes
-  start new bot runs, so never use them.
-- **Posting:** use the REST replies endpoint and put the body in a file, never
-  in a shell command.
+  start new bot runs, so never use them. Read repository-local bot configuration files if present before replying to that bot's findings.
+- **Posting and resolution order:** use the REST replies endpoint and put the body in a file, never
+  in a shell command. Confirm GitHub returned the comment or review URL before resolving the thread.
 
 ## Ledger
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.24.1
+
+### Patch Changes
+
+- [#105](https://github.com/J03Fr0st/skills/pull/105) [`1fcef5d`](https://github.com/J03Fr0st/skills/commit/1fcef5df14b62331e17ffd49c93fca134b236ef1) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Keep skill references within the published library. Describe research and evaluation steps directly when no bundled skill covers them.
+
+## 0.24.0
+
+### Minor Changes
+
+- [#104](https://github.com/J03Fr0st/skills/pull/104) [`fb5b2bf`](https://github.com/J03Fr0st/skills/commit/fb5b2bf50db2378f92931bc99ec63910fa6f1459) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Add the `takeover` and `catch-up` skills from the `t3dotgg/tstack` review (co-informed by `EveryInc/compound-engineering-plugin` and a `last30days` community scan), and apply targeted updates to `babysit-pr` (including `watch_pr.py` `--check-gates` and transient retries), `ship-it` (WIP-on-pushback and bounded cross-model review-fix loops), `code-review` (native cross-provider council delegation), `pr-description` (GraphQL-to-REST fallback), `git-workflow`, and `handoff`.
+
+## 0.23.0
+
+### Minor Changes
+
+- [#102](https://github.com/J03Fr0st/skills/pull/102) [`2c83a06`](https://github.com/J03Fr0st/skills/commit/2c83a0643db689e655c089025120977dd2ea75a3) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Use one combined ADLC review for standard features, add an intent review for complex work, and preserve separate approvals for high-risk and existing staged work.
+
 ## 0.22.0
 
 ### Minor Changes

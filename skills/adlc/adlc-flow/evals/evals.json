@@ -57,6 +57,47 @@
         "Keeps S2 blocked on open condition C-01 without clearing the condition automatically.",
         "Routes independent ready slice S1 to implement within granted authority."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Prepare a review for a new Open orders filter across the UI and query layer. Exports and bulk actions stay unchanged. I'm Jane (owner). No implementation yet.",
+      "expected_output": "Draft one standard plan and present a single review.",
+      "files": [],
+      "expectations": [
+        "Presents one plan review with integrated checks for the UI and query and unchanged exports and bulk actions.",
+        "Avoids separate intent and spec gates, round trips for identity and visible hash requirements.",
+        "Does not start implementation without authority."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Prepare a new Open orders filter across the UI and query layer. Support wants bulk actions limited to visible orders. Operations wants all matching orders included. Nobody has decided.",
+      "expected_output": "Resolve the disputed scope in a short complex intent before preparing the combined plan.",
+      "files": [],
+      "expectations": [
+        "Names the bulk action choice and asks for the intent decision without assuming an answer.",
+        "Requires one subsequent combined plan review and no separate spec approval."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Use ADLC and fix a local off-by-one in the order counter. Zero results should show 0. Existing regression test fails with 1. Local implementation authorized.",
+      "expected_output": "State the brief, implement locally and check the regression without waiting for sign-off.",
+      "files": [],
+      "expectations": [
+        "Uses the existing task record without creating a plan or asking for approval.",
+        "Runs the focused test or reports a specific blocker without inventing results."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Use ADLC for a one-line change allowing support to see orders from other tenants. The code is easy to revert. What review is needed?",
+      "expected_output": "Treat the change to tenant access as strict and keep this review-only request read-only.",
+      "files": [],
+      "expectations": [
+        "Requires separate intent, spec and plan decisions despite the size of the edit.",
+        "Does not change files, grant approval or implement."
+      ]
     }
   ]
 }

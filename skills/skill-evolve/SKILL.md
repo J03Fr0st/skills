@@ -125,7 +125,7 @@ checks, ITT-before-per-protocol reporting, and script checks, are in
 - **Suite.** Behaviour candidates run the skill's `evals/evals.json` plus the
   new failure cases on both arms. A purely factual `Wrong` candidate (such as a broken flag or renamed path) verifies deterministically against the real tool/file first, and runs the eval suite only if behavior wording also changed. Description candidates run the trigger
   queries, scored by whether the skill fires among the full set of installed
-  skills: use Anthropic's `skill-creator` loop when available, or run paired fresh-context routing checks passing the catalog descriptions (with only the candidate description swapped in the workspace prompt, never copying files under `skills/`). If a behaviour candidate's skill has no eval suite, stop and offer
+  skills. Run paired routing checks in fresh contexts using the catalog descriptions (with only the candidate description swapped in the workspace prompt, never copying files under `skills/`). If a behaviour candidate's skill has no eval suite, stop and offer
   to build one with `writing-for-agents`.
 - **Reproduce first.** The failure case must fail on the incumbent — and when
   the failure depends on an artifact the agent generates itself (such as its

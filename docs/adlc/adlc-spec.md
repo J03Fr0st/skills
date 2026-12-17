@@ -1,5 +1,11 @@
 # ADLC Spec
 
+For a standard feature write numbered acceptance checks directly into the combined plan. For complex work verify the approved intent first. Include failure cases where relevant. Neither path needs a separate spec review.
+
+See [review paths and example](../../skills/adlc/adlc-gate/references/WORKFLOW.md).
+
+## Strict workflow
+
 `adlc-spec` turns an approved intent into behavior an agent can build against and a verifier can check.
 
 - **Invocation:** user-invoked only.

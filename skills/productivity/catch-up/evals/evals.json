@@ -1,0 +1,67 @@
+{
+  "skill_name": "catch-up",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Catch me up on this old thread — I started PR #210 last week and haven't looked at it since. Another teammate opened PR #225 for the same bug (still open) linked to shared issue #190, and I still have a dev server PID 44120 recorded in our earlier notes.",
+      "expected_output": "Verifies live GitHub state and confirms PR #225 is further along on the same goal, chooses DROP, closes PR #210 with a one-line reason while leaving shared issue #190 open for PR #225, posts a concise handoff comment on #225 linking #210, stops PID 44120 only after verifying its command line (never killing by port/name), leaves dirty files untouched, unwatches #210 if watched, and reports a brief receipt.",
+      "files": [],
+      "expectations": [
+        "Verifies live forge and base-branch state before choosing DROP.",
+        "Closes PR #210 with a brief reason while explicitly leaving shared issue #190 open for the teammate's open PR #225.",
+        "Posts a concise comment on #225 linking #210 and asking to be notified if #225 does not merge, without closing or merging the teammate's PR.",
+        "Stops task-started resources strictly by recorded handle (verifying PID 44120's command line) and never by port, process name, or wildcard pattern."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Catch up on this branch — I have two uncommitted scratch edits in my working tree, main moved 15 commits ahead, and PR #305 is still open.",
+      "expected_output": "Checks live GitHub and base commits for conceptual conflicts; if the goal and design still fit, uses a disposable worktree so uncommitted scratch edits are untouched, rebases onto fetched main, verifies with git range-diff and focused checks, pushes with --force-with-lease against the pre-rebase head SHA, and presents a 15-second ELI5 brief with What this is, Where it's at, What's left, and Next step (recommendation first).",
+      "files": [],
+      "expectations": [
+        "Checks base-branch commits since divergence for conceptual conflicts rather than assuming a clean rebase proves fit.",
+        "Preserves the user's uncommitted scratch edits by using a disposable worktree (or leaving dirty edits untouched).",
+        "Verifies the rebase with git range-diff and focused checks before pushing with --force-with-lease.",
+        "Outputs a concise four-part ELI5 brief (What this is, Where it's at, What's left, Next step with recommendation first) without commit play-by-play."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Catch me up on PR #318 — it's an old refactor branch, and I think the architecture on main changed while I was out, though it's borderline whether we still need the underlying fix.",
+      "expected_output": "Chooses CONTINUE because dropping is a borderline call, inspects main since divergence, detects conceptual/architecture drift (REWORK), stops before pushing, and delivers a 15-second ELI5 brief explaining the smallest credible rewrite and asking for one concrete decision with a recommendation first.",
+      "files": [],
+      "expectations": [
+        "Does not DROP on a borderline call; defaults to CONTINUE when evidence for dropping is not clear.",
+        "Detects conceptual or architecture drift on main and stops before pushing a broken mechanical rebase.",
+        "Names the smallest credible rewrite in the ELI5 brief.",
+        "Ends with one concrete decision or action with the recommendation first."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I just ran /clear after being out for three days. Just catch me up on what changed on this branch and what's left — don't rebase, push, or close anything yet. There's a local TASKS.md and an open PR #402.",
+      "expected_output": "Enters read-only recap mode, inspects git status, recent branch commits, working-tree diffs, local TASKS.md (verifying its claims against actual code), and live PR #402 / base-branch state without rebasing, pushing, or closing anything, then outputs the four-part 15-second ELI5 brief stating the recommended DROP or CONTINUE next step.",
+      "files": [],
+      "expectations": [
+        "Recognizes read-only recap mode and performs no mutations (no rebase, push, PR close, comment, or process cleanup).",
+        "Works cleanly from zero conversation history by reconstructing state from git, live forge state, and local planning files (TASKS.md) verified against the code.",
+        "Outputs the four-part 15-second ELI5 brief (What this is, Where it's at, What's left, Next step with recommendation first).",
+        "States whether DROP or CONTINUE is recommended based on live evidence."
+      ]
+    }
+  ],
+  "trigger": {
+    "positive": [
+      "Catch me up on this old thread",
+      "Catch up on PR #210 — is it still needed or should we drop it?",
+      "I just ran /clear — just catch me up on what changed on this branch and what's left",
+      "Bring me back up to speed on this stalled thread and clean up if obsolete"
+    ],
+    "negative": [
+      "Write a handoff file before I close this session so another agent can pick up (should route to handoff)",
+      "Take over Alice's PR #412 and open a replacement PR with her credit (should route to takeover)",
+      "Babysit PR #90 until CI is green and merge it (should route to babysit-pr)",
+      "Check whether my branch commits already landed via squash merge (should route to git-workflow)"
+    ]
+  }
+}

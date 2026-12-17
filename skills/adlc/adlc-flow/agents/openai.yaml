@@ -1,6 +1,6 @@
 interface:
   display_name: "ADLC Flow"
-  short_description: "Route work through the agentic development lifecycle"
+  short_description: "Route or carry out ADLC work with review proportional to risk"
 
 policy:
   allow_implicit_invocation: false

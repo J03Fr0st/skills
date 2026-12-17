@@ -18,7 +18,7 @@ Each claim is `observed`, `documented`, `reported`, `vendor claim`, or `assumed`
 
 ## What it will not do on its own
 
-Contacting people (interviews, surveys, community posts), signing up for trials, paying for tools, and publishing comparisons that name competitors are drafted and handed to you. Recent community signal comes from `last30days` when it is installed, and any blocked or unconfigured source is reported as incomplete coverage.
+Contacting people (interviews, surveys, community posts), signing up for trials, paying for tools, and publishing comparisons that name competitors are drafted and handed to you. For recent community reports, the skill follows [research](../engineering/research.md) and flags gaps in coverage.
 
 ## Example
 
@@ -30,4 +30,4 @@ The brief should compare direct competitors, substitutes, and the current workar
 
 Technical API, version, and repository questions go to `research`. A validated decision moves to `planning-and-task-breakdown` or `implement`; a plan that needs stress-testing goes to `grilling`; a shareable HTML brief goes to `html-writeup`.
 
-The [product research skill research](../research/2026-12-01-product-research.md) records all fifteen preferred repositories. agent-dispatcher's `product-discovery`, `competitive-analysis`, and `ui-audit` shaped the evidence grades, comparison discipline, and four-part UX findings; ECC's `market-research` shaped the quality gate and market sizing; gstack's office hours shaped the demand questions; han's UX designer agent shaped the assumption log and heuristic cross-check; last30days supplies recent community evidence. No upstream skill file is vendored.
+The [product research skill research](../research/2026-12-01-product-research.md) records all fifteen preferred repositories. agent-dispatcher's `product-discovery`, `competitive-analysis`, and `ui-audit` shaped the evidence grades, comparison discipline, and four-part UX findings; ECC's `market-research` shaped the quality gate and market sizing; gstack's office hours shaped the demand questions; han's UX designer agent shaped the assumption log and heuristic cross-check. No upstream skill file is vendored.

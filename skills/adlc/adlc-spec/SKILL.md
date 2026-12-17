@@ -1,10 +1,16 @@
 ---
 name: adlc-spec
-description: Turn an approved intent.md into a testable spec.md.
+description: Define observable behavior and acceptance checks for ADLC work.
 disable-model-invocation: true
 ---
 
 # ADLC Spec
+
+## Start here
+
+Read [the review paths](../adlc-gate/references/WORKFLOW.md) first. For standard or complex work add testable behavior and failure cases to the combined plan. Only complex work needs a current approved intent first. No separate spec file, reply or spec gate is required on these paths.
+
+## Strict workflow only
 
 Turn approved intent into observable behavior and numbered acceptance criteria that an agent can build against and a verifier can check. The spec says **what** the system does; the plan decides how.
 

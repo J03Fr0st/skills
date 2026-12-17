@@ -1,5 +1,11 @@
 # ADLC Plan
 
+Use one `plan.md` marked `workflow: standard` for a bounded feature. Include intent, acceptance checks, delivery and risks. Complex work uses `workflow: complex` and links directly to the reviewed intent. Show the choices that need a decision and keep the revision check internal.
+
+See [review paths and example](../../skills/adlc/adlc-gate/references/WORKFLOW.md).
+
+## Strict workflow
+
 `adlc-plan` turns an approved spec into a plan that someone who never saw the conversation could execute.
 
 - **Invocation:** user-invoked only.

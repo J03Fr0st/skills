@@ -17,4 +17,4 @@ Dependencies are expressed as **`/skill`-style prose invocation** ("Run the `/gr
 
 ## Passive vs active domain work
 
-Merely _reading_ `CONTEXT.md` for vocabulary is a one-line prose pointer, not the `domain-modeling` skill. Only the active build/sharpen discipline (challenge terms, edge-case scenarios, write ADRs, update `CONTEXT.md` inline) is `domain-modeling`.
+Point to `CONTEXT.md` when readers need project vocabulary. For active domain work, describe the tasks directly. Challenge terms, test edge cases, record decisions, and update `CONTEXT.md` as needed.

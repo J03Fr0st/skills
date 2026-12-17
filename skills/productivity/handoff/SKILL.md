@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Preserve resumable task state when work moves to another session, harness, directory, or person, or must survive a context reset. Use for pause, pickup, running low on context, resuming from an existing handoff, catching a colleague up, and portable handoff requests. Ordinary progress updates and final delivery summaries stay with the active workflow.
+description: Preserve resumable task state when work moves to another session, harness, directory, or person, or must survive a context reset. Use for pause, pickup, running low on context, resuming from an existing handoff, catching a colleague up, and portable handoff requests. Ordinary progress updates and final delivery summaries stay with the active workflow; re-entering a stale thread with no handoff file belongs to catch-up, and inheriting someone else's PR or branch belongs to takeover.
 ---
 
 # Handoff

@@ -1,6 +1,6 @@
 ---
 name: product-research
-description: "Research a product space and apply UX practice to product decisions - what already exists, competitors and pricing, customer pain and demand evidence, and UX review of an interface, competitor flow, prototype, or feature plan. Use when asked what is out there for an idea, to compare competitors or alternatives, to validate whether a product or feature is worth building, to mine reviews or communities for customer pain points, to size a market, to review a product's UX or usability, or to plan discovery, prototypes, or interaction states for a feature. Technical API, library-version, and repository questions belong to research; new visual direction belongs to a frontend design skill; stress-testing a plan by interview belongs to grilling."
+description: "Research a product space and apply UX practice to product decisions - what already exists, competitors and pricing, customer pain and demand evidence, and UX review of an interface, competitor flow, prototype, or feature plan. Use when asked what is out there for an idea, to compare competitors or alternatives, to validate whether a product or feature is worth building, to mine reviews or communities for customer pain points, to size a market, to review a product's UX or usability, or to plan discovery, prototypes, or interaction states for a feature. Technical API, library-version, and repository questions belong to research. Stress-testing a plan by interview belongs to grilling. Creating a new visual direction is outside scope."
 ---
 
 # Product research

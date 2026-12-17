@@ -120,7 +120,7 @@ skill and harness.
 The loop follows the paired, snapshot-baseline evaluation in Anthropic's
 [`skill-creator`](https://github.com/anthropics/skills) and the
 [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills),
-and uses skill-creator's description loop for trigger cases. Routing findings
+and tests trigger cases by comparing descriptions in fresh contexts. Routing findings
 to edits, a backlog, or rejection, with explicit approval, comes from
 `pstack/skills/reflect` in [`cursor/plugins`](https://github.com/cursor/plugins).
 Comparing against the previous version, a case built from the real failure, and

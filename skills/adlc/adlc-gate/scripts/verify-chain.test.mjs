@@ -55,3 +55,83 @@ test('verifyChain flags edited approved content and stale downstream source hash
   assert.ok(result.issues.some((m) => m.includes('intent.md') && m.includes('differs from current hash')));
   assert.ok(result.issues.some((m) => m.includes('spec.md') && m.includes('stale')));
 });
+
+function workItem(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'adlc-plan-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+function combined(workflow, source = '') {
+  return approve('plan', '---\nadlc: plan\nslug: demo\nworkflow: ' + workflow + '\n' + source +
+    'status: draft\n---\nOutcome and AC-1.\n## Approvals\n');
+}
+
+test('standard review binds the whole plan and rejects edits or mixed artifacts', (t) => {
+  const dir = workItem(t);
+  const file = join(dir, 'plan.md');
+  const plan = combined('standard');
+  writeFileSync(file, plan.text);
+  assert.equal(verifyChain(dir).stages.plan.approved, true);
+  writeFileSync(file, plan.text.replace('AC-1', 'AC-2'));
+  assert.equal(verifyChain(dir).stages.plan.approved, false);
+  writeFileSync(file, plan.text);
+  writeFileSync(join(dir, 'spec.md'), '---\nstatus: draft\n---\n');
+  assert.equal(verifyChain(dir).stages.plan.approved, false);
+});
+
+test('complex plan requires a current approved intent and no separate spec', (t) => {
+  const dir = workItem(t);
+  const intent = approve('intent', '---\nadlc: intent\nslug: demo\nworkflow: complex\nstatus: draft\n---\nOutcome\n## Approvals\n');
+  const plan = combined('complex', 'source: intent.md@' + intent.hash + '\n');
+  writeFileSync(join(dir, 'plan.md'), plan.text);
+  assert.equal(verifyChain(dir).ok, false);
+  writeFileSync(join(dir, 'intent.md'), intent.text);
+  assert.equal(verifyChain(dir).stages.plan.approved, true);
+  writeFileSync(join(dir, 'intent.md'), intent.text.replace('Outcome', 'Changed'));
+  assert.equal(verifyChain(dir).stages.plan.approved, false);
+});
+
+test('a matching hash cannot bind a complex plan to another work item', (t) => {
+  const dir = workItem(t);
+  const intent = approve('intent', '---\nadlc: intent\nslug: demo\nworkflow: complex\nstatus: draft\n---\nOutcome\n## Approvals\n');
+  writeFileSync(join(dir, 'intent.md'), intent.text);
+  const plan = combined('complex', 'source: ../other/intent.md@' + intent.hash + '\n');
+  writeFileSync(join(dir, 'plan.md'), plan.text);
+  assert.equal(verifyChain(dir).stages.plan.approved, false, 'source must name the reviewed sibling intent');
+});
+
+test('combined artifacts require an unambiguous workflow and work item', (t) => {
+  const dir = workItem(t);
+  for (const fields of ['workflow: standard', 'slug: demo\nworkflow: strict\nworkflow: standard']) {
+    const plan = approve('plan', `---\nadlc: plan\n${fields}\nstatus: draft\n---\nAC-1.\n## Approvals\n`);
+    writeFileSync(join(dir, 'plan.md'), plan.text);
+    assert.equal(verifyChain(dir).ok, false, fields);
+  }
+});
+
+test('unknown and strict workflows cannot skip the spec', (t) => {
+  const dir = workItem(t);
+  for (const mode of ['strict', 'typo']) {
+    writeFileSync(join(dir, 'plan.md'), combined(mode).text);
+    assert.equal(verifyChain(dir).stages.plan.approved, false);
+  }
+});
+
+test('a conditional approval needs a condition even with approved frontmatter', (t) => {
+  const dir = workItem(t);
+  const file = join(dir, 'plan.md');
+  const text = combined('standard').text.replace('| approved |', '| approved-with-conditions |');
+  writeFileSync(file, text);
+  assert.equal(verifyChain(dir).stages.plan.approved, false);
+  writeFileSync(file, text.replace('| none |', '| C1 Jane to verify exports before S2 |'));
+  assert.equal(verifyChain(dir).stages.plan.approved, true);
+});
+
+test('a draft can be consistent without granting approval', (t) => {
+  const dir = workItem(t);
+  writeFileSync(join(dir, 'plan.md'), '---\nadlc: plan\nslug: demo\nworkflow: standard\nstatus: draft\n---\n## Approvals\n');
+  const result = verifyChain(dir);
+  assert.equal(result.ok, true);
+  assert.equal(result.stages.plan.approved, false);
+});

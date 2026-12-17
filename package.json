@@ -1,6 +1,6 @@
 {
   "name": "j03fr0st-skills",
-  "version": "0.22.0",
+  "version": "0.24.1",
   "private": true,
   "description": "J03Fr0st's public agent skills library",
   "repository": {
@@ -16,9 +16,9 @@
     "version:skills": "changeset version && node scripts/sync-version.mjs && npm run validate"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "^1.0.1",
-    "@changesets/cli": "^3.0.3",
-    "js-yaml": "^5.5.0"
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "js-yaml": "^5.6.0"
   },
   "overrides": {
     "@changesets/parse": {

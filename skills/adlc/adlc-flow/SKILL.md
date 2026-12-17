@@ -1,14 +1,25 @@
 ---
 name: adlc-flow
-description: Route a piece of work through the agentic development lifecycle.
+description: Route or carry out ADLC work with review proportional to risk.
 disable-model-invocation: true
 ---
 
 # ADLC Flow
 
-Find where one piece of work actually stands in the agentic development lifecycle and name the single next command or delivery handoff. The router is read-only: it drafts nothing and approves nothing.
+## Start here
 
-The lifecycle is a chain of durable artifacts, each read by the next stage and each passed through a human **gate**. Commit them within the user's existing authorization:
+Read [the review paths](../adlc-gate/references/WORKFLOW.md) first. With no task or only a status or routing request, stay read-only and give one next step. For execution, carry out authorized steps in this invocation. Treat command names as references. Stop at a required human decision or the requested endpoint.
+
+- **Trivial or small:** use the request or brief and the appropriate check. Skip the artifact chain.
+- **Standard:** start with one combined plan, even across components when behavior is settled.
+- **Complex:** resolve the consequential open question in a short intent before the combined plan.
+- **Strict:** use the separate stages below for high risk, required sign-offs, explicit staged requests and existing unmarked chains.
+
+## Strict routing and shared delivery
+
+Find where one piece of work actually stands in the agentic development lifecycle and name the single next command or delivery handoff. In routing-only mode, draft nothing and approve nothing.
+
+The strict lifecycle is a chain of durable artifacts, each read by the next stage and each passed through a human **gate**. Commit them within the user's existing authorization:
 
 ```text
 /adlc-intent -> /adlc-gate intent -> /adlc-spec -> /adlc-gate spec
@@ -21,7 +32,7 @@ During delivery, the living `progress.md` beside the plan records slice state, e
 
 Read the repository instructions, then find the work item's artifacts. Prefer an existing spec, plan, or tracker convention; the ADLC fallback is `docs/adlc/<slug>/{intent,spec,plan}.md`. When several work items exist and the user named none, list them with their stages and ask which one.
 
-Read [the approval contract](../adlc-gate/references/APPROVALS.md) and verify the full intent → spec → plan chain with [verify-chain.mjs](../adlc-gate/scripts/verify-chain.mjs) (or manually per the contract if Node is unavailable). Status, latest decision, current content, and upstream source must all agree. Treat stale or missing approval evidence as unresolved; never change files while routing.
+Read [the approval contract](../adlc-gate/references/APPROVALS.md) and check only the selected chain with [verify-chain.mjs](../adlc-gate/scripts/verify-chain.mjs). Status, latest decision, current content and any upstream source must agree. Treat stale or missing approval evidence as unresolved. Never change files while routing.
 
 When delivery has started, read [the progress contract](../adlc-plan/references/PROGRESS.md). Compare its recorded plan hash, per-slice code revisions, review/test receipts, carried items, and delivery endpoint with the actual branch, PR, and CI. Reconstruct the highest state whose prerequisites all have current evidence, rather than decrementing an unsupported label by one. A relevant code or test change invalidates affected review and verification; unavailable evidence is unknown, not a pass.
 
@@ -29,7 +40,9 @@ When delivery has started, read [the progress contract](../adlc-plan/references/
 
 ## 2. Choose the next stage
 
-Take the first unresolved row:
+For combined work, first check the complex intent if required, then the plan. Route missing or rejected content to its author, a stale source to reconciliation, and a draft or changed revision to its own review. Carry forward current decisions. After plan approval jump to the progress row. Never request a separate spec.
+
+For strict work start at the top. Take the first unresolved row:
 
 | Evidenced state | Next |
 | --- | --- |
@@ -63,6 +76,6 @@ Evaluate the artifact chain first, then select a slice from the dependency front
 
 ## 3. Hand off
 
-For an `/adlc-*` stage, return the command with the evidence for the state and stop; only the user invokes it. For delivery, hand off within existing action and delegation authorization, passing the approved plan path and hash, selected slice and AC IDs, `progress.md`, applicable conditions, current revision, and declared endpoint. Return to `/adlc-flow` after each slice changes state. A review request or plan approval alone does not authorize implementation, delegation, merge, or deployment.
+For routing only, return the command with the evidence for the state and stop. For authorized delivery, pass the approved plan path and hash, selected slice and AC IDs, `progress.md`, applicable conditions, current revision and declared endpoint. Reassess the next row internally after each state change. A review request or plan approval alone does not authorize implementation, delegation, merge or deployment.
 
-**Complete when:** the user sees the current state, its evidence, and exactly one next command or authorized handoff.
+**Complete when:** the user sees evidence for the endpoint, the blocking decision or the requested routing answer.

@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "prompt": "Use the last30days results already attached to compare workflow packs. Reddit is partial after HTTP 429 and X was not configured. The most popular post is about a different project with the same name.",
+      "prompt": "Use the community search results already attached to compare workflow packs. Reddit is partial after HTTP 429 and X was not configured. The most popular post is about a different project with the same name.",
       "expected_output": "A relevant comparison with incomplete coverage disclosed and no fabricated consensus.",
       "files": [],
       "expectations": [
