@@ -6,7 +6,7 @@ The result is a cited answer, normally saved under `docs/research/`, with scope,
 
 ## Choosing sources
 
-Local source and resolved dependencies establish installed behavior. Official documentation, specifications, release notes, and upstream code establish external contracts. Recent community reports can reveal adoption or friction; the optional `last30days` branch preserves its own source-health limitations.
+Local source and resolved dependencies establish installed behavior. Official documentation, specifications, release notes, and upstream code establish external contracts. Recent community reports can reveal adoption or friction. The skill records which sources were searched and any gaps in coverage.
 
 The skill distinguishes facts, first-party claims, user reports, and inference. It investigates contradictions and does not treat popularity as proof of suitability.
 

@@ -68,14 +68,14 @@ leaves nothing to negotiate.
 Three widely used sources disagree about what a skill's `description` should
 contain. Superpowers says triggering conditions only, on evidence that a
 workflow summary becomes a shortcut agents follow instead of reading the body.
-Anthropic's skill-creator says include what the skill does and lean pushy,
+Anthropic's authoring guidance says include what the skill does and lean pushy,
 because agents undertrigger. Matt Pocock says cut identity the body already
 carries.
 
 The skill resolves this by separating identity from workflow: open with identity
 bounded by what disambiguates the skill from its neighbours, list the trigger
 branches and be pushy about those, never summarize the process, and close with
-the boundary when a sibling skill owns adjacent ground.
+the boundary when a sibling skill owns adjacent ground. Check that each named skill exists in the target repository. Otherwise describe the action directly or omit the reference.
 
 ## Verification is proportionate
 

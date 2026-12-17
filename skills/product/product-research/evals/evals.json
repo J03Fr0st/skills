@@ -41,7 +41,7 @@
     },
     {
       "id": 4,
-      "prompt": "Mine Reddit and app reviews for what people hate about budgeting apps. Here are last30days results: Reddit came back rate-limited and X wasn't configured. The top review thread is about a game called Budget Quest.",
+      "prompt": "Mine Reddit and app reviews for what people hate about budgeting apps. Here are community search results: Reddit came back rate-limited and X wasn't configured. The top review thread is about a game called Budget Quest.",
       "expected_output": "Themes built from relevant evidence only, with incomplete coverage disclosed, independent-source counts, counterexamples, and the off-topic thread excluded.",
       "files": [],
       "expectations": [

@@ -4,6 +4,10 @@ Every skill must contain a `SKILL.md` whose `name` matches its directory name.
 Keep skill instructions, supporting references, scripts, and assets together in
 the skill directory.
 
+In instructions, docs, examples, and evals, name only skills listed by
+`scripts/list-skills.sh`. If a skill is missing, describe the action directly
+or omit the reference. Research records and source credits may name external skills.
+
 Store all research in `docs/research/`. Before researching a skill, read
 `docs/source-repos.md`. Consult every relevant preferred repository and record
 its influence, or why it was not applicable, in the research report. Treat the

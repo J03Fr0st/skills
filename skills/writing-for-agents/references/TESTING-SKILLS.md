@@ -147,7 +147,7 @@ repeatable. Save the prompts in `evals/evals.json`.
 
 ```json
 {
-  "skill_name": "example-skill",
+  "skill_name": "<skill-directory-name>",
   "evals": [
     {
       "id": 1,
