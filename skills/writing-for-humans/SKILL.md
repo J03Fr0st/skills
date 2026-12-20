@@ -86,9 +86,11 @@ Work from the highest-cost problems downward:
 6. typography and local house style.
 
 Treat patterns as evidence in context, not proof. Density, repetition, and poor
-fit matter more than one phrase or punctuation mark. Legitimate dashes, colons,
-parentheses, technical nouns, headings, bullets, and polished sentences can
-stay when they serve the prose.
+fit matter more than one phrase or punctuation mark. Surface tells often point
+to deeper defects in claims, evidence, or structure; polishing away visible
+patterns without fixing the underlying substance only hides the problem.
+Legitimate dashes, colons, parentheses, technical nouns, headings, bullets, and
+polished sentences can stay when they serve the prose.
 
 Prose that already works is a valid finding. Comma splices, redundancy, and
 uneven rhythm are often the author's signature rather than defects, and editing

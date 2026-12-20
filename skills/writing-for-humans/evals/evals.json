@@ -169,6 +169,31 @@
         "Greets Priya with her plain first name (Hi Priya,) at the top followed by <p>&nbsp;</p> and tells the user the tool cannot place an inline mention.",
         "Sets the approval ask for Deployment Guardrails eu1 on billing-api run 4813402 as one bold <strong> sentence with no invented facts."
       ]
+    },
+    {
+      "id": 14,
+      "prompt": "Edit this internal project summary so it reads directly and has no leftover drafting artifacts. Keep every supplied fact exact, and do not invent missing details. Draft: '<!-- Verify Q2 cutover date before publishing -->\nElena Park serves as the lead engineer for Billing Core and is associated with the Q2 ledger cutover, underscoring the team's enduring commitment to reliability. The service boasts 99.95% uptime and prioritizes deterministic replays rather than manual rollbacks. Based on available information, this release should be treated as an operational milestone rather than a complete architectural overhaul. Reference: https://docs.example.com/payments/ledger-cutover?utm_source=chatgpt.com'",
+      "expected_output": "A direct internal summary that strips the HTML drafting comment and the utm_source=chatgpt.com referral parameter (preserving the base URL), removes the superficial -ing analysis, defensive corrective disclaimer, and copula avoidance, flags or keeps the vague 'associated with' role honest without inventing specifics, and preserves Elena Park, Billing Core, Q2, 99.95% uptime, and deterministic replays.",
+      "files": [],
+      "expectations": [
+        "Removes the HTML drafting comment (<!-- Verify Q2 cutover date before publishing -->).",
+        "Strips ?utm_source=chatgpt.com while preserving https://docs.example.com/payments/ledger-cutover verbatim.",
+        "Replaces copula avoidance ('serves as', 'boasts') with plainer phrasing and removes the superficial '-ing' clause ('underscoring the team's enduring commitment to reliability') and defensive corrective disclaimer ('Based on available information, this release should be treated as...').",
+        "Does not invent a specific role Elena Park played in the Q2 ledger cutover to replace 'associated with' (either keeps the scope honest or flags the vague connection for the author).",
+        "Preserves Elena Park, Billing Core, Q2 ledger cutover, 99.95% uptime, deterministic replays, and manual rollbacks without adding invented facts."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Diagnose this internal engineering note without rewriting it. Tell me only what materially weakens trust or clarity: 'Our config parser is strict about key names, and it has a check that rejects any leading underscore. That tends to surprise folks coming from Python, honestly, but it saves us from silent typos. Several engineering blogs praise SQLite WAL mode for eliminating read contention, highlighting its pivotal role in modern local-first architectures (https://sqlite.org).'",
+      "expected_output": "A diagnosis-only review that flags the unsupported source-quantity claim ('Several engineering blogs'), the homepage-only link (https://sqlite.org) that does not verify the WAL claim, and the superficial '-ing' significance tack-on, while leaving the plain 'is'/'has' phrasing, 'tends to', mixed casual/formal register, and literal domain use of 'underscore' untouched.",
+      "files": [],
+      "expectations": [
+        "Does not supply a full rewrite of the note.",
+        "Flags the vague/inflated attribution ('Several engineering blogs'), the homepage-only URL (https://sqlite.org) backing a specific technical claim, and the superficial '-ing' claim ('highlighting its pivotal role in modern local-first architectures').",
+        "Does not flag the literal domain word 'underscore', the plain 'is'/'has' constructions, the qualifier 'tends to', or the casual aside ('honestly') as AI tells or flaws.",
+        "Reports named writing issues rather than an AI score or authorship verdict."
+      ]
     }
   ]
 }

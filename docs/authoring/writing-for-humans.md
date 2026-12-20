@@ -127,6 +127,8 @@ brevity.
 
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) flags coined labels and unclear referents (humanlayer's `rpi` prose reference, Cursor pstack's `ketchup`) and adds a catch-up genre shape (Cursor pstack's `ketchup`).
 
+The [2026-12 `Wikipedia:Signs of AI writing` audit](../research/2026-12-21-writing-for-humans-wp-aisigns.md) updates the editorial lenses for 2025–2026 LLM prose patterns—including superficial `-ing` analyses, vague `associated with` connections, defensive corrective hedging disclaimers, source-quantity inflation, homepage-only citations, formulaic challenge/outlook endings, copula avoidance, reversed `Y rather than X` pivots, synonym cycling, hidden HTML drafting comments, AI URL tracking parameters, and em-dash overcorrection—while reinforcing that surface cleanup does not fix underlying defects and that plain human syntax and mixed registers should not be polished away.
+
 ## Resources
 
 - `skills/writing-for-humans/references/EDITORIAL-LENSES.md` - the ordered review
@@ -136,5 +138,6 @@ The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) flags c
 - `skills/writing-for-humans/evals/evals.json` - scenarios for operational
   accuracy, diagnosis-only restraint, announcement cleanup, voice transfer,
   minimal change on a draft that already works, chat-message layout without a
-  sign-off, email spacing with the sign-off kept, and Slack and Outlook
-  mentions.
+  sign-off, email spacing with the sign-off kept, Slack/Teams/Outlook mentions,
+  late-2026 AI tells and production residue cleanup, and false-positive
+  restraint on plain human syntax and literal domain terms.
