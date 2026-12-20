@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.2
+
+### Patch Changes
+
+- [#108](https://github.com/J03Fr0st/skills/pull/108) [`1fd81a7`](https://github.com/J03Fr0st/skills/commit/1fd81a710f4da8f2d494699af53a93d9948736ae) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Update `writing-for-humans` editorial lenses, evals, and documentation from the December 2026 `Wikipedia:Signs of AI writing` field guide (including superficial `-ing` analyses, vague `associated with` phrasing, corrective hedging disclaimers, copula avoidance, reversed `Y rather than X` pivots, production residue, punctuation flattening, and human-syntax false-positive safeguards).
+
 ## 0.24.1
 
 ### Patch Changes
