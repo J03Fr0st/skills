@@ -35,3 +35,5 @@ See the [skill instructions](../../skills/engineering/coding-standards/SKILL.md)
 [evaluation record](../research/coding-standards-skill-validation.md).
 
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) adds searching for every standards file with the nearer file deciding a conflict (EveryInc's `ce-code-review`, Matt Pocock's `code-review`) and branded values created only through a checking function or type guard (Cursor pstack's `typescript-best-practices`).
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) requires an optimistic update to roll back on failure and refetch when the request settles, after Addy Osmani's frontend guidance.

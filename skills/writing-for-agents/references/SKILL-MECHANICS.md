@@ -144,7 +144,9 @@ concrete form:
 
 1. `name` plus `description`, always in context, roughly 100 words per skill.
 2. The `SKILL.md` body, in context whenever the skill fires. Keep it under about
-   500 lines.
+   500 lines and 20,000 characters. After compaction Claude Code
+   [re-attaches](https://code.claude.com/docs/en/skills) only the first 5,000
+   tokens of each invoked skill, so a longer body loses its end mid-task.
 3. Bundled resources, loaded only when reached. Scripts can execute without being
    loaded into context at all.
 

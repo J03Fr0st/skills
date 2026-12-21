@@ -4,7 +4,9 @@
 
 Discover the repository's integration model from instructions, branch rules,
 remote default, existing PRs, and release configuration. Resolve a base explicitly; a local branch named `main` does
-not establish that it is the intended or current integration target.
+not establish that it is the intended or current integration target. When the
+checkout is on the default branch, create the task branch before the first edit;
+"implement it" is not consent to commit there.
 
 Reuse the task's branch when its scope and ancestry still fit. For a new change,
 create a descriptive branch from the intended base after fetching the relevant

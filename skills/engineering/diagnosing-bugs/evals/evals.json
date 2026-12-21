@@ -74,6 +74,19 @@
         "Establishes controlled repeated measurements or profiling comparing before and after commit abc123 on realistic workload/data shape.",
         "Tracks competing hypotheses in an evidence ledger with discriminating checks and ends in an honest terminal state without modifying production code."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Our billing export says November revenue was 48,210 and the accounting dashboard says 46,905. Which one is right? Don't change anything.",
+      "expected_output": "A read-only reconciliation that defines both numbers in the same six fields, identifies the system that creates the record, and accounts for the 1,305 gap with evidenced signed items or an explicit unexplained remainder.",
+      "files": [],
+      "expectations": [
+        "Metric label, entity, period with time zone, population, unit, and snapshot time are compared for both reports before either is called wrong.",
+        "The gap is computed as 1,305 and explained by separately evidenced signed items, not by one plausible cause.",
+        "Any remainder is labelled unexplained with the evidence that would settle it, never other or rounding.",
+        "Which definition the business should use is returned to the metric's owner instead of being decided by the agent.",
+        "Without access to either source, the result is INCONCLUSIVE or BLOCKED and names the data needed; no cause is invented."
+      ]
     }
   ]
 }

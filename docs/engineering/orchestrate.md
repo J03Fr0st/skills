@@ -71,3 +71,5 @@ The [2026-10 source sweep](../research/2026-10-06-source-repos-sweep.md) adds fi
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) adds fresh-context workers with consolidated scope (Matt Pocock's subagent change, Cursor pstack's `poteto-mode`), batching same-shape edits and one fixer for a review's findings (Superpowers' `subagent-driven-development`), reasoning-blind verification (Trail of Bits' `patching-bugs`), a capped fix loop with recorded rulings, and a final list of rulings with their cost if wrong (Superpowers).
 
 The [2026-11-30 fold research](../research/2026-11-30-orchestrate-fold-subagents.md) adds the root-only default, the three delegation cases, splitting by context, artifact-first handoffs and the shared return shape, from Anthropic's article on folding subagents into the main agent loop, supported by Superpowers' `dispatching-parallel-agents` and Addy Osmani's orchestration patterns.
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) asks each worker to say what it did not verify, after wshobson/agents' worker report format.

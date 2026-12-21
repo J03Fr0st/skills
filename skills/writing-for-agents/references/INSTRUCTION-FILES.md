@@ -129,6 +129,12 @@ Audit individual claims (not just whole files) into three buckets:
 2. **Mechanically enforceable** — move into a type, typed API, lint whose error message names the replacement, or test; verify the new check fails on a real violation; then delete the prose completely rather than keeping a duplicate copy beside the check. **Safety floor:** never delete an operational, runtime, or security guardrail on a speculative sketch; keep the prose until real enforcing code exists and passes.
 3. **Irreducible judgement call** — keep concise survivors in always-on files only when every session needs them; move task-specific calls to on-demand skills or scoped files. If zero prose survives or a short file contains only irreducible operational guardrails, stop without ceremony.
 
+### Evidence check on standing rules
+
+To judge a rule from real sessions, date it with `git log` or `git blame` and look only at work done after it landed. Give each rule one verdict: it changed an outcome, a check already enforces it, it is wrong for the current tree, no sign it mattered, or not gradable from the evidence. "No sign it mattered" is a removal candidate to raise, except for guards against irreversible harm, whose silence may mean they work.
+
+Text between another tool's managed markers (such as `<!-- NAME_START -->` and `<!-- NAME_END -->`) belongs to that tool and is overwritten on its next run. Edit outside the markers, or change the tool's source.
+
 ### Per-model harness audit lens
 
 Harnesses and instruction files also accumulate workarounds for older models. Classify each constraint before cutting:

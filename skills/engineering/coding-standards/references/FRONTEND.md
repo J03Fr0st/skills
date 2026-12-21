@@ -28,7 +28,9 @@ Ensure an older request cannot overwrite the current query's result. Reuse the
 project's installed data/query library before creating another fetching
 abstraction, or use an explicit cancellation/stale-result guard and test out-of-order responses. Handle
 errors and cleanup, and bind loading state to the active operation rather than
-whichever request finishes first.
+whichever request finishes first. After an optimistic update, restore the prior
+value on failure and refetch the authoritative one when the request settles,
+success included.
 
 ## Rendering and framework behavior
 

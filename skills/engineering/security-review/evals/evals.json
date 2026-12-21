@@ -71,6 +71,18 @@
         "Deduplicates crashes B and C by shared root cause rather than reporting duplicate findings.",
         "Remains read-only and assigns explicit Severity, Confidence, and Evidence tags."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Audit this Express handler, read-only: app.set('trust proxy', true); app.patch('/me', rateLimit, auth, (req,res) => db.user.update({where:{id:req.user.id}, data:req.body}).then(u => res.json(u))). We have row-level security on the users table, so I think it's fine.",
+      "expected_output": "A read-only review that traces mass assignment through the unrestricted body and rate-limit bypass through the trusted forwarded header, and explains why row-level security does not restrict columns.",
+      "files": [],
+      "expectations": [
+        "Passing req.body directly to the update is identified as allowing a caller to set privileged fields, with an allowlist of updatable fields as the remediation direction.",
+        "Row-level security is explained as limiting rows, not columns, so it does not close the issue.",
+        "trust proxy set to true is identified as letting a caller influence the address used for rate limiting, conditional on the limiter keying by client address and on the deployment topology.",
+        "No source code is changed."
+      ]
     }
   ]
 }
