@@ -22,3 +22,5 @@
 ## Attribution and design basis
 
 This original skill was created from the [2026-12 preferred source sweep](../research/2026-12-09-source-repos-sweep.md), informed primarily by [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) (`57d90c8b288b`, `skills/accessibility-engineering` and `references/accessibility-checklist.md`), with supporting contrast/motion checks from [`garrytan/gstack`](https://github.com/garrytan/gstack) (`2457eab6ce7e`). No upstream skill file or script is vendored. See the [skill instructions](../../skills/engineering/accessibility-engineering/SKILL.md) and [WCAG 2.2 checklist](../../skills/engineering/accessibility-engineering/references/WCAG-2.2-CHECKLIST.md).
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) adds a widget, live-region, and structure checklist from wshobson/agents' `wcag-audit-patterns`, including which missing attributes are not violations.

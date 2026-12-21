@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Investigate an unexplained bug or performance regression when its cause requires evidence from code, runtime behavior, logs, or reproduction. Use for explicit diagnosis or root-cause requests, intermittent or environment-specific failures, and fix requests with an unknown cause, including when the stack trace or failing code is pasted inline. Answer quick questions from available evidence directly; send known-cause fixes to implement and review-only findings to code-review. Diagnose-only work remains read-only.
+description: Investigate an unexplained bug or performance regression when its cause requires evidence from code, runtime behavior, logs, or reproduction. Use for explicit diagnosis or root-cause requests, intermittent or environment-specific failures, fix requests with an unknown cause, including when the stack trace or failing code is pasted inline, and two reports or dashboards that disagree on the same metric. Answer quick questions from available evidence directly; send known-cause fixes to implement and review-only findings to code-review. Diagnose-only work remains read-only.
 ---
 
 # Diagnosing Bugs
@@ -50,6 +50,8 @@ Start with the smallest faithful reproduction. Confirm that the relevant test, r
 For intermittent failures, repeat under controlled conditions and record frequency instead of treating one passing run as disproof. For performance regressions, compare the same workload, environment, warm-up, and measurement method against a credible baseline.
 
 If reproduction is unsafe, impossible, or environment-specific, use existing logs, traces, state snapshots, and a comparison with a healthy path. State what this evidence cannot prove.
+
+When the symptom is two systems reporting different values for one metric, read [references/METRIC-RECONCILIATION.md](references/METRIC-RECONCILIATION.md) and account for the gap before treating either number as wrong.
 
 **Complete when:** the failure is reproduced, bounded to stated conditions, or honestly classified as not reproduced with attempts recorded.
 

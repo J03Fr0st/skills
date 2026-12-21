@@ -33,6 +33,20 @@ Quick-reference criteria for [`accessibility-engineering`](../SKILL.md). Map con
   - `4.1.2 Name, Role, Value (A)`: every custom widget exposes accurate accessible name, role, state (`aria-expanded`, `aria-selected`, `aria-checked`), and keyboard bindings matching WAI-ARIA APG.
   - `4.1.3 Status Messages (AA)`: toasts, async validation, and loading status use `role="status"` / `aria-live="polite"` (or `role="alert"` for urgent errors) without stealing focus.
 
+## Widgets, live regions, and structure
+
+Check these against the matching WAI-ARIA APG pattern. Prefer a native element where one exists.
+
+- **Current item:** the active nav link, breadcrumb, or step carries `aria-current`, not styling alone (`1.3.1`).
+- **Popup triggers:** a menu button exposes `aria-expanded` and an `aria-haspopup` value that matches what opens (`4.1.2`). A plain button that opens a dialog is valid without either; do not report it as a violation. A link that only navigates must not carry `aria-expanded`.
+- **Dialogs:** `role="dialog"` or `<dialog>` has an accessible name (`4.1.2`).
+- **Tabs:** each tab and panel reference each other, the tablist is one Tab stop with roving `tabindex`, arrow keys move between tabs, and Tab leaves the tablist (`4.1.2`, `2.4.3`).
+- **Combobox with a listbox popup:** the input has `role="combobox"`, `aria-expanded`, and `aria-controls`; the list is a named `listbox` of `option`s; arrow keys update `aria-activedescendant` while focus stays in the input (`4.1.2`).
+- **Live regions:** the empty `role="status"` element exists in the DOM before its text changes; a region inserted together with its message is often not announced (`4.1.3`).
+- **Hidden content:** `aria-hidden="true"` does not remove focus. Use `inert`, `hidden`, or unmounting for off-screen menus and closed panels.
+- **Clipped focus:** `overflow: hidden` on an ancestor can cut off a focus ring that exists in the CSS; look at it rendered (`2.4.7`).
+- **Repeated controls:** "Edit" or "Remove" repeated per row names its row, for example through `aria-labelledby` (**Recommendation** when the surrounding row already gives the context, `2.4.4` / `2.4.6`).
+
 ## Common AI-generated UI anti-patterns to hunt
 
 - `<div onClick={...}>` or `<span onClick={...}>` used as buttons/links without keyboard activation (`Enter`/`Space`), focusability (`tabIndex`), or semantic role.

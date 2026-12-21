@@ -35,3 +35,5 @@ in the [git-workflow research](../research/2026-09-26-git-workflow.md) and
 [preferred-source audit](../research/2026-09-26-git-workflow-preferred-sources.md).
 
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) keeps locked worktrees and checks nested checkouts again right before deletion, after gstack's uninstall fixes for nested and locked worktrees.
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) never removes a never-committed file by any route without the user's choice, records and checks a new checkout's start commit (both Superpowers 7.1), and provisions ignored test fixtures (Addy Osmani).

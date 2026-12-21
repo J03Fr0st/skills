@@ -135,6 +135,9 @@ gh pr edit 123 --repo OWNER/REPO --body-file body.md \
   --attach './settings-after.png#Settings after'
 ```
 
+When the PR must be created through a host tool that cannot upload files, create
+it without image references, then add the images with `gh pr edit --attach`.
+
 Before editing a body someone else may have changed, fetch it again and change
 only your section. After a non-zero exit, never run `gh pr create` or
 `gh issue create` again: the item may exist. Read the saved body back (`gh pr view`,

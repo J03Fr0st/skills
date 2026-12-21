@@ -88,7 +88,9 @@ exists.
 4. **Merge danger**, with two fields:
    - **Door:** *two-way* when reverting the merge fully restores prior behavior;
      *one-way* when merging or deploying leaves a lasting effect, such as
-     migrated data, a published API or event, or sent messages. A one-way door
+     migrated data, a published API or event, or sent messages. Judge the harm to
+     users, not only the code: a revert does not undo a wrong charge or lost
+     work. A one-way door
      also names its recovery limit. The author is rating its own change: when
      unsure, call it one-way and say what is uncertain. Follow any project
      list of changes that are always one-way.

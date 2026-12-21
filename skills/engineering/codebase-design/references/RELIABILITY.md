@@ -85,7 +85,7 @@ CAP is proved narrowly, for atomic consistency (linearizability) and availabilit
 ## Coordinate state and messages
 
 - **Transactional outbox:** write domain state and an outgoing record atomically, then relay it. Consumers still handle duplicates and relay delay.
-- **Saga:** compose local transactions and compensating actions. Compensation may fail and cannot erase already observed external effects.
+- **Saga:** compose local transactions and compensating actions. Compensation may fail and cannot erase already observed external effects. It must reverse the effect that actually happened (the amount captured, not the amount requested), and the workflow reports itself compensated only after every reversal is confirmed.
 - **Orchestration:** centralize workflow state and recovery when visibility and control matter.
 - **Choreography:** distribute small independent reactions when no end-to-end controller is required.
 

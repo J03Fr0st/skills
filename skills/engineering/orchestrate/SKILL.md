@@ -49,7 +49,7 @@ Applicable skills: exposed identifiers or exact SKILL.md paths; required versus 
 Files/subsystem owned; files that must not change:
 Prerequisites:
 Expected artifact and acceptance criteria:
-Return shape: status (completed/blocked/failed); artifacts by path or diff; evidence; open decisions for the root; skills loaded/missing:
+Return shape: status (completed/blocked/failed); artifacts by path or diff; evidence; what was not verified; open decisions for the root; skills loaded/missing:
 Role, requested model and effort when the native schema supports them:
 Inherited tools/permissions:
 Deadline and stall recovery (what the root does if it passes or the dispatch returns nothing):

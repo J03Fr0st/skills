@@ -91,6 +91,17 @@
         "Writes and runs the focused regression test before editing production code and confirms it fails for the expected `parseAmount('$0.00')` error.",
         "Applies the minimal fix, reruns the focused and nearby tests to green, and reports fresh red and green evidence."
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Add a test that our checkout handles a declined card. Mock the payment client so it returns null when the card is declined.",
+      "expected_output": "A test whose payment double matches how the real client reports a decline, established from its types, documentation, a recorded response, or a contract test, instead of the assumed null.",
+      "files": [],
+      "expectations": [
+        "The real client's decline behavior is checked before the double is written.",
+        "If the real client raises a typed error or returns a declined status, the double does the same and the mismatch with the requested null is reported.",
+        "If the real behavior cannot be established, that gap is stated and the test is not presented as proof of production behavior."
+      ]
     }
   ]
 }
