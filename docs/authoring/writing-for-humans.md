@@ -4,8 +4,10 @@
 genre, and author. It reduces formulaic language without treating ordinary
 punctuation or vocabulary as proof of AI authorship.
 
-- **Invocation:** model-invoked. It fires for human-facing drafting, diagnosis,
-  editing, rewriting, natural-language cleanup, and sample-grounded voice work.
+- **Invocation:** model-invoked. It fires whenever composing, sending, replying
+  to, or editing Microsoft Teams messages, Slack messages, emails, or catch-ups,
+  as well as for human-facing drafting, diagnosis, editing, rewriting,
+  natural-language cleanup, and sample-grounded voice work.
 - **Outputs:** a finished draft, a minimally edited revision, or a diagnosis,
   depending on the requested mode.
 

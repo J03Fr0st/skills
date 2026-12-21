@@ -1,6 +1,6 @@
 ---
 name: writing-for-humans
-description: Write and revise human-facing prose so it is clear, specific, natural, and faithful to the author's intent and genre. Use for emails, chat messages (Teams, Slack), catch-ups, articles, reports, documentation, announcements, talks, and other prose when the user asks to draft, diagnose, edit, rewrite, make writing less formulaic or less AI-like, sound more natural or direct, or match a supplied voice. Do not use for agent instructions such as skills or AGENTS.md (use writing-for-agents), summarizing a meeting transcript, recording, or notes (use meeting-summary), code-only work, verbatim transcription, or translation without editorial changes.
+description: "Write, send, and revise human-facing messages and prose so they are clear, specific, natural, and formatted for the reader. Always use before composing, sending, replying to, or editing a Microsoft Teams message (1:1 chat, group chat, channel post, DM, ping, or Teams MCP/Graph send), Slack message, email, or catch-up—even when the user just asks to message, ping, or reply rather than to draft prose. Also use for announcements, status updates, articles, reports, documentation, talks, and other prose when asked to write, diagnose, edit, rewrite, remove formulaic or AI-like phrasing, sound more natural or direct, or match a supplied voice. Do not use for agent instructions such as skills or AGENTS.md (use writing-for-agents), summarizing a meeting transcript, recording, or notes (use meeting-summary), code-only work, verbatim transcription, or translation without editorial changes."
 ---
 
 # Writing for humans
@@ -12,6 +12,11 @@ promise to evade authorship detectors.
 
 When another skill governs the artifact's format, keep that workflow in charge
 and apply this skill only to the human-facing prose layer.
+
+For any **Microsoft Teams message**, Slack message, email, or catch-up—whether
+drafting, replying, or sending through a tool—read
+[`references/MESSAGE-LAYOUT.md`](references/MESSAGE-LAYOUT.md) before writing
+or calling the messaging tool.
 
 ## Choose the mode
 
@@ -135,9 +140,9 @@ Read the revision once as a reader, without scanning for banned words. Check:
 
 - the useful point arrives when the reader needs it;
 - the prose is specific enough to trust and easy enough to follow;
-- a chat message or email follows the message layout, so the ask and each
-  fact can be found at a glance, any chat mention sits inline in the greeting,
-  and a chat message ends with no sign-off or trailing name;
+- a chat message or email follows [`references/MESSAGE-LAYOUT.md`](references/MESSAGE-LAYOUT.md),
+  including an explicit empty line after the greeting, the ask block, any inline
+  chat mention in the greeting, and no sign-off or trailing name in chat;
 - blank lines separate every block, and no one-line paragraph exists only
   because a single thought was split;
 - the tone belongs to this author, audience, and genre;
@@ -184,10 +189,10 @@ Use the genre's own shape when the brief names one:
 
 | Genre | Shape |
 | --- | --- |
-| Chat message | Read [`references/MESSAGE-LAYOUT.md`](references/MESSAGE-LAYOUT.md): ask-first block, mentions, no sign-off, one message. |
-| Email | Read [`references/MESSAGE-LAYOUT.md`](references/MESSAGE-LAYOUT.md): topic-and-action subject, ask-first block, greeting and sign-off. |
+| Chat message (Teams, Slack) | Read [`references/MESSAGE-LAYOUT.md`](references/MESSAGE-LAYOUT.md) before drafting or sending. |
+| Email | Read [`references/MESSAGE-LAYOUT.md`](references/MESSAGE-LAYOUT.md) before drafting or sending. |
 | Status or incident update | Current status, impact, actions, remaining uncertainty, and next update time, under short labels; no invented ETA. |
-| Catch-up after time away | Read [`references/MESSAGE-LAYOUT.md`](references/MESSAGE-LAYOUT.md): open with what waits on the reader, list item statuses, make pending decisions self-contained. |
+| Catch-up after time away | Read [`references/MESSAGE-LAYOUT.md`](references/MESSAGE-LAYOUT.md) before drafting or sending. |
 | Documentation or report | Descriptive headings; paragraphs of three to seven rendered lines; lists for steps or parallel items; a table when three or more items share the same fields. |
 | Announcement | The change and who it affects first, then the reader's action and its deadline; no ceremony. |
 

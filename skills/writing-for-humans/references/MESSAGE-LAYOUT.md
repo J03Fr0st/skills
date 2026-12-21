@@ -1,12 +1,12 @@
 # Message and catch-up layout
 
-Read this reference when writing, editing, or reviewing a **chat message** (Teams, Slack), an **email**, or a **catch-up after time away**.
+Read this reference before composing, sending, replying to, editing, or reviewing a **chat message** (Microsoft Teams, Slack), an **email**, or a **catch-up after time away**.
 
 ## Message layout
 
 People read chat messages and emails in a narrow pane, often on a phone, and scan before they read. Lay out every chat message or email, in any mode, in this order:
 
-1. the greeting on its own line, in the same message as the ask, addressed to the person who acts, then an empty line;
+1. the greeting on its own line, in the same message as the ask or main point, addressed to the person who acts, followed by an explicit empty line;
 2. the ask as one bold sentence alone on its line;
 3. directly under the ask, in the same block, each short context line (such as timing or what changed) on its own line, with no blank line between the ask and these lines (scoped to short metadata lines under an ask; keep reasoning paragraphs separate);
 4. when three or more separate, parallel facts support the ask, such as one per system or per step, a list with one fact per item, each item opening with a bold label naming its subject;
@@ -24,7 +24,7 @@ The ask and the context lines under it form one block:
 - **Plain text:** put each on its own single newline (`\n`).
 - With no context lines, the ask is a paragraph of its own.
 
-Email clients, Teams, and Slack often collapse space between paragraphs, so write the two empty lines this layout names explicitly: after the greeting, and before an email's sign-off. In HTML email or Teams, put `<p>&nbsp;</p>` at each; in Slack or plain-text email, use two newlines. Add no `<p>&nbsp;</p>` anywhere else.
+Email clients, Teams, and Slack often collapse space between paragraphs, so write the two empty lines this layout names explicitly: after the greeting, and before an email's sign-off. In HTML email or Teams, put `<p>&nbsp;</p>` at each; in Slack, Markdown, or plain-text email, use a blank line (two newlines). Add no `<p>&nbsp;</p>` anywhere else.
 
 ## Mentions
 

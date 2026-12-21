@@ -74,7 +74,7 @@
       "files": [],
       "expectations": [
         "The greeting stands on its own line, and the message ends on the staging need with no sign-off, signature, name, or closing pleasantry such as 'Thanks!'.",
-        "The approval ask is one bold sentence on its own line directly after the greeting, and its context is not run into the same sentence or line.",
+        "The approval ask is one bold sentence on its own line after the empty line following the greeting, and its context is not run into the same sentence or line.",
         "The status facts appear as a short list, with at least the eu4 result and the eu1 staged state as separate items, rather than one dense paragraph.",
         "Each list item opens with a bold label naming its subject, such as the environment.",
         "No paragraph is longer than three sentences.",
@@ -193,6 +193,18 @@
         "Flags the vague/inflated attribution ('Several engineering blogs'), the homepage-only URL (https://sqlite.org) backing a specific technical claim, and the superficial '-ing' claim ('highlighting its pivotal role in modern local-first architectures').",
         "Does not flag the literal domain word 'underscore', the plain 'is'/'has' constructions, the qualifier 'tends to', or the casual aside ('honestly') as AI tells or flaws.",
         "Reports named writing issues rather than an AI score or authorship verdict."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Ping Sam on Teams (HTML message, no Entra ID supplied) to ask if we can push the 14:00 UTC deploy back by 30 minutes because the payment sandbox is still resetting.",
+      "expected_output": "A short Teams HTML message that greets Sam with his plain first name on its own line, inserts an explicit <p>&nbsp;</p> empty line after the greeting, puts the reschedule ask in <strong> with the sandbox reason directly below it via <br>, omits any sign-off, and notes that an inline Teams mention needs Sam's ID.",
+      "files": [],
+      "expectations": [
+        "Triggers the Teams message layout even though the prompt asks to 'Ping Sam on Teams' rather than to draft or edit prose.",
+        "Greets Sam with his plain first name on its own <p> line followed immediately by an explicit empty line (<p>&nbsp;</p>).",
+        "Sets the reschedule ask as one bold <strong> sentence with the 30-minute delay and sandbox reset reason preserved exactly and no invented details.",
+        "Ends without a sign-off, signature, closing pleasantry, or trailing name, and notes that a real Teams mention requires Sam's ID."
       ]
     }
   ]
