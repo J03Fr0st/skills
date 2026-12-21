@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.3
+
+### Patch Changes
+
+- [#110](https://github.com/J03Fr0st/skills/pull/110) [`eb91400`](https://github.com/J03Fr0st/skills/commit/eb9140004d07fc037de050b075ba4bd9107f1f86) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Strengthen `writing-for-humans` triggering for Microsoft Teams messages (including casual send/ping/reply/DM/channel requests and tool sends), route message requests directly to `references/MESSAGE-LAYOUT.md` without shortcut summaries, enforce the explicit empty line after greetings in Step 5, and add a Teams ping eval scenario.
+
 ## 0.24.2
 
 ### Patch Changes
