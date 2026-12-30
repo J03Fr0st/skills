@@ -3,6 +3,7 @@
 | Evidence | Action | Return to loop when |
 | --- | --- | --- |
 | Current-head code/test failure | Read failing logs, diagnose and repair the smallest in-scope cause; verify before pushing | The fix is verified and its remote head is observed |
+| Failing check published by a review bot | The bot is reporting findings, not a broken build. Send its findings to [TRIAGE.md](TRIAGE.md); do not rerun it as a CI job. If it is a required check, it stays a readiness blocker | The findings are dispositioned and the bot has reported on the current head |
 | Plausible infrastructure failure or flake | Record why a rerun can discriminate; retry once for that failure/head, at most three retry actions per run unless the user sets another budget | Fresh results arrive; a repeated identical failure goes back to diagnosis |
 | Failure unrelated to changed lines | Investigate base history, dependencies and infrastructure; line overlap alone cannot establish cause | Cause is classified or a concrete external blocker is recorded |
 | Head moved during observation/repair | Refresh the remote head and preserve local changes; reconcile before writing | Decisions and validation apply to the new head |

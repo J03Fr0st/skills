@@ -75,3 +75,5 @@ The `council` level comes from the [2026-11 council research](../research/2026-1
 The [2026-12 `100x-engineer-skill` review](../research/2026-12-07-100x-engineer-skill-review.md) adds suspicion-first probing and clean-pass rechecking for same-model sequential deep passes (`solo.md`), steelman-before-rejection during candidate validation (`100x-judge`), and ran-model verification plus no-summary-substitution for missing reviewer output in `council`.
 
 The [2026-12 `tstack` review](../research/2026-12-18-tstack-review.md) adds native harness cross-provider delegation alongside `council.mjs`, guidance to flag dead guards and low-value tests without demanding tests for narrow fixes, waiting for every parallel reviewer to finish before editing in review-fix loops, and explicit `no score` honesty if a user requests numeric council scores.
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) checks the values just below, at, and just above every changed limit (ponytail), adds interleavings for stateful changes, and rejects finding quotas and forced disagreement (gstack).

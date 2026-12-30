@@ -20,9 +20,11 @@ and known processes using the checkout. Unresolved ownership means retain it and
 choose another checkout; a clean Git status alone is insufficient.
 
 Prefer the host's managed worktree tools. After creating a host-managed
-worktree, verify its actual start ref (default branch versus local `HEAD`) and
-whether needed ignored files (such as `.worktreeinclude` entries) were
-transferred. Use Git directly when those tools are unavailable or the user asks
+worktree, work in the path it returned and verify its actual start ref: some
+tools start from the remote default branch, not local `HEAD`. Record the intended
+start commit first; if the new checkout is behind it, fast-forward only, and stop
+if the two have diverged. Check whether needed ignored files (such as
+`.worktreeinclude` entries) were transferred. Use Git directly when those tools are unavailable or the user asks
 for it. With Git, inspect `git worktree list --porcelain` and repository
 metadata; a `.git` file alone also occurs in submodules and is insufficient to
 identify a linked worktree. For a new checkout, resolve the start point and path
@@ -59,7 +61,15 @@ files, and needed ignored assets. Preserve pinned, shared, or in-use worktrees.
 A worktree that Git reports as `locked` stays until its owner releases it, even
 under a force option. When removing a directory, inspect every checkout and
 submodule nested inside it, not only the top one, and repeat the inspection
-immediately before deletion: work can land while a confirmation waits.
+immediately before deletion: work can land while a confirmation waits. Use
+`git status --porcelain -uall --ignored`; a plain status hides ignored files and
+collapses untracked directories.
+
+A file that was never committed has no other copy. Do not remove one by any
+route, including `rm`, `git clean`, `git stash`, checkout or restore, or a force
+option, until the user has chosen to commit, move, or delete it. An unanswered
+question means keep the worktree. Generated output the repository can rebuild,
+such as installed dependencies, is exempt.
 
 Use managed archival when supported; verify its snapshot and exclusions. Preserve
 needed ignored assets separately if archival omits them: use a durable location

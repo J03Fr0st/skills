@@ -55,3 +55,5 @@ limit and the 2.103 path-resolution change, was read from the `cli/cli`
 source. Theo Browne's `tstack` contributed the rule that green mocked tests do
 not prove a user experience works. The report lists the influence of each
 preferred source repository.
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) adds images with `gh pr edit --attach` when the PR was created through a tool that cannot upload them, after EveryInc.

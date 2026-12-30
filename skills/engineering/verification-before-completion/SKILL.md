@@ -81,9 +81,11 @@ Guard against **hollow green**, a pass signal no real check produced:
 - State coverage as checked versus unavailable. Present no composite score or "all clean" from partial coverage.
 - Compare against earlier runs only when the check set is identical; otherwise report that coverage changed and the results are not comparable.
 
+When a gate decides whether a run may finish or merge, its proof must come from outside that run: a file or flag the run itself can write is a claim, not evidence.
+
 If another agent or CI reported green, label that evidence **reported-green** until reproduced. If a reused CI run passed only after rerunning failed jobs, mark it **rerun/flaky** rather than a clean first-attempt pass. When independent reproduction is impractical, preserve its provenance and narrow the claim.
 
-Do not rerun a failing check unchanged merely to obtain a lucky pass. Investigate inconsistent results or classify them as inconclusive.
+Do not rerun a failing check unchanged merely to obtain a lucky pass. Classify the failure first: the implementation is wrong, the check is wrong, an assumption is wrong, or evidence is missing. Keep the original failure in the receipt even after a later pass. Classify inconsistent results as inconclusive.
 
 **Complete when:** the evidence is fresh, attributable, and its coverage is understood.
 

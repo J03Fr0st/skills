@@ -71,3 +71,5 @@ existing-PR check before creation, a GraphQL-to-REST fallback for `gh pr create`
 opening a ready PR when ready so CI/review bots run, and avoiding unasked
 follow-up PR comments while keeping this repository's human-only attribution
 policy.
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) judges a one-way door by harm to users as well as by whether the code reverts, after gstack's `ETHOS.md`.

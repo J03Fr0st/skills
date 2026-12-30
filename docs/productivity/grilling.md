@@ -31,3 +31,5 @@ This original local skill generalizes the design-tree, frontier-round, fact-vers
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) words yes-or-no questions so "yes" accepts the recommendation (Matt Pocock's `grilling`, EveryInc's `ce-plan`) and turns choices that would not change the outcome into stated proposals (Superpowers' rebuilt `brainstorming`).
 
 The [2026-12 `100x-engineer-skill` review](../research/2026-12-07-100x-engineer-skill-review.md) adds one-line tangent parking and concrete restatement with the default attached on uncertain replies (`100x-adhd`).
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) finishes only when every discoverable fact has been looked up, after Matt Pocock's `grilling`.

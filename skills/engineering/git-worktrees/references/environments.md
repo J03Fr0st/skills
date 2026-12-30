@@ -11,7 +11,7 @@ Use the project's existing setup scripts and lockfiles as the source of truth.
 | Databases, queues, buckets, fixtures | Use separate test instances/namespaces or a documented concurrency-safe fixture. Confirm connection targets before destructive setup or migrations. |
 | Git configuration/hooks | Inspect effective configuration and its origin. Shared repository configuration can affect every worktree. Use supported worktree-specific configuration when needed; avoid changing global settings for a single task. |
 | Submodules | Inspect recursive submodule state and required pinned revisions. Check host/Git support before move or removal; linked worktrees with submodules have lifecycle limitations. A `.git` file is not proof of a linked worktree. |
-| LFS and generated assets | Verify required content is materialized, not just pointers or missing generated files. Follow repository setup rather than treating checkout success as readiness. |
+| LFS and generated assets | Verify required content is materialized, not just pointers or missing generated files. A fresh checkout also lacks gitignored test fixtures, so a test that passes in the original can fail here; provision the fixture before calling it a regression. Follow repository setup rather than treating checkout success as readiness. |
 
 Record the chosen checkout, relevant resource assignments, and baseline result in
 the existing task record. Classify failures as missing setup, pre-existing

@@ -191,3 +191,5 @@ The [2026-12 `100x-engineer-skill` review](../research/2026-12-07-100x-engineer-
   completion, failure-form matching, refusing an unearned claim that a skill
   works, edit-before-append/tool-level fixes, two-file instruction wiring, and
   deceptive-skill refusal.
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) adds a 20,000-character body limit based on what Claude Code keeps after compaction (Superpowers, checked against the Claude Code documentation), a session-evidence check for standing rules and managed blocks (EveryInc), and eval isolation, batching, and error-accounting rules (Addy Osmani, EveryInc, gstack, wshobson/agents).

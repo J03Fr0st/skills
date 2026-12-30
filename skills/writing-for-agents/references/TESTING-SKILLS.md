@@ -221,6 +221,23 @@ When an eval decides whether to ship, prune, or retire a skill, add these contro
   alias and the exact served `model_id`; and use exact Clopper-Pearson binomial
   confidence intervals on small pass counts.
 
+- **Contain the runs and neutralize local config:** a temporary git directory is
+  not a sandbox. Run agents that can execute commands in a container without real
+  credentials. Load only the variant under test, not the operator's own settings,
+  skills, or MCP servers. Redirecting the harness's home or config directory can
+  also log it out, so read one raw output before grading a batch.
+- **Separate infrastructure errors from model failures:** record a timeout,
+  authentication error, or rate limit as `infra_error`, report its count, and
+  rerun it. Never score it as a failed or passed case.
+- **Compare arms only within one batch:** interleave them, since models and
+  service load drift between days. Rerun a winner whose lead is near the noise or
+  that was picked as the best of several candidates; selection inflates its score.
+  Prompt caching can make the arm that runs second look cheaper.
+- **Keep fixtures plausible:** an "eval" or "test-case" in a path, project name,
+  or prompt tells the agent it is being graded.
+- **Read judge agreement correctly:** several runs of one judge agreeing shows
+  repeatability, not correctness. Only labelled controls show correctness.
+
 ## Excuses for skipping
 
 | Excuse | Reality |

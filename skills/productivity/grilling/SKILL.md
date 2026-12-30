@@ -50,7 +50,7 @@ Fold the answers into the tree. Reopen, prune, or add branches as needed. Challe
 
 Repeat until every consequential reachable branch is settled or explicitly owned as an unknown.
 
-**Complete when:** no unresolved choice can silently change the proposed outcome, boundary, or trade-offs.
+**Complete when:** every discoverable fact the plan relies on has been looked up, and no unresolved choice can silently change the proposed outcome, boundary, or trade-offs.
 
 ## 5. Confirm shared understanding
 

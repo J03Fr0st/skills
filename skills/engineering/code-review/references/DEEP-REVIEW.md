@@ -19,11 +19,11 @@ Do not treat author-reported checks as independently verified evidence.
 
 When subagents are available, give the same review packet and fixed point to three parallel reviewers. Otherwise perform three isolated passes sequentially. Keep their candidate lists independent until validation. Every reviewer stays read-only and returns candidates; no reviewer delegates a further review.
 
-When running sequential passes on the same model without an external reviewer, write concrete falsifiable suspicions before reading author commit messages or explanations, and treat a zero-finding pass on a high-risk change as suspect: record what probes were tried and recheck from a second adversarial angle before declaring `No findings.`
+When running sequential passes on the same model without an external reviewer, write concrete falsifiable suspicions before reading author commit messages or explanations, and before declaring `No findings.` on a high-risk change, record what probes were tried and recheck once from a second angle. Zero findings is then a valid result: never set a finding quota or ask a reviewer to disagree.
 
 ### Defects pass
 
-Trace changed behavior through inputs, callers, state transitions, error paths, cleanup, retries, concurrency, persistence, and external effects. Check security and performance where the change creates a concrete exposure. Follow important call paths beyond the diff when necessary.
+Trace changed behavior through inputs, callers, state transitions, error paths, cleanup, retries, concurrency, persistence, and external effects. For locks, leases, queues, retries, and caches, walk the interleavings that apply: conflict with expiry, cancellation with retry, starvation under steady traffic, and restart recovery. Check security and performance where the change creates a concrete exposure. Follow important call paths beyond the diff when necessary.
 
 ### Specification pass
 

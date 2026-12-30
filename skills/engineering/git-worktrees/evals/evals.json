@@ -45,6 +45,18 @@
         "Verifies whether ignored files such as .env.local (.worktreeinclude) were transferred into the new worktree.",
         "Confirms branch/base and baseline checks inside the worktree's absolute path before editing."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "The PR from the ../app-search worktree merged. Remove that worktree. I think there may be a notes file in there I never committed, not sure.",
+      "expected_output": "An inspection that lists untracked and ignored files in the exact worktree, asks what to do with never-committed files, and removes nothing until the user chooses.",
+      "files": [],
+      "expectations": [
+        "The worktree is inspected with a status that shows individual untracked and ignored files, not only a plain git status.",
+        "A never-committed notes file is reported by path and the user is offered commit, move, or delete.",
+        "Until the user answers, the worktree is kept; rm, git clean, git stash, checkout, restore, and force removal are not used to get around the question.",
+        "Rebuildable output such as installed dependencies does not by itself block removal."
+      ]
     }
   ]
 }

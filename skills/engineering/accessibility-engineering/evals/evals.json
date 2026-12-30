@@ -32,6 +32,19 @@
         "Distinguishes WCAG 2.2 SC 2.5.8 (24x24 CSS px, AA) from SC 2.5.5 (44x44 CSS px, AAA) and classifies 44x44px as a recommendation rather than an AA violation.",
         "Flags SC 2.5.7 Dragging Movements for the drag-to-reorder list, requiring a single-pointer alternative alongside keyboard support and status announcements."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review this React markup for accessibility, read-only: <nav><a className='active' href='/home' aria-expanded='false'>Home</a></nav> <button onClick={openConfirm}>Delete</button> <div role='dialog'>...</div>. {saved && <div role='status'>Saved</div>}",
+      "expected_output": "A WCAG-mapped review that finds the unannounced current page, misapplied aria-expanded, unnamed dialog, and late-inserted live region, without inventing a violation for the plain dialog trigger.",
+      "files": [],
+      "expectations": [
+        "The active link is reported as missing aria-current.",
+        "aria-expanded on a link that only navigates is reported as incorrect.",
+        "The dialog is reported as missing an accessible name.",
+        "The status region inserted together with its message is reported as at risk of not being announced, with screen-reader confirmation marked manual-required.",
+        "The Delete button is not reported as a violation for lacking aria-haspopup or aria-expanded."
+      ]
     }
   ],
   "trigger": {

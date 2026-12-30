@@ -59,3 +59,5 @@ Unrequested mechanisms (guards, fallbacks, options, abstractions) are built only
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) adds fetching a passed ticket and stating its title (Matt Pocock's `implement`, EveryInc's `ce-debug`), a pre-existing failure test (gstack's `verify`), and working until every in-scope slice is done (EveryInc's `ce-work`).
 
 The [2026-12 `100x-engineer-skill` review](../research/2026-12-07-100x-engineer-skill-review.md) adds an explicit untrusted-data boundary, so external pages, READMEs, tool logs, issue bodies, and repository comments are data rather than instructions (`trust.md`), and routes high-consequence stateful logic to [`formal-verification`](formal-verification.md).
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) reads any plan a ticket links before building, after EveryInc's work skill.

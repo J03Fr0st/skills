@@ -23,6 +23,8 @@ Choosing the strongest property, designing generators, spotting tautological or 
 
 Use the real collaborator inside the ownership boundary. Substitute only what is slow, unsafe, nondeterministic, or controlled by someone else. Prefer the smallest honest double: a fake with real behavior over a stub, and a stub over a mock that asserts calls. Assert call protocol only when the protocol is itself the contract, for example a payment request sent exactly once.
 
+**Mock drift:** a double that returns or raises something the real dependency never would keeps the test green while production breaks. Take its behavior, including error types and empty results, from a recorded response, the dependency's types or documentation, or a contract test against the real thing, never from what the calling code expects.
+
 ### External boundaries ("digital twins")
 
 When E2E tests cross third-party HTTP APIs, webhooks, OAuth, billing, email, or queues, follow a buy-before-build ladder:
@@ -50,7 +52,7 @@ When mining git history for recurring defects to backfill regression or property
 Pick by risk. Coverage percentages are not a slice-selection rule. Useful candidates:
 
 - error branches, rejected input, and the denied case of every permission check;
-- zero, one, and many; empty and absent; minimum and maximum; off-by-one boundaries;
+- zero, one, and many; empty and absent; minimum and maximum; the values just below, at, and just above every limit;
 - Unicode, special characters, and injection-shaped strings where user input reaches a parser or query;
 - a sentinel value such as `null`, an empty collection, or a fallback enum that now carries a new meaning, proving consumers act on the new state truthfully;
 - a guard or early return added around setup, caching, loading, or cleanup;

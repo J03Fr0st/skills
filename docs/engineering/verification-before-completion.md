@@ -77,3 +77,5 @@ The measured-claims reference for performance and eval numbers (named limiter, t
 The [2026-11 source sweep](../research/2026-11-16-source-repos-sweep.md) adds the revert arm and class representatives for fix claims (Trail of Bits' `prove-patch`), a stricter empty-gaps rule, a decision-first measurement rule (Cursor pstack's `principle-explain-the-number`), and eval checks for a baseline arm, a checked judge, planted zeros, and frozen terms (gstack's `eval-plan`).
 
 The [2026-12 `100x-engineer-skill` review](../research/2026-12-07-100x-engineer-skill-review.md) adds explicit proof-level honesty (`exhaustive`, `bounded`, `sampled`), the rule that an unviewed screenshot file is not visual evidence (`prove-it`), and order-swap blinding, leak scrubbing, calibration controls, and honest denominators for blind A/B evals (`evals/PROTOCOL.md`).
+
+The [2026-12-21 source sweep](../research/2026-12-21-source-repos-sweep.md) classifies a failed check before rerunning it and keeps the original failure (gstack), and requires a gate's proof to come from outside the run it gates (EveryInc).
