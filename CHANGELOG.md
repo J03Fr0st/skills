@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.1
+
+### Patch Changes
+
+- [#118](https://github.com/J03Fr0st/skills/pull/118) [`45fb8c5`](https://github.com/J03Fr0st/skills/commit/45fb8c5177cf8b18e9e04651a50ced3aad9c5998) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Improve feature-feel reviews by separating feedback from readiness, testing interrupted actions, and scoping browser reaction measurements to the relevant element. Probe reports now omit control labels and IDs.
+
 ## 0.25.0
 
 ### Minor Changes
