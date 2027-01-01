@@ -7,8 +7,8 @@ The result is a short list of the moments that spoil the experience, each with a
 ## How it works
 
 1. It writes down who uses the feature and how often, and a one-sentence **feel target**, such as "marking an invoice paid should feel like ticking a box".
-2. It uses the feature three times: as a **first-time** user, for the **tenth time** in a row, and on a **bad day** with double clicks, errors, and a lost connection.
-3. It sorts each rough moment into one of six qualities: immediate, effortless, steady, clear, forgiving, and fitting. It then finds the cause and ranks by cost and frequency.
+2. For a full review it makes three passes: as a **first-time** user, for the **tenth time** in a row, and on a **bad day** with double clicks, errors, and a lost connection.
+3. It sorts each rough moment into one of six qualities: immediate, effortless, steady, clear, forgiving, and fitting. It then finds the cause and puts wrong outcomes, blocked tasks and lost work ahead of repeated friction.
 4. It improves in a fixed order: remove, respond, steady, forgive, and only then express with motion or celebration.
 5. It repeats the same passes and gives you a five-minute check to run with a real person.
 
@@ -22,7 +22,11 @@ Expect findings such as "nothing visible happens for 700 ms after Approve" and "
 
 ## Measuring in a browser
 
-[`feel-probe.js`](../../skills/product/feature-feel/scripts/feel-probe.js) runs inside the page and records how long each input took to produce a visible reaction, how much the layout moved, and whether focus was lost. It stores no typed text and sends nothing. Layout movement is measured only in Chromium browsers.
+[`feel-probe.js`](../../skills/product/feature-feel/scripts/feel-probe.js) looks for DOM changes or motion after an input. Use `feelProbe.watch(document.querySelector('#list'))` to exclude a ticking clock outside the list. Focus and layout movement still cover the page. Reports omit labels, IDs and typed text.
+
+A fast signal can come from a hidden change. Check what appeared, when the next action worked and how the operation ended. For example, a menu can appear after 80 ms and still drop the first letter in three of five attempts. Compare typing immediately with typing after the menu settles before blaming the animation.
+
+The [follow-up experiment](../research/feature-feel-response.md) shows how to reproduce a misleading reading.
 
 ## Composition and design basis
 
