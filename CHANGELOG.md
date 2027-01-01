@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.0
+
+### Minor Changes
+
+- [#116](https://github.com/J03Fr0st/skills/pull/116) [`217b1d2`](https://github.com/J03Fr0st/skills/commit/217b1d2d7341cb83d074118581a7c97da711eb69) Thanks [@J03Fr0st](https://github.com/J03Fr0st)! - Add `feature-feel`, a skill that judges and improves how a feature feels to use: it sets a feel target, uses the feature for a first time, a tenth time, and a bad day, logs measured moments against six qualities, removes friction before adding polish, and ends with a human check. Includes a browser probe for input reaction, layout movement, and lost focus. `product-research` and `feature-design` now route to it.
+
 ## 0.24.3
 
 ### Patch Changes
