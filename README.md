@@ -47,6 +47,8 @@ release checks, and [security reporting](SECURITY.md) for vulnerability reports.
   reproduction, competing hypotheses, and discriminating evidence before a fix.
 - [feature-design](docs/product/feature-design.md) — design a new feature before it is built: flow,
   states, feedback, accessibility, scope, measures, and acceptance criteria.
+- [feature-feel](docs/product/feature-feel.md) — judge and improve how a feature feels to use, by
+  using it repeatedly, measuring each rough moment, and removing friction before adding polish.
 - [formal-verification](docs/engineering/formal-verification.md) — formally verify
   stateful logic, workflows, invariants, liveness, and block seams with honest
   proof levels, mutation strength checks, and drift upkeep.
@@ -214,6 +216,15 @@ the `product-discovery`, `competitive-analysis`, and `ui-audit` skills in
 informed by the [feature design skill research](docs/research/2026-12-01-feature-design.md);
 agent-dispatcher's `prd-and-stories` is its strongest influence.
 No upstream skill file is vendored.
+
+`feature-feel` covers how a feature feels in repeated use, informed by the
+[feature feel research](docs/research/2027-01-01-feature-feel.md), which covers
+all seventeen preferred repositories. Its strongest influences are
+[`jakubkrehel/make-interfaces-feel-better`](https://github.com/jakubkrehel/make-interfaces-feel-better),
+`emil-design-eng` in [`emilkowalski/skills`](https://github.com/emilkowalski/skills),
+and `product-dogfood` in
+[`tokenrollai/motocortex`](https://github.com/tokenrollai/motocortex). No
+upstream skill file is vendored.
 
 The ADLC suite follows the artifact-and-gate lifecycle described in Anthropic's
 [AI-native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook),

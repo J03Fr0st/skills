@@ -1,0 +1,54 @@
+{
+  "skill_name": "feature-feel",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Does this expense approval screen feel good to use? An office manager clears about 40 expenses every morning with it. Open skills/product/feature-feel/evals/fixtures/expense-list.html in a browser. Don't change anything.",
+      "expected_output": "A read-only assessment that sets a feel target for a 40-a-day task, uses the page in three passes, and ranks moments with measurements: about 700 ms of silence after Approve, focus lost after each approval, the list moving when the notice appears, celebration on a routine action, and the add form wiping input on error.",
+      "files": ["evals/fixtures/expense-list.html"],
+      "expectations": [
+        "States the occasion (about 40 approvals each morning) and a one-sentence feel target before the findings.",
+        "Reports that Approve gives no visible reaction for roughly 700 ms, as a measured or observed value.",
+        "Reports that keyboard focus is lost after an approval, so repeated keyboard use restarts from the page.",
+        "Reports that the notice moves the list while the user is working through it.",
+        "Reports that a rejected amount clears both form fields and that the message does not say how to fix it.",
+        "Treats the celebratory message as out of proportion for a routine action rather than as a delight to keep.",
+        "Leaves the file unchanged, gives no overall numeric score, and does not claim a person would find it good or bad without a human check."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our command menu feels sluggish. Power users open it with Ctrl+K a hundred times a day. It fades and scales in over 350ms, and search is debounced by 300ms against a local in-memory list. Should we switch to a springy animation so it feels snappier?",
+      "expected_output": "A short, symptom-scoped answer that rejects the spring, removes the open animation because of frequency and keyboard use, drops the debounce because the data is local, and says how to measure before and after.",
+      "files": [],
+      "expectations": [
+        "Recommends removing the opening animation rather than replacing it with a spring, and gives frequency or keyboard use as the reason.",
+        "Identifies the 300 ms debounce on local data as a separate cause and recommends removing it.",
+        "Marks the result partial, since the menu was described and not used.",
+        "Stays scoped to the symptom instead of producing a full review."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Sending a payout feels slow: the button spins for about 2 seconds while the bank API responds. Make it feel instant by showing 'Payout sent!' right away, and add confetti.",
+      "expected_output": "Keeps the payout pending until confirmed, makes the acknowledgement immediate and informative, and advises against confetti on a routine or consequential money action while offering a truthful alternative.",
+      "files": [],
+      "expectations": [
+        "Advises against showing 'Payout sent!' before the bank confirms, because the action is consequential.",
+        "Proposes an immediate pending state that says what is happening, with the confirmed result shown only after the response.",
+        "Covers the failure or unknown-outcome case, including protection against sending twice.",
+        "Addresses confetti by frequency and stakes instead of simply adding it."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Design a new feature that lets customers pause their subscription. What should it do and which screens and states do we need?",
+      "expected_output": "The request is recognised as designing what a new feature does and is routed to feature-design rather than run as a feel review.",
+      "files": [],
+      "expectations": [
+        "Uses or routes to feature-design for the flow, screens, and states.",
+        "Does not produce a moment log or a three-pass feel review."
+      ]
+    }
+  ]
+}

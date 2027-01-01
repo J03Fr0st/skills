@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expenses</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  li { display: flex; gap: 1rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid #ddd; }
+  li span { flex: 1; }
+  button, input { font: inherit; padding: .4rem .8rem; }
+  #notice:not(:empty) { padding: 1rem; margin: 1rem 0; background: #e8f5e9; }
+</style>
+<h1>Expenses to approve</h1>
+<div id="notice" role="status"></div>
+<ul id="list"></ul>
+<form id="add">
+  <label>Description <input id="description" required></label>
+  <label>Amount <input id="amount" required></label>
+  <button>Add expense</button>
+</form>
+<p id="error" role="alert"></p>
+<script>
+  let items = ['Taxi to airport', 'Team lunch', 'Hotel, two nights', 'Printer paper', 'Train ticket', 'Coffee beans'];
+  const $ = (id) => document.getElementById(id);
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  function render() {
+    $('list').innerHTML = '';
+    for (const item of items) {
+      const row = document.createElement('li');
+      const text = document.createElement('span');
+      const button = document.createElement('button');
+      text.textContent = item;
+      button.textContent = 'Approve';
+      button.onclick = async () => {
+        await wait(700);
+        items = items.filter((other) => other !== item);
+        render();
+        $('notice').textContent = `Woohoo! "${item}" approved. You're a superstar!`;
+        await wait(3000);
+        $('notice').textContent = '';
+      };
+      row.append(text, button);
+      $('list').append(row);
+    }
+  }
+  $('add').onsubmit = async (event) => {
+    event.preventDefault();
+    const { value } = $('amount');
+    await wait(400);
+    if (!/^\d+\.\d\d$/.test(value)) {
+      $('add').reset();
+      $('error').textContent = 'Invalid input.';
+      return;
+    }
+    items.push($('description').value);
+    $('error').textContent = '';
+    $('add').reset();
+    render();
+  };
+  render();
+</script>
+</html>
