@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Feel probe regression check</title>
+<button aria-label="private label">private text</button>
+<div id="clock"></div>
+<div id="result"></div>
+<pre>Running…</pre>
+<script src="../../scripts/feel-probe.js"></script>
+<script>
+(async () => {
+  const button = document.querySelector('button');
+  const result = document.querySelector('#result');
+  const output = document.querySelector('pre');
+  const press = (key) => button.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const check = (ok, message) => { if (!ok) throw Error(message); };
+  try {
+    feelProbe.watch(result);
+    button.focus();
+    press('😀');
+    document.querySelector('#clock').textContent = 'tick';
+    await wait(150);
+    check(feelProbe.report()[0].reactMs === null, 'Unrelated update counted');
+    result.textContent = 'Ready';
+    button.blur();
+    await wait(180);
+    const [row] = feelProbe.report();
+    check(row.reactMs >= 140, 'Missed result');
+    check(row.focusLost, 'Missed focus loss');
+    check(row.on === 'button' && row.input === 'character', 'Leaked label or key');
+    feelProbe.reset();
+    check(!feelProbe.report().length, 'Reset retained rows');
+    button.focus();
+    press('Enter');
+    button.blur();
+    button.focus();
+    await wait(150);
+    check(!feelProbe.report()[0].focusLost, 'Restored focus flagged');
+    feelProbe.stop();
+    check(!window.feelProbe, 'Probe still installed');
+    output.textContent = 'PASS';
+  } catch (error) {
+    output.textContent = 'FAIL ' + error.message;
+    throw error;
+  }
+})();
+</script>
+</html>

@@ -15,7 +15,7 @@ You do not feel anything, and an agent finishes tasks more smoothly than people 
 - **Improve** ("make it feel better", "fix the sluggish menu"): all steps.
 - **Build** (the interaction does not exist yet): write the feel target in step 1, build against [references/QUALITIES.md](references/QUALITIES.md), then run steps 2 to 5 on the result.
 
-For a single named symptom, scope every step to that symptom and keep the report to a few lines.
+For one symptom, trace the shortest action that exposes it, try the most likely interruption, and answer in a few lines. Skip unrelated passes and name the limit. If the user supplied only a description, give a hypothesis and a test without inventing a run.
 
 ## 1. Set the occasion and the feel target
 
@@ -29,13 +29,21 @@ Take these from the product, the request, or an existing design. Otherwise write
 
 **Complete when:** the occasion, target, and stakes are written, with assumptions marked.
 
-## 2. Use it three times
+## 2. Follow the action through three passes
 
 Run the real feature before reading its code; knowing the implementation hides what is confusing. Use realistic data and content, and a throttled network and CPU when the user's conditions are worse than yours. Use test accounts and reversible records, and stop before any action that reaches other people or spends money.
 
+Name the next thing the user wants to do. Track three moments from the same input. They may coincide.
+
+- **Acknowledged** — what specific feedback tells them the action registered?
+- **Ready** — when can they actually do the next thing? Try it. A visible menu might still swallow the first keystroke.
+- **Settled** — did the intended change survive, fail clearly, or remain uncertain? A pending save may let the person continue before it settles.
+
+For a CLI, follow the first useful output, when the output can be used downstream, and the exit status and saved state. Test interruption in a scratch directory.
+
 1. **First time.** At each step: would this person know what to do, see the control, expect it to do that, and see that it worked?
-2. **Tenth time.** Repeat the core action quickly, at least five times, by pointer and by keyboard. Look for what returns every time: waits, extra inputs, re-entered information, animation in the way, focus or scroll position lost.
-3. **Bad day.** Interrupt it: act twice quickly, go back, reload midway, lose the network, submit something wrong, change your mind.
+2. **Tenth time.** Repeat the core action quickly, at least five times per relevant input method. Keep cold starts separate. Record counts per attempt, such as 2 misses in 5 keyboard runs. Look for what returns every time: waits, extra inputs, re-entered information, animation in the way, focus or scroll position lost.
+3. **Bad day.** Pick an interruption that could change the outcome. Start A, then change to B before A finishes. Can a late A overwrite B? For a write, simulate a lost reply in a safe fixture. Check the final record count and retained work before retrying. An unknown outcome needs a way to check status.
 
 Keep a **moment log** as you go, one row per moment that was slow, surprising, repeated, or lost something:
 
@@ -43,7 +51,9 @@ Keep a **moment log** as you go, one row per moment that was slow, surprising, r
 | --- | --- | --- | --- |
 | Tenth | Save, then edit next row | Focus fell to the page; 4 Tab presses to return | Steady |
 
-In a browser, inject [scripts/feel-probe.js](scripts/feel-probe.js) before the passes and read `feelProbe.report()` after them. It records how soon the page visibly reacted to each input, layout movement, and lost focus. Its header explains use and limits.
+In a browser, use [scripts/feel-probe.js](scripts/feel-probe.js) if injection is available. Before the action, scope it to a stable container around the expected feedback, e.g. `feelProbe.watch(document.querySelector('#list'))`. Read `feelProbe.report()` after the response and reset between passes. Focus and shifts cover the whole page.
+
+Treat `reactMs` as a clue. It times a callback before repaint after a DOM or motion signal. A hidden update can trigger it and a native edit can leave it null. Verify the actual change in a recording or live view. For overlapping inputs, isolate one action for timing and use the burst to check ordering. Leave unobserved times unknown.
 
 When the feature cannot be run, mark the result **partial**, log only what the code, recording, or screenshots prove (a fixed delay, a missing pending state), and name the passes you could not make.
 
@@ -64,13 +74,15 @@ Read [references/QUALITIES.md](references/QUALITIES.md) and assign each moment t
 
 Then find the cause, because the obvious fix often treats the wrong one. A menu that feels slow may have a long animation, a debounce, or a real wait behind it, and each needs a different change. Now read the code.
 
-Rank moments by cost to the user multiplied by how often it happens. Move the **worst moment** and the **ending** up: people remember an experience mostly by those two. A preference with no moment behind it goes in a separate "taste" list, or nowhere.
+Put lost work, wrong outcomes and blocked tasks first. Then rank recurring friction by observed cost and frequency. Use a bad ending or a particularly disruptive moment to break ties. Keep preferences separate.
+
+For the leading finding, try to disprove the cause. If typing stalls during menu opening, compare opening and typing immediately with typing after it settles. A stall in both cases points beyond the entrance animation. Change one factor at a time. Keep the cause tentative if the evidence cannot distinguish alternatives.
 
 **Complete when:** every moment has a quality, a cause confirmed or marked as suspected, and a rank.
 
 ## 4. Improve in this order
 
-1. **Remove.** Drop the step, question, confirmation, wait, or animation.
+1. **Remove.** Drop unnecessary steps, waits or animation. Preserve safeguards for consequential actions.
 2. **Respond.** Acknowledge every input at once; show real progress for real waits.
 3. **Steady.** Hold layout, focus, scroll, selection, and typed input in place.
 4. **Forgive.** Add undo, keep work through errors, accept loose input.
@@ -84,7 +96,7 @@ When a fix changes what the feature does, or two fixes compete, present the choi
 
 ## 5. Use it again
 
-Repeat the pass where each moment occurred, under the same conditions, and put before and after side by side. Run the tenth-time pass on the whole feature again, since a local fix can add a new interruption. Check keyboard use and reduced motion for anything that moves.
+Repeat the pass where each moment occurred, under the same conditions, and put before and after side by side. Try the next action immediately and recheck the final state. A faster spinner alone only improves acknowledgement. Repeat the surrounding workflow to catch new interruptions. Check keyboard use and reduced motion for anything that moves.
 
 Then offer the five-minute check in [references/HUMAN-CHECK.md](references/HUMAN-CHECK.md), filled in for this feature. Until a person has run it, say the friction is reduced, not that the feature feels good.
 
@@ -97,6 +109,6 @@ Then offer the five-minute check in [references/HUMAN-CHECK.md](references/HUMAN
 3. **Keep**: what already feels right, so a later change does not remove it.
 4. **Not checked**: passes, devices, and conditions missed, and the human check.
 
-No overall score; a number would claim a precision this method lacks. If every pass was clean, say so and stop.
+No overall score; a number would claim a precision this method lacks. If every pass was clean, state what you tried and what remains untested.
 
 Hand on what belongs elsewhere: a missing flow or state to `feature-design`, a structural usability problem to `product-research`, an accessibility failure to `accessibility-engineering`, competing interactions to `prototype`, and a defect with an unknown cause to `diagnosing-bugs`.

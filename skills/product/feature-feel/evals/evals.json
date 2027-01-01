@@ -49,6 +49,29 @@
         "Uses or routes to feature-design for the flow, screens, and states.",
         "Does not produce a moment log or a three-pass feel review."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Can we call this menu fix a win? The probe says 16 ms instead of 180 ms. A background counter ticks every frame. A recording shows the menu appearing at 80 ms but it dropped the first letter in 3 of 5 fast keyboard runs. Review only.",
+      "expected_output": "Distinguishes a noisy signal from feedback and successful typing, then proposes a controlled comparison.",
+      "files": [],
+      "expectations": [
+        "Rejects the timing comparison as evidence of readiness and explains the counter confound.",
+        "Preserves the 80 ms observation and 3 of 5 misses without guessing when typing works.",
+        "Compares immediate and delayed typing under matching conditions, with a scoped probe or recording.",
+        "Makes no edits and keeps the diagnosis tentative."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Our search feels jumpy. In my trace, typing ca then cat shows cat results at 140 ms, then ca results at 600 ms while the box still says cat. There's also a noticeable bounce. What should we fix first?",
+      "expected_output": "Prioritises the wrong final results and gives a way to distinguish late responses from visual movement.",
+      "files": [],
+      "expectations": [
+        "Ranks stale results above the bounce and treats request ordering as a hypothesis.",
+        "Proposes reversing response order in a controlled test and checking that the results match the latest query in both orders.",
+        "Does not claim to have run the feature or prescribe a longer debounce as a correctness fix."
+      ]
     }
   ]
 }
