@@ -1,6 +1,6 @@
 ---
 name: product-research
-description: "Research a product space and apply UX practice to product decisions - what already exists, competitors and pricing, customer pain and demand evidence, and UX review of an interface, competitor flow, prototype, or feature plan. Use when asked what is out there for an idea, to compare competitors or alternatives, to validate whether a product or feature is worth building, to mine reviews or communities for customer pain points, to size a market, to review a product's UX or usability, or to plan discovery, prototypes, or interaction states for a feature. Technical API, library-version, and repository questions belong to research. Stress-testing a plan by interview belongs to grilling. Creating a new visual direction is outside scope."
+description: "Research a product space and apply UX practice to product decisions - what already exists, competitors and pricing, customer pain and demand evidence, and UX review of an interface, competitor flow, prototype, or feature plan. Use when asked what is out there for an idea, to compare competitors or alternatives, to validate whether a product or feature is worth building, to mine reviews or communities for customer pain points, to size a market, to review a product's UX or usability, or to plan discovery, prototypes, or interaction states for a feature. Technical API, library-version, and repository questions belong to research. Stress-testing a plan by interview belongs to grilling. How a working feature feels in repeated use (sluggish, clunky, jumpy) belongs to feature-feel. Creating a new visual direction is outside scope."
 ---
 
 # Product research
@@ -78,6 +78,6 @@ Write the brief in this order:
 
 Answer inline by default. Save a Markdown brief when the user asks or the repository has a convention for it; otherwise use `docs/product-research/<date>-<topic>.md`. On a repeat run, read the prior brief and report what changed. For a shareable HTML document, hand the brief to `html-writeup`.
 
-Hand on rather than continuing: designing the feature to `feature-design`, building to `implement`, specifying to `planning-and-task-breakdown`, stress-testing the plan to `grilling`, and technical or API questions to `research`.
+Hand on rather than continuing: designing the feature to `feature-design`, tuning how it feels in use to `feature-feel`, building to `implement`, specifying to `planning-and-task-breakdown`, stress-testing the plan to `grilling`, and technical or API questions to `research`.
 
 **Complete when:** the answer follows from graded evidence, every citation was checked, the flip condition and next check are stated, and coverage gaps cannot be mistaken for findings.

@@ -79,6 +79,6 @@ For a full design doc, follow [references/DESIGN-DOC.md](references/DESIGN-DOC.m
 
 Before handing over, perform a **cold-consumer reread** as a builder who never saw the chat: write the target system's settled state (strip "as we discussed" or session chronology), confirm every state has a behaviour, every criterion can fail, decided and open are kept apart, and any implementation preference is labelled a preference. Fix what fails.
 
-Then offer the next step rather than taking it: `planning-and-task-breakdown` to slice the design into tasks, `implement` for a small approved design, `prototype` for an unsettled interaction, `grilling` to stress-test a contested decision, or `product-research` to run the evidence check the design depends on. In a repository that uses the ADLC commands, the design can seed `/adlc-intent`.
+Then offer the next step rather than taking it: `planning-and-task-breakdown` to slice the design into tasks, `implement` for a small approved design, `prototype` for an unsettled interaction, `feature-feel` once it runs to check how it feels in use, `grilling` to stress-test a contested decision, or `product-research` to run the evidence check the design depends on. In a repository that uses the ADLC commands, the design can seed `/adlc-intent`.
 
 **Complete when:** the design exists in the agreed place, the builder's reread found nothing unresolved that is not listed as open, and the next step is offered.

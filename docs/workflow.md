@@ -13,6 +13,7 @@ Start from the question or outcome you have. Most skills can be selected by the 
 | Plan a team sprint, backlog points, or tickets | [sprint-planning](engineering/sprint-planning.md) | Sprint goal, capacity, stories and spikes, and reference-anchored points |
 | Research an API, approach, or current practice | [research](engineering/research.md) | Cited findings and evidence limits |
 | Design a new feature before building it | [feature-design](product/feature-design.md) | A design doc with flow, states, scope, measures, and acceptance criteria |
+| Judge or improve how a feature feels to use | [feature-feel](product/feature-feel.md) | Ranked rough moments with measurements, fixes re-tested, and a human check |
 | Research competitors, customers, or a product's UX | [product-research](product/product-research.md) | A graded decision brief with a flip condition and next check |
 | Stress-test a consequential decision | [grilling](productivity/grilling.md) | Confirmed understanding and owned unknowns |
 | Name a rough problem or find expert domain vocabulary | [reframe](productivity/reframe.md) | Ranked canonical lexicon, neighboring-field analogies, blind spots, and rewritten brief |
